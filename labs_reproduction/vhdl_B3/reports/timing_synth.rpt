@@ -1,0 +1,1441 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Dec 10 00:04:11 2026
+| Host         : SC_Studio running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 10 -sort_by slack -file P:/GEI1064_Project/labs_reproduction/vhdl_B3/reports/timing_synth.rpt
+| Design       : fir_lms_rtl
+| Device       : 7k160t-fbg676
+| Speed File   : -3  PRODUCTION 1.12 2017-02-17
+----------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -6.630ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_1/REG2/out_r_temp_reg[10]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.610ns  (logic 11.119ns (66.940%)  route 5.491ns (33.060%))
+  Logic Levels:           36  (CARRY4=21 DSP48E1=3 LUT2=2 LUT3=1 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_1/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_1/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_1/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_1/REG2/plusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_1/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_1/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_1/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_1/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_1/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159    16.679 r  LMS1/PE2_1/ADD1/plusOp_carry__1/O[1]
+                         net (fo=1, unplaced)         0.318    16.997    LMS1/PE2_1/REG2/out_r_temp_reg[12]_1[1]
+                         LUT5 (Prop_lut5_I3_O)        0.121    17.118 r  LMS1/PE2_1/REG2/out_r_temp[10]_i_1/O
+                         net (fo=1, unplaced)         0.000    17.118    LMS1/PE2_1/REG2/i_r[10]
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_1/REG2/clk
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[10]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_1/REG2/out_r_temp_reg[10]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.118    
+  -------------------------------------------------------------------
+                         slack                                 -6.630    
+
+Slack (VIOLATED) :        -6.630ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_2/REG2/out_r_temp_reg[10]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.610ns  (logic 11.119ns (66.940%)  route 5.491ns (33.060%))
+  Logic Levels:           36  (CARRY4=21 DSP48E1=3 LUT2=2 LUT3=1 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_2/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_2/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_2/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_2/REG2/plusOp_carry_i_3__0/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_2/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_2/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_2/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_2/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_2/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159    16.679 r  LMS1/PE2_2/ADD1/plusOp_carry__1/O[1]
+                         net (fo=1, unplaced)         0.318    16.997    LMS1/PE2_2/REG2/out_r_temp_reg[12]_1[1]
+                         LUT5 (Prop_lut5_I3_O)        0.121    17.118 r  LMS1/PE2_2/REG2/out_r_temp[10]_i_1__0/O
+                         net (fo=1, unplaced)         0.000    17.118    LMS1/PE2_2/REG2/out_r_temp[10]_i_1__0_n_0
+                         FDCE                                         r  LMS1/PE2_2/REG2/out_r_temp_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_2/REG2/clk
+                         FDCE                                         r  LMS1/PE2_2/REG2/out_r_temp_reg[10]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_2/REG2/out_r_temp_reg[10]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.118    
+  -------------------------------------------------------------------
+                         slack                                 -6.630    
+
+Slack (VIOLATED) :        -6.630ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_3/REG2/out_r_temp_reg[10]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.610ns  (logic 11.119ns (66.940%)  route 5.491ns (33.060%))
+  Logic Levels:           36  (CARRY4=21 DSP48E1=3 LUT2=2 LUT3=1 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_3/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_3/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_3/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_3/REG2/plusOp_carry_i_3__1/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_3/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_3/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_3/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_3/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_3/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159    16.679 r  LMS1/PE2_3/ADD1/plusOp_carry__1/O[1]
+                         net (fo=1, unplaced)         0.318    16.997    LMS1/PE2_3/REG2/out_r_temp_reg[12]_1[1]
+                         LUT5 (Prop_lut5_I3_O)        0.121    17.118 r  LMS1/PE2_3/REG2/out_r_temp[10]_i_1__1/O
+                         net (fo=1, unplaced)         0.000    17.118    LMS1/PE2_3/REG2/out_r_temp[10]_i_1__1_n_0
+                         FDCE                                         r  LMS1/PE2_3/REG2/out_r_temp_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_3/REG2/clk
+                         FDCE                                         r  LMS1/PE2_3/REG2/out_r_temp_reg[10]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_3/REG2/out_r_temp_reg[10]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.118    
+  -------------------------------------------------------------------
+                         slack                                 -6.630    
+
+Slack (VIOLATED) :        -6.630ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_4/REG2/out_r_temp_reg[10]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.610ns  (logic 11.119ns (66.940%)  route 5.491ns (33.060%))
+  Logic Levels:           36  (CARRY4=21 DSP48E1=3 LUT2=2 LUT3=1 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_4/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_4/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_4/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_4/REG2/plusOp_carry_i_3__2/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_4/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_4/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_4/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_4/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_4/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159    16.679 r  LMS1/PE2_4/ADD1/plusOp_carry__1/O[1]
+                         net (fo=1, unplaced)         0.318    16.997    LMS1/PE2_4/REG2/out_r_temp_reg[12]_1[1]
+                         LUT5 (Prop_lut5_I3_O)        0.121    17.118 r  LMS1/PE2_4/REG2/out_r_temp[10]_i_1__2/O
+                         net (fo=1, unplaced)         0.000    17.118    LMS1/PE2_4/REG2/out_r_temp[10]_i_1__2_n_0
+                         FDCE                                         r  LMS1/PE2_4/REG2/out_r_temp_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_4/REG2/clk
+                         FDCE                                         r  LMS1/PE2_4/REG2/out_r_temp_reg[10]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_4/REG2/out_r_temp_reg[10]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.118    
+  -------------------------------------------------------------------
+                         slack                                 -6.630    
+
+Slack (VIOLATED) :        -6.630ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_5/REG2/out_r_temp_reg[10]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.610ns  (logic 11.119ns (66.940%)  route 5.491ns (33.060%))
+  Logic Levels:           36  (CARRY4=21 DSP48E1=3 LUT2=2 LUT3=1 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_5/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_5/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_5/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_5/REG2/plusOp_carry_i_3__3/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_5/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_5/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_5/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_5/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_5/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159    16.679 r  LMS1/PE2_5/ADD1/plusOp_carry__1/O[1]
+                         net (fo=1, unplaced)         0.318    16.997    LMS1/PE2_5/REG2/out_r_temp_reg[12]_1[1]
+                         LUT5 (Prop_lut5_I3_O)        0.121    17.118 r  LMS1/PE2_5/REG2/out_r_temp[10]_i_1__3/O
+                         net (fo=1, unplaced)         0.000    17.118    LMS1/PE2_5/REG2/out_r_temp[10]_i_1__3_n_0
+                         FDCE                                         r  LMS1/PE2_5/REG2/out_r_temp_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_5/REG2/clk
+                         FDCE                                         r  LMS1/PE2_5/REG2/out_r_temp_reg[10]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_5/REG2/out_r_temp_reg[10]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.118    
+  -------------------------------------------------------------------
+                         slack                                 -6.630    
+
+Slack (VIOLATED) :        -6.621ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_1/REG2/out_r_temp_reg[11]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.601ns  (logic 11.131ns (67.048%)  route 5.470ns (32.952%))
+  Logic Levels:           37  (CARRY4=22 DSP48E1=3 LUT2=2 LUT3=1 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_1/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_1/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_1/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_1/REG2/plusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_1/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_1/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_1/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_1/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_1/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.570 r  LMS1/PE2_1/ADD1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    16.570    LMS1/PE2_1/ADD1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116    16.686 r  LMS1/PE2_1/ADD1/plusOp_carry__2/O[2]
+                         net (fo=15, unplaced)        0.297    16.983    LMS1/PE2_1/REG2/out_r_temp_reg[1]_0[2]
+                         LUT5 (Prop_lut5_I2_O)        0.126    17.109 r  LMS1/PE2_1/REG2/out_r_temp[11]_i_1/O
+                         net (fo=1, unplaced)         0.000    17.109    LMS1/PE2_1/REG2/i_r[11]
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_1/REG2/clk
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[11]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_1/REG2/out_r_temp_reg[11]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.109    
+  -------------------------------------------------------------------
+                         slack                                 -6.621    
+
+Slack (VIOLATED) :        -6.621ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_1/REG2/out_r_temp_reg[12]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.601ns  (logic 11.131ns (67.048%)  route 5.470ns (32.952%))
+  Logic Levels:           37  (CARRY4=22 DSP48E1=3 LUT2=2 LUT3=1 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_1/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_1/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_1/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_1/REG2/plusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_1/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_1/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_1/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_1/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_1/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.570 r  LMS1/PE2_1/ADD1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    16.570    LMS1/PE2_1/ADD1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116    16.686 r  LMS1/PE2_1/ADD1/plusOp_carry__2/O[2]
+                         net (fo=15, unplaced)        0.297    16.983    LMS1/PE2_1/REG2/out_r_temp_reg[1]_0[2]
+                         LUT5 (Prop_lut5_I2_O)        0.126    17.109 r  LMS1/PE2_1/REG2/out_r_temp[12]_i_1/O
+                         net (fo=1, unplaced)         0.000    17.109    LMS1/PE2_1/REG2/i_r[12]
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_1/REG2/clk
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[12]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_1/REG2/out_r_temp_reg[12]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.109    
+  -------------------------------------------------------------------
+                         slack                                 -6.621    
+
+Slack (VIOLATED) :        -6.621ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_1/REG2/out_r_temp_reg[15]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.601ns  (logic 11.131ns (67.048%)  route 5.470ns (32.952%))
+  Logic Levels:           37  (CARRY4=22 DSP48E1=3 LUT2=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_1/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_1/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_1/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_1/REG2/plusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_1/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_1/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_1/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_1/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_1/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.570 r  LMS1/PE2_1/ADD1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    16.570    LMS1/PE2_1/ADD1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116    16.686 r  LMS1/PE2_1/ADD1/plusOp_carry__2/O[2]
+                         net (fo=15, unplaced)        0.297    16.983    LMS1/PE2_1/REG2/out_r_temp_reg[1]_0[2]
+                         LUT4 (Prop_lut4_I2_O)        0.126    17.109 r  LMS1/PE2_1/REG2/out_r_temp[15]_i_1/O
+                         net (fo=1, unplaced)         0.000    17.109    LMS1/PE2_1/REG2/i_r[15]
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_1/REG2/clk
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[15]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_1/REG2/out_r_temp_reg[15]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.109    
+  -------------------------------------------------------------------
+                         slack                                 -6.621    
+
+Slack (VIOLATED) :        -6.621ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_1/REG2/out_r_temp_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.601ns  (logic 11.131ns (67.048%)  route 5.470ns (32.952%))
+  Logic Levels:           37  (CARRY4=22 DSP48E1=3 LUT2=2 LUT3=1 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_1/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_1/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_1/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_1/REG2/plusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_1/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_1/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_1/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_1/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_1/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.570 r  LMS1/PE2_1/ADD1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    16.570    LMS1/PE2_1/ADD1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116    16.686 r  LMS1/PE2_1/ADD1/plusOp_carry__2/O[2]
+                         net (fo=15, unplaced)        0.297    16.983    LMS1/PE2_1/REG2/out_r_temp_reg[1]_0[2]
+                         LUT5 (Prop_lut5_I2_O)        0.126    17.109 r  LMS1/PE2_1/REG2/out_r_temp[1]_i_1/O
+                         net (fo=1, unplaced)         0.000    17.109    LMS1/PE2_1/REG2/i_r[1]
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_1/REG2/clk
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[1]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_1/REG2/out_r_temp_reg[1]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.109    
+  -------------------------------------------------------------------
+                         slack                                 -6.621    
+
+Slack (VIOLATED) :        -6.621ns  (required time - arrival time)
+  Source:                 FIR1/pe1/reg1/out_r_temp_reg[7]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            LMS1/PE2_1/REG2/out_r_temp_reg[2]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        16.601ns  (logic 11.131ns (67.048%)  route 5.470ns (32.952%))
+  Logic Levels:           37  (CARRY4=22 DSP48E1=3 LUT2=2 LUT3=1 LUT5=4 LUT6=5)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=106, unset)          0.508     0.508    FIR1/pe1/reg1/clk
+                         FDCE                                         r  FIR1/pe1/reg1/out_r_temp_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.226     0.734 r  FIR1/pe1/reg1/out_r_temp_reg[7]/Q
+                         net (fo=47, unplaced)        0.434     1.168    FIR1/pe2/mult1/D[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[0])
+                                                      2.470     3.638 r  FIR1/pe2/mult1/multOp/P[0]
+                         net (fo=2, unplaced)         0.434     4.071    FIR1/pe2/mult1/P[0]
+                         LUT2 (Prop_lut2_I0_O)        0.050     4.121 r  FIR1/pe2/mult1/plusOp_carry_i_4/O
+                         net (fo=1, unplaced)         0.000     4.121    FIR1/pe2/add1/s_mult[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.284     4.405 r  FIR1/pe2/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     4.412    FIR1/pe2/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.462 r  FIR1/pe2/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     4.462    FIR1/pe2/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.512 r  FIR1/pe2/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.512    FIR1/pe2/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     4.628 r  FIR1/pe2/add1/plusOp_carry__2/O[2]
+                         net (fo=19, unplaced)        0.303     4.931    FIR1/pe2/add1/O[0]
+                         LUT6 (Prop_lut6_I1_O)        0.126     5.057 r  FIR1/pe2/add1/plusOp_carry_i_7/O
+                         net (fo=1, unplaced)         0.000     5.057    FIR1/pe3/add1/plusOp_carry_i_8__0_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.303 r  FIR1/pe3/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.310    FIR1/pe3/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.360 r  FIR1/pe3/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.360    FIR1/pe3/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.410 r  FIR1/pe3/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.410    FIR1/pe3/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     5.526 f  FIR1/pe3/add1/plusOp_carry__2/O[2]
+                         net (fo=7, unplaced)         0.279     5.805    FIR1/pe2/mult1/out_x_est[0]_1[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     5.931 r  FIR1/pe2/mult1/out_x_est[0]_INST_0_i_5/O
+                         net (fo=17, unplaced)        0.300     6.231    FIR1/pe3/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     6.274 r  FIR1/pe3/add1/plusOp_carry_i_7__0/O
+                         net (fo=1, unplaced)         0.000     6.274    FIR1/pe4/add1/plusOp_carry_i_8__1_0[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     6.520 r  FIR1/pe4/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     6.527    FIR1/pe4/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.577 r  FIR1/pe4/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     6.577    FIR1/pe4/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     6.627 r  FIR1/pe4/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.627    FIR1/pe4/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     6.743 f  FIR1/pe4/add1/plusOp_carry__2/O[2]
+                         net (fo=6, unplaced)         0.276     7.019    FIR1/pe3/add1/out_x_est[0][0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     7.145 r  FIR1/pe3/add1/out_x_est[0]_INST_0_i_3/O
+                         net (fo=16, unplaced)        0.298     7.443    FIR1/pe4/add1/c_temp1__1_0
+                         LUT5 (Prop_lut5_I2_O)        0.043     7.486 r  FIR1/pe4/add1/plusOp_carry_i_7__1/O
+                         net (fo=1, unplaced)         0.000     7.486    FIR1/pe5/add1/out_x_est[4][1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     7.732 r  FIR1/pe5/add1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     7.739    FIR1/pe5/add1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.789 r  FIR1/pe5/add1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     7.789    FIR1/pe5/add1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     7.839 r  FIR1/pe5/add1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000     7.839    FIR1/pe5/add1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     7.955 f  FIR1/pe5/add1/plusOp_carry__2/O[2]
+                         net (fo=5, unplaced)         0.272     8.227    FIR1/pe4/mult1/out_x_est[0]_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.126     8.353 r  FIR1/pe4/mult1/out_x_est[14]_INST_0_i_1/O
+                         net (fo=24, unplaced)        0.308     8.661    FIR1/pe5/add1/c_temp1__1
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.704 r  FIR1/pe5/add1/minusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     8.704    LMS1/PE1_1/SOUS1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     8.950 r  LMS1/PE1_1/SOUS1/minusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     8.957    LMS1/PE1_1/SOUS1/minusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.111 r  LMS1/PE1_1/SOUS1/minusOp_carry__0/O[3]
+                         net (fo=8, unplaced)         0.494     9.605    FIR1/pe5/add1/multOp_1[3]
+                         LUT6 (Prop_lut6_I0_O)        0.120     9.725 r  FIR1/pe5/add1/multOp_i_1/O
+                         net (fo=23, unplaced)        0.434    10.159    LMS1/PE1_1/MULT1/A[7]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[14])
+                                                      2.392    12.551 r  LMS1/PE1_1/MULT1/multOp/P[14]
+                         net (fo=1, unplaced)         0.434    12.984    LMS1/PE1_1/MULT1/multOp_n_91
+                         LUT2 (Prop_lut2_I0_O)        0.043    13.027 r  LMS1/PE1_1/MULT1/multOp_i_1/O
+                         net (fo=55, unplaced)        0.434    13.461    LMS1/PE2_1/MUL1/B[7]
+                         DSP48E1 (Prop_dsp48e1_B[17]_P[1])
+                                                      2.280    15.741 r  LMS1/PE2_1/MUL1/multOp/P[1]
+                         net (fo=1, unplaced)         0.434    16.174    LMS1/PE2_1/REG2/P[1]
+                         LUT3 (Prop_lut3_I2_O)        0.043    16.217 r  LMS1/PE2_1/REG2/plusOp_carry_i_3/O
+                         net (fo=1, unplaced)         0.000    16.217    LMS1/PE2_1/ADD1/S[1]
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246    16.463 r  LMS1/PE2_1/ADD1/plusOp_carry/CO[3]
+                         net (fo=1, unplaced)         0.007    16.470    LMS1/PE2_1/ADD1/plusOp_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.520 r  LMS1/PE2_1/ADD1/plusOp_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000    16.520    LMS1/PE2_1/ADD1/plusOp_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050    16.570 r  LMS1/PE2_1/ADD1/plusOp_carry__1/CO[3]
+                         net (fo=1, unplaced)         0.000    16.570    LMS1/PE2_1/ADD1/plusOp_carry__1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116    16.686 r  LMS1/PE2_1/ADD1/plusOp_carry__2/O[2]
+                         net (fo=15, unplaced)        0.297    16.983    LMS1/PE2_1/REG2/out_r_temp_reg[1]_0[2]
+                         LUT5 (Prop_lut5_I2_O)        0.126    17.109 r  LMS1/PE2_1/REG2/out_r_temp[2]_i_1/O
+                         net (fo=1, unplaced)         0.000    17.109    LMS1/PE2_1/REG2/i_r[2]
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=106, unset)          0.483    10.483    LMS1/PE2_1/REG2/clk
+                         FDCE                                         r  LMS1/PE2_1/REG2/out_r_temp_reg[2]/C
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         FDCE (Setup_fdce_C_D)        0.041    10.488    LMS1/PE2_1/REG2/out_r_temp_reg[2]
+  -------------------------------------------------------------------
+                         required time                         10.488    
+                         arrival time                         -17.109    
+  -------------------------------------------------------------------
+                         slack                                 -6.621    
+
+
+
+

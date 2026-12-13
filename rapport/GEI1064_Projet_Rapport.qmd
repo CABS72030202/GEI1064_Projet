@@ -1,0 +1,1573 @@
+---
+lang: fr
+crossref:
+  tbl-prefix: "Tableau"
+  fig-prefix: "Figure"
+  eq-prefix: "Équation"
+  sec-prefix: "Section"
+format:
+  pdf:
+    pdf-engine: xelatex
+    pdf-engine-opts:
+      - "-shell-escape"
+    fontsize: 12pt
+    toc: true
+    toc-title: "Table des matières"
+    toc-depth: 3
+    lof: true
+    lot: true
+    number-sections: true
+    colorlinks: true
+    geometry:
+      - margin=2.5cm
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \setmainfont{Arial}
+        \setmonofont{Consolas}
+        \setmathrm{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,Scale=1.0]
+        \usepackage[section]{placeins}
+        \usepackage{needspace}
+        \usepackage{fancyhdr}
+        \usepackage{titlesec}
+        \titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{1em}{}
+        \titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection.}{1em}{}
+        \titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection.}{1em}{}
+        \titleformat{\paragraph}{\normalfont\normalsize\bfseries}{\theparagraph.}{1em}{}
+        \titlespacing*{\paragraph}{0pt}{2.5ex plus 1ex minus .2ex}{0.5em}
+        \titleformat{\subparagraph}{\normalfont\normalsize\itshape}{\thesubparagraph.}{1em}{}
+        \titlespacing*{\subparagraph}{0pt}{2.5ex plus 1ex minus .2ex}{0.5em}
+        \usepackage{caption}
+        \usepackage{array}
+        \usepackage{booktabs}
+        \setlength{\emergencystretch}{3em}
+        \AtBeginDocument{\NewCommandCopy{\origtexttt}{\texttt}\RenewDocumentCommand{\texttt}{m}{\origtexttt{\def\_{\textunderscore\allowbreak}#1}}}
+        \captionsetup[table]{name=Tableau,labelsep=period}
+        \captionsetup[figure]{name=Figure,labelsep=period}
+        \usepackage[titles]{tocloft}
+        \renewcommand{\cftsecaftersnum}{.}
+        \renewcommand{\cftsubsecaftersnum}{.}
+        \renewcommand{\cftsubsubsecaftersnum}{.}
+        \setlength{\cftsubsecnumwidth}{2.8em}
+        \setlength{\cftsecnumwidth}{2.2em}
+        \usepackage{etoolbox}
+        \AfterEndPreamble{
+          \renewcommand{\listfigurename}{Liste des figures}
+          \renewcommand{\listtablename}{Liste des tableaux}
+          \pretocmd{\tableofcontents}{\addcontentsline{toc}{section}{\contentsname}}{}{}
+          \pretocmd{\listoffigures}{\clearpage\phantomsection\addcontentsline{toc}{section}{\listfigurename}}{}{}
+          \pretocmd{\listoftables}{\clearpage\phantomsection\addcontentsline{toc}{section}{\listtablename}}{}{}
+        }
+        \usepackage{tcolorbox}
+        \tcbuselibrary{skins,breakable,minted}
+        \setminted{breaklines=true,breakanywhere=true}
+        \let\listoflistings\relax
+        \newtcolorbox{cmdbox}{colback=gray!8,colframe=gray!40,fontupper=\ttfamily\small,breakable,boxrule=0.4pt,arc=2pt,left=8pt,right=8pt,top=4pt,bottom=4pt}
+        \newtcolorbox{_langbox}{colback=gray!8,colframe=gray!40,breakable,boxrule=0.4pt,arc=2pt,left=8pt,right=8pt,top=4pt,bottom=4pt}
+        \newenvironment{junosbox}{\VerbatimEnvironment\begin{_langbox}\begin{minted}[fontsize=\small,style=friendly]{text}}{\end{minted}\end{_langbox}}
+        \newenvironment{cbox}{\VerbatimEnvironment\begin{_langbox}\begin{minted}[fontsize=\small,style=friendly]{c}}{\end{minted}\end{_langbox}}
+        \newenvironment{cppbox}{\VerbatimEnvironment\begin{_langbox}\begin{minted}[fontsize=\small,style=friendly]{cpp}}{\end{minted}\end{_langbox}}
+        \newenvironment{pythonbox}{\VerbatimEnvironment\begin{_langbox}\begin{minted}[fontsize=\small,style=friendly]{python}}{\end{minted}\end{_langbox}}
+        \newenvironment{matlabbox}{\VerbatimEnvironment\begin{_langbox}\begin{minted}[fontsize=\small,style=friendly]{matlab}}{\end{minted}\end{_langbox}}
+        \newenvironment{bashbox}{\VerbatimEnvironment\begin{_langbox}\begin{minted}[fontsize=\small,style=friendly]{bash}}{\end{minted}\end{_langbox}}
+        \newenvironment{vhdlbox}{\VerbatimEnvironment\begin{_langbox}\begin{minted}[fontsize=\small,style=friendly]{vhdl}}{\end{minted}\end{_langbox}}
+        \newenvironment{htmlbox}{\VerbatimEnvironment\begin{_langbox}\begin{minted}[fontsize=\small,style=friendly]{html}}{\end{minted}\end{_langbox}}
+        \usepackage{tikz}
+        \usetikzlibrary{positioning,arrows.meta}
+        \usepackage{adjustbox}
+        \tikzset{op/.style={draw,rounded corners=3pt,fill=blue!5,font=\small,align=center,inner sep=3pt,minimum height=10mm},sig/.style={-{Latex},thick},reg/.style={-{Latex},very thick,red!70!black},dl/.style={font=\footnotesize,red!70!black}}
+        \newcommand{\sectionbreak}{\clearpage}
+        \newlength{\titlebiggap}
+        \setlength{\titlebiggap}{1.9cm}
+        \newlength{\titlesmalllgap}
+        \setlength{\titlesmalllgap}{0.5cm}
+        \pagestyle{fancy}
+        \fancyhead[L]{GEI1064 --- Conception en VLSI}
+        \fancyhead[R]{Projet de session --- Égaliseur adaptatif FIR-LMS}
+        \fancyfoot[C]{\thepage}
+        \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}}
+    include-before-body:
+      text: |
+        \begin{titlepage}
+        \centering
+        \vfill
+        UNIVERSITÉ DU QUÉBEC À TROIS-RIVIÈRES
+        \vfill
+        RAPPORT DE PROJET DE SESSION\\[\titlesmalllgap]
+        PRÉSENTÉ À\\[\titlesmalllgap]
+        M. MESSAOUD AHMED OUAMEUR
+        \vfill
+        COMME EXIGENCE PARTIELLE\\[\titlesmalllgap]
+        DU COURS\\[\titlesmalllgap]
+        CONCEPTION EN VLSI (GEI1064-00)
+        \vfill
+        PAR\\[\titlebiggap]
+        YOHAN LEFEBVRE\\[\titlesmalllgap]
+        SÉBASTIEN CABANA\\[\titlesmalllgap]
+        SIMON PELLERIN\\[\titlesmalllgap]
+        ZACHARY BESSETTE
+        \vfill
+        PROJET DE SESSION --- ÉGALISEUR ADAPTATIF FIR-LMS :\\[\titlesmalllgap]
+        RELAXED LOOK-AHEAD ET CUT-SET RETIMING SUR FPGA
+        \vfill
+        14 DÉCEMBRE 2026
+        \vfill
+        \end{titlepage}
+        \newcounter{savepage}
+        \pagenumbering{roman}
+        \setcounter{page}{2}
+---
+
+# Résumé exécutif {.unnumbered}
+
+```{=latex}
+\setcounter{savepage}{\value{page}}
+\pagenumbering{arabic}
+\setcounter{page}{\value{savepage}}
+```
+
+Un filtre adaptatif ajuste lui-même ses coefficients pour corriger un signal déformé, par exemple par un canal de communication. En matériel, ce type de filtre est difficile à accélérer, parce que chaque nouveau coefficient dépend de celui qui vient d'être calculé. Ce projet étudie deux transformations qui contournent cette limite sur FPGA. La première, le *relaxed look-ahead*, ajoute volontairement des retards dans la boucle d'adaptation. La seconde, le *cut-set retiming*, déplace ensuite ces registres à l'intérieur du circuit pour raccourcir le plus long chemin combinatoire.
+
+Quatre versions d'un même égaliseur à cinq coefficients ont été conçues dans Vitis Model Composer : un filtre FIR fixe (A0), un LMS conventionnel (A1), un LMS transformé par relaxed look-ahead (A2) et cette même architecture après retiming (A3). Chaque modèle a été comparé à une référence MATLAB écrite séparément, puis synthétisé avec Vivado pour le FPGA xc7k160tfbg676-3 avec une horloge visée de 10 ns. Les quatre modèles reproduisent MATLAB sans aucun écart.
+
+Le LMS conventionnel ne respecte pas la contrainte de 10 ns : son chemin critique atteint 13,77 ns, ce qui limite la fréquence à 72,5 MHz. Le relaxed look-ahead seul ramène ce chemin à 9,42 ns. Après le retiming, A3 descend à 4,80 ns, soit 204,8 MHz, presque trois fois la fréquence de A1, tout en convergeant aussi bien. Ce gain a un prix : deux cycles de latence de plus et environ 3,7 fois plus de bascules que A1, à cause des registres ajoutés.
+
+Une étude de la précision a ensuite montré que les mots peuvent passer de 16 à 14 bits si le format est choisi séparément pour chaque groupe de signaux. Cette configuration, appelée P1_TRUNC, retire 18 % des LUT et 12 % des bascules de A3 sans aucun débordement, et la convergence reste pratiquement la même.
+
+L'équipe recommande donc A3 en précision P1_TRUNC lorsque l'application demande un débit élevé, au-delà d'environ 70 millions d'échantillons par seconde. À la cadence nominale du projet, 20 millions d'échantillons par seconde, A1 suffit déjà : les deux transformations deviennent intéressantes seulement si l'on vise une horloge plus rapide ou une bonne marge de timing.
+
+Le dépôt GitHub public du projet se trouve à l'adresse <https://github.com/CABS72030202/GEI1064_Projet>.
+
+# Objectif du projet et contrat expérimental commun
+
+## Objectif
+
+Le projet consiste à concevoir, valider et comparer quatre architectures qui réalisent le même égaliseur adaptatif FIR–LMS à cinq coefficients. Pour chacune, on mesure le chemin critique, la fréquence maximale, la latence, les ressources FPGA, la précision numérique et la convergence. Pour que les différences observées puissent vraiment être attribuées aux transformations, toutes les architectures sont réalisées dans les mêmes conditions. Cette section décrit ces conditions communes.
+
+## Conceptions indépendantes
+
+Avant de fixer l'architecture officielle, chaque membre ou sous-groupe a d'abord proposé sa propre solution, sans harmoniser les schémas. Ces trois propositions, leurs auteurs et la raison du choix final sont présentés à la @sec-equipe.
+
+## Outils et cible
+
+Le @tbl-outils compare les versions demandées dans l'énoncé à celles qui ont été utilisées. MATLAB R2021a/b n'était pas disponible sur le poste de travail, c'est donc la version R2022a, compatible avec Model Composer 2022.2, qui a été employée. MATLAB sert seulement à générer les données, à exécuter les références et à simuler les modèles ; ce changement n'a aucun effet sur la synthèse, mais il est tout de même signalé.
+
+| Outil | Version demandée | Version utilisée |
+|:---|:---|:---|
+| Vitis Model Composer | 2022.2 | 2022.2 |
+| Vivado | 2022.2 | 2022.2 |
+| MATLAB | R2021a ou R2021b | R2022a |
+| FPGA | xc7k160tfbg676-3 | xc7k160tfbg676-3 |
+
+: Versions des outils et cible matérielle. {#tbl-outils}
+
+## Filtre FIR de référence
+
+Le filtre comporte $N=5$ coefficients. L'architecture A0 calcule simplement
+
+$$
+y(n)=\sum_{k=0}^{4} w_k\,x(n-k)
+$$ {#eq-fir}
+
+avec des coefficients $w_k$ constants. Aucun jeu de données n'étant fourni avec l'énoncé, ces coefficients ont été obtenus en exécutant d'abord un LMS en virgule flottante sur le jeu officiel, puis en quantifiant ses poids finaux en Fix16,14. A0 correspond donc à l'égaliseur « figé » que A1 doit retrouver par adaptation, ce qui rend les deux architectures faciles à comparer. Les valeurs se trouvent dans `A0_FIR_coefficients.csv`.
+
+## LMS conventionnel
+
+L'architecture A1 calcule la sortie, l'erreur et la mise à jour des coefficients avec les équations habituelles du LMS :
+
+$$
+\begin{aligned}
+y(n)&=w^T(n-1)\,x(n),\\
+e(n)&=d(n)-y(n),\\
+w(n)&=w(n-1)+\mu\,e(n)\,x(n).
+\end{aligned}
+$$ {#eq-lms}
+
+Dans ces équations, $w(n)$ est le vecteur des cinq coefficients et $x(n)=[x(n),\allowbreak\ {x(n-1)},\allowbreak\ \ldots,\allowbreak\ {x(n-4)}]^T$ celui des cinq derniers échantillons d'entrée. Le pas d'adaptation vaut $\mu=0{,}25$ et les coefficients partent de zéro.
+
+## Relaxed look-ahead
+
+L'architecture A2 ajoute $D_1=5$ registres sur le retour de l'erreur et $D_2=3$ registres dans la boucle qui mémorise les coefficients. La somme du look-ahead garde ses $L_A=D_2=3$ termes. La transformation est expliquée en détail à la @sec-a2.
+
+## Cut-set retiming
+
+L'architecture A3 part d'une copie de A2 et déplace une partie des registres $D_1$ et $D_2$ à travers des cut-sets (@sec-a3). Elle calcule exactement les mêmes valeurs que A2, avec deux cycles de retard.
+
+## Jeu de données
+
+Le jeu officiel contient $N_s=2000$ échantillons. Il est généré par `gen_dataset.m`, une adaptation du script d'égalisation de canal `FIR_LMS_EQ.m` du laboratoire A1. Le signal désiré $d(n)$ est une suite de symboles binaires $\pm0{,}5$. L'entrée $x(n)$ est la sortie du canal $h=[0{,}5976;\ 0{,}02873;\ -0{,}1360;\ 0{,}02210;\ 0{,}00964]$, à laquelle on ajoute un bruit blanc gaussien. La graine aléatoire est fixée (`rng(1)`) pour que le jeu soit toujours le même.
+
+Dans le script du laboratoire A1, le bruit était multiplié par $10^{-\mathrm{SNR}}$, ce qui le rendait presque nul. Ici, la puissance du bruit est calculée à partir de celle du signal, ce qui donne un vrai SNR de 30 dB. Les signaux $x(n)$ et $d(n)$ sont ensuite quantifiés une seule fois en Fix16,14 et enregistrés dans `dataset.mat`. MATLAB et Model Composer lisent donc exactement les mêmes valeurs.
+
+## Horloge et cadence d'échantillonnage
+
+La période d'échantillonnage nominale est $T_s=50$ ns, soit 20 millions d'échantillons par seconde. Pour la synthèse, l'équipe a choisi une horloge visée $T_{\mathrm{clk,target}}=10$ ns. Ce choix vient des laboratoires précédents : en HLS (laboratoires A), l'horloge visée était déjà de 10 ns et l'outil estimait une période de 6,6 à 7,0 ns, alors qu'au laboratoire B3, le LMS conventionnel en VHDL ne respectait pas cette contrainte (WNS de −8,4 ns après synthèse). Avec 10 ns, on s'attend donc à voir A1 échouer, ce qui permet de bien mesurer l'apport des transformations. Cette horloge donne aussi cinq cycles par période d'échantillonnage, ce qui laisse de la marge.
+
+La même contrainte est appliquée à A0–A3, aux versions de A3 en précision réduite (appelées P0, P1 et P2 et présentées à la @sec-ch11) et aux reproductions des laboratoires A et B. Dans tous les cas, la fréquence maximale est estimée à partir du WNS (*worst negative slack*) donné par Vivado :
+
+$$
+F_{\mathrm{max}}=\frac{1}{T_{\mathrm{clk,target}}-\mathrm{WNS}}.
+$$ {#eq-fmax}
+
+## Format numérique de départ
+
+Le @tbl-format0 résume le format numérique commun à A0–A3. Selon la convention de Model Composer, Fix16,14 désigne un mot signé de 16 bits en complément à deux, dont 14 bits fractionnaires, ce qui couvre l'intervalle $[-2,\,2)$. Les produits et les sommes gardent toute leur précision ; seuls les signaux mémorisés ou réinjectés dans une boucle sont ramenés à 16 bits. La multiplication par $\mu=0{,}25$ est exacte, puisqu'il s'agit d'un simple décalage de deux bits. Ce format est revu à la @sec-ch11.
+
+| Signal | Format | Conversion |
+|:---:|:---:|:---|
+| $x(n)$, $d(n)$ | Fix16,14 | Quantifiés une fois à la génération du jeu |
+| | | |
+| Produits et sommes | Pleine précision | Aucune |
+| | | |
+| $y(n)$, $e(n)$, $\mu e(n)x(n-k)$, $w_k(n)$ | Fix16,14 | Troncature et saturation |
+
+: Format numérique de départ de A0 à A3. {#tbl-format0 tbl-colwidths="[45,25,30]"}
+
+## Conditions identiques
+
+La cible, le jeu de données, le nombre d'échantillons, le pas $\mu$, les conditions initiales nulles, les versions des outils, la contrainte de 10 ns, la façon de faire la synthèse et la méthode de validation sont les mêmes pour toutes les comparaisons. D'une architecture à l'autre, seuls la structure et la position des registres changent (A0 à A3), ou seulement les formats numériques pour A3 (P0 à P2).
+
+## Notation
+
+La notation de l'énoncé est conservée ($N$, $N_s$, $T_s$, $T_{\mathrm{clk,target}}$, $T_{\mathrm{CP,Ai}}$, $F_{\mathrm{max,Ai}}$, $L_{\mathrm{Ai}}$). Trois notations sont ajoutées : $L_A$, le nombre de termes gardés dans la somme du relaxed look-ahead ; $u_k(n)$, la correction quantifiée du coefficient $k$, c'est-à-dire $\mu e(n)x(n-k)$ ramené à 16 bits ; et $T_M$ et $T_A$, les délais d'une multiplication et d'une addition, mesurés à la @sec-a1-theorie.
+
+## Question centrale
+
+Le projet cherche à répondre à une question : comment le relaxed look-ahead et le cut-set retiming modifient-ils le chemin critique, le débit, la latence, les ressources et le comportement numérique d'un FIR–LMS ? Les sections 3 à 10 y répondent étape par étape.
+
+# Preuves obligatoires, traçabilité et reproductibilité
+
+## Principe
+
+Toutes les valeurs du rapport proviennent d'un fichier du dossier de preuves, et aucune valeur n'est recopiée à la main. Les modèles Model Composer ont été construits directement dans Simulink, puis validés contre leur référence MATLAB. Les références, les CSV et les graphiques sont produits par des scripts MATLAB, et les rapports de timing et de ressources par le script Vivado `run_synth.tcl`. Le fichier `EVIDENCE_INDEX.md` relie chaque résultat important à son modèle, à son CSV et à son rapport brut, et `EVALUATION_TRACEABILITY.csv` indique où chaque critère de la grille est traité.
+
+## Validation MATLAB
+
+Chaque architecture possède une référence MATLAB écrite séparément du modèle (@tbl-refs). Pour que la comparaison soit exacte, ces références appliquent les mêmes quantifications que les modèles grâce à la fonction `qfix.m`, qui reproduit le comportement des blocs Convert de Model Composer. Toutes les architectures ont un registre à l'entrée et un registre à la sortie du sous-système testé ; ils servent seulement à obtenir des chemins mesurables par Vivado et expliquent la latence de deux cycles de A0, A1 et A2.
+
+| Architecture | Référence MATLAB | Modèle Model Composer | Latence $L$ |
+|:---:|:---|:---|:---:|
+| A0 | `A0_FIR_reference.m` | `A0_FIR.slx` | 2 |
+| A1 | `A1_LMS_reference.m` | `A1_LMS.slx` | 2 |
+| A2 | `A2_RLA_reference.m` | `A2_RLA_D1_5_D2_3.slx` | 2 |
+| A3 | `A2_RLA_reference.m` (via `A3_compare.m`) | `A3_RLA_Retimed.slx` | 4 |
+
+: Références MATLAB, modèles et latences mesurées. {#tbl-refs tbl-colwidths="[17,35,33,15]"}
+
+## Métriques de validation
+
+Pour comparer un modèle à sa référence, le script `val_metrics.m` calcule l'écart maximal $E_{\mathrm{max}}$, l'erreur absolue moyenne (MAE) et l'erreur quadratique moyenne (MSE) sur $y$ et sur $e$, ainsi que l'écart maximal sur les coefficients $E_{w,\mathrm{max}}$. La latence est d'abord détectée automatiquement, comme le décalage qui rend les deux séquences les plus proches. Pour les quatre architectures, toutes ces métriques valent exactement zéro : les modèles sont bit-exacts par rapport à MATLAB. Le script `compute_project_metrics.m` permet de recalculer ces valeurs directement à partir des CSV remis.
+
+## Fichiers CSV
+
+Les vingt CSV exigés se trouvent dans le dossier `01_CSV/`. Les signaux et les coefficients sont écrits par `export_results.m`, et les colonnes de comparaison entre A2 et A3 par `A3_compare.m`. Les tableaux de synthèse (`timing_comparison`, `resource_comparison`, `architecture_summary`, `A0_A3_comparison` et `cross_flow_comparison`) sont produits par `collect_results.py` à partir des rapports Vivado. Les fichiers `chapter11_*` viennent de l'étude de précision, et `final_decision.csv` résume la décision de la @sec-decision.
+
+## Figures
+
+Les graphiques sont produits par les mêmes scripts MATLAB que les CSV : `export_results.m` pour chaque architecture, `A3_compare.m` pour l'écart entre A2 et A3 et `ch11_statistics.m` pour la matrice de corrélation. Pour chaque architecture adaptative, le script trace la sortie $y(n)$ comparée à $d(n)$, l'erreur $e(n)$, la moyenne glissante de $e^2(n)$ sur 20 échantillons et l'évolution des cinq coefficients. Les courbes MATLAB et Model Composer y sont superposées, mais comme les modèles sont bit-exacts, elles se confondent. C'est pourquoi le rapport ne reprend pas toutes ces figures et montre surtout l'écart $|\Delta y(n)|$ entre les deux et les courbes de convergence. Le script `cp_migration.m` lit le pire chemin de chaque rapport de timing de Vivado et additionne les délais par type de bloc, ce qui donne la figure de composition du chemin critique de la @sec-comp. Enfin, les graphes de flot de données des sections 4 à 6 sont des schémas dessinés directement dans le rapport.
+
+## Timing, cross-probing et ressources
+
+Pour chaque architecture, Model Composer génère le code VHDL, qui est ensuite synthétisé dans Vivado 2022.2 pour la puce xc7k160tfbg676-3 avec une horloge de 10 ns. Chaque synthèse produit un résumé de timing, la liste détaillée des pires chemins et un rapport d'utilisation des ressources.
+
+Pour le cross-probing, on profite du fait que les noms des cellules dans Vivado reprennent la hiérarchie des blocs Model Composer, par exemple `a1_lms_dut/fir/mult0`. On peut donc associer chaque cellule du pire chemin à un bloc du modèle ; cette correspondance est enregistrée dans `critical_path_blocks.csv`. Les blocs traversés sont ensuite colorés en rouge dans une copie du modèle, ce qui donne les figures de cross-probing des sections 3 à 6.
+
+## Comparaison avec les laboratoires A et B
+
+Les laboratoires A et B visaient tous la puce xc7k160t-fbg484-2. Leurs résultats ne sont donc pas directement comparables à ceux du projet. Les solutions utiles ont été refaites sur la puce xc7k160tfbg676-3 à 10 ns, avec Vitis HLS 2022.2 et Vivado 2022.2 : la solution HLS A2, seule solution du laboratoire A validée en virgule fixe, la solution HLS A3-S3, qui avait le meilleur débit, la variante intermédiaire A3-S1 et la solution VHDL du laboratoire B3. Les rapports d'origine et les rapports refaits sont conservés dans `04_CROSS_FLOW/`, et la comparaison est présentée à la @sec-crossflow.
+
+## Fichier de synthèse
+
+Le fichier `architecture_summary.csv` regroupe, pour A0 à A3, le chemin critique, le WNS, la fréquence maximale, la latence, les ressources et les écarts entre MATLAB et Model Composer. C'est le meilleur point de départ pour vérifier rapidement les résultats du rapport.
+
+# Architecture A0 – FIR de référence {#sec-a0}
+
+## Rôle et structure du filtre
+
+A0 sert de point de comparaison non adaptatif : il calcule l'@eq-fir en forme directe avec les coefficients fixes définis à la section 1. Le modèle de la @fig-a0 contient une ligne de quatre retards (`xd1` à `xd4`), cinq constantes pour les coefficients, cinq multiplicateurs, une chaîne de quatre additionneurs et un bloc de conversion de sortie `conv_y`. Les registres `reg_x` et `reg_y` placés à l'entrée et à la sortie servent seulement à rendre les chemins mesurables par Vivado ; on les retrouve dans toutes les architectures. Aucun registre d'optimisation n'a été ajouté.
+
+![Modèle de A0.](../figures/models/A0_FIR__A0_FIR_DUT.png){#fig-a0 width=100% fig-pos="H"}
+
+## Formats dans le filtre
+
+Le @tbl-a0-types montre comment la largeur des mots évolue dans le filtre. Le produit de deux nombres Fix16,14 est un Fix32,28, puis chaque addition ajoute un bit entier pour éviter tout débordement. Cette croissance est conservée jusqu'au bout de la chaîne, et seule la sortie est ramenée à 16 bits.
+
+\newpage
+
+| Signal | Format | Remarque |
+|:---|:---|:---|
+| $x(n)$, $w_k$ | Fix16,14 | Entrées |
+| $p_k=w_k\,x(n-k)$ | Fix32,28 | Produit exact |
+| `add1` à `add4` | Fix33,28 à Fix36,28 | Un bit entier de plus par addition |
+| $y(n)$ (`conv_y`) | Fix16,14 | Troncature et saturation |
+
+: Évolution des formats dans A0. {#tbl-a0-types}
+
+## Validation et latence
+
+Le script `A0_FIR_reference.m` calcule le même filtre en considérant que $x(n)=0$ pour $n<0$, avec la même conversion de sortie. La latence mesurée est de $L_{\mathrm{A0}}=2$ cycles : un cycle pour `reg_x` et un pour `reg_y`. Une fois ce décalage compensé, les écarts sur la sortie sont nuls pour les 2000 échantillons (`A0_FIR_signals.csv`), et la @fig-a0out le confirme.
+
+![Sortie de A0 et écart entre MATLAB et Model Composer.](../figures/A0_output.png){#fig-a0out width=95% fig-pos="H"}
+
+\newpage
+
+## Résultats de synthèse
+
+Le @tbl-a0 rassemble les résultats demandés pour A0. Le circuit respecte la contrainte de 10 ns avec une marge de 2,15 ns, ce qui correspond à une fréquence maximale de 127,4 MHz.
+
+| Métrique | A0 |
+|:---|---:|
+| $N_s$ | 2000 |
+| Largeur du mot d'entrée / bits fractionnaires | 16 / 14 |
+| Latence [cycles] | 2 |
+| $E_{\mathrm{max},y}$ / $\mathrm{MAE}_y$ / $\mathrm{MSE}_y$ | 0 / 0 / 0 |
+| LUT / FF / DSP / BRAM | 154 / 96 / 5 / 0 |
+| Horloge visée [ns] | 10 |
+| Chemin critique [ns] | 7,828 |
+| WNS [ns] | +2,152 |
+| $F_{\mathrm{max}}$ [MHz] | 127,4 |
+| Timing | respecté |
+
+: Résultats de A0. {#tbl-a0}
+
+Le pire chemin part de `reg_x`, passe par le multiplicateur `mult0` (un DSP48E1, 2,79 ns), puis par les quatre additionneurs `add1` à `add4` (4,81 ns au total), avant d'arriver à `reg_y`. La @fig-a0cp montre ces blocs en rouge dans le modèle.
+
+![Chemin critique de A0 (blocs en rouge).](../figures/models/A0_critical_path.png){#fig-a0cp width=100% fig-pos="H"}
+
+## Analyse des résultats
+
+MATLAB et Model Composer donnent exactement les mêmes valeurs, puisque les deux calculs utilisent les mêmes produits exacts et la même troncature finale. La latence de deux cycles vient uniquement des registres d'entrée et de sortie : le filtre lui-même est entièrement combinatoire.
+
+Le chemin critique s'explique par la forme directe du filtre. Le produit $p_0=w_0\,x(n)$ entre au début de la chaîne d'addition et doit donc traverser les quatre additionneurs, dont la largeur passe de 33 à 36 bits. Le chemin est ainsi formé d'une multiplication suivie de quatre additions en série. Plusieurs modifications pourraient le raccourcir sans changer le résultat : la forme transposée, qui ne laisse qu'une addition entre deux registres, des registres de pipeline après les multiplicateurs, un arbre d'addition à trois niveaux, ou encore les registres internes des DSP48E1. Elles n'ont pas été appliquées, car A0 doit rester une référence simple.
+
+Les ressources correspondent bien à la structure. Les cinq DSP réalisent les cinq multiplications. Les 96 bascules se répartissent entre `reg_x` (16 bits), les quatre retards de 16 bits et `reg_y` (16 bits). Les 154 LUT forment les additionneurs et la logique de saturation, et aucune BRAM n'est nécessaire.
+
+# Architecture A1 – FIR–LMS conventionnel {#sec-a1}
+
+## Fonctionnement et structure
+
+A1 réalise l'@eq-lms sans aucune transformation. À chaque échantillon, le circuit calcule d'abord la sortie $y(n)$ dans le sous-système `FIR`. L'erreur $e(n)$ est ensuite obtenue par `sub_e` et `conv_e`, puis multipliée par $\mu$ dans `cmult_mu`, ce qui revient à un décalage de deux bits. Les cinq corrections $u_k(n)$ sont calculées par `upd_mult_k` et `conv_u_k`, puis ajoutées aux coefficients par `upd_add_k` et `conv_w_k`. Les nouveaux coefficients sont enfin mémorisés dans `w_reg_k` pour l'échantillon suivant.
+
+Le modèle de la @fig-a1 sépare donc le calcul du filtre (`FIR`) de celui de la mise à jour (`LMS_update`). Il fournit à chaque échantillon $y(n)$, $e(n)$ et les cinq coefficients.
+
+![Modèle de A1.](../figures/models/A1_LMS__A1_LMS_DUT.png){#fig-a1 width=100% fig-pos="H"}
+
+## Validation
+
+Le script `A1_LMS_reference.m` refait tout le calcul du LMS avec $\mu=0{,}25$, des coefficients initiaux nuls et les mêmes quantifications que le modèle, sans réutiliser de valeurs déjà calculées. Après compensation d'une latence de $L_{\mathrm{A1}}=2$ cycles, les écarts sur la sortie, sur l'erreur et sur chacun des cinq coefficients sont nuls pour les 2000 échantillons (`A1_LMS_signals.csv` et `A1_LMS_weights.csv`). Le modèle est donc bit-exact.
+
+## Convergence
+
+Le @tbl-a1-conv compare la convergence dans MATLAB et dans Model Composer. L'erreur quadratique moyenne passe de 0,0315 au début à 0,000388 en régime permanent : elle est donc divisée par environ 80, ce qui correspond à un gain de 19,1 dB. Les coefficients finaux sont les mêmes dans les deux cas et valent $[1{,}6643;\ -0{,}0820;\ 0{,}3775;\ -0{,}1023;\ 0{,}0513]$. La @fig-a1w montre que les coefficients se stabilisent après environ 200 échantillons, et la @fig-a1mse montre la baisse de l'erreur qui l'accompagne.
+
+| Métrique | MATLAB | Model Composer |
+|:---|:---:|:---:|
+| $\mathrm{MSE}_{\mathrm{start}}$ (échantillons 1 à 200) | 0,03153 | 0,03153 |
+| $\mathrm{MSE}_{\mathrm{ss}}$ (échantillons 1801 à 2000) | 0,000388 | 0,000388 |
+| $G_e$ [dB] | 19,10 | 19,10 |
+
+: Convergence de A1. {#tbl-a1-conv tbl-colwidths="[50,15,25]"}
+
+![Coefficients de A1.](../figures/A1_weights.png){#fig-a1w width=95% fig-pos="H"}
+
+![Erreur quadratique glissante de A1.](../figures/A1_mse.png){#fig-a1mse width=95% fig-pos="H"}
+
+## Timing et boucle d'adaptation
+
+Le @tbl-a1 résume les résultats de synthèse. A1 ne respecte pas la contrainte de 10 ns : son WNS est de −3,791 ns et sa fréquence maximale de 72,5 MHz.
+
+| Métrique | A1 |
+|:---|---:|
+| Chemin critique [ns] / niveaux de logique | 13,771 / 32 |
+| WNS [ns] | −3,791 (échec) |
+| $F_{\mathrm{max}}$ [MHz] | 72,5 |
+| LUT / FF / DSP / BRAM | 386 / 288 / 10 / 0 |
+| Latence [cycles] | 2 |
+
+: Résultats de synthèse de A1. {#tbl-a1}
+
+Le cross-probing de la @fig-a1cp montre que le pire chemin part du registre de coefficient `w_reg_0` et y revient. Il passe par le multiplicateur du filtre, les quatre additionneurs, la soustraction de l'erreur, le multiplicateur de mise à jour et l'additionneur de mise à jour, avec les conversions entre ces blocs. Autrement dit, toute la boucle d'adaptation (coefficient, sortie, erreur, correction, nouveau coefficient) est parcourue en un seul cycle. La @fig-dfga1 représente cette boucle sous forme de graphe.
+
+::: {#fig-dfga1 fig-pos="H"}
+
+```{=latex}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=5mm]
+\node[op] (w) {$w_0$\\(registre)};
+\node[op,right=of w] (m) {mult0\\(M)};
+\node[op,right=of m] (a) {add1 à add4\\(4A)};
+\node[op,right=of a] (s) {sub\_e\\(A)};
+\node[op,right=of s] (mu) {$\mu$\\(décalage)};
+\node[op,right=of mu] (um) {upd\_mult0\\(M)};
+\node[op,right=of um] (ua) {upd\_add0\\(A)};
+\draw[sig] (w)--(m); \draw[sig] (m)--(a); \draw[sig] (a)--(s); \draw[sig] (s)--(mu); \draw[sig] (mu)--(um); \draw[sig] (um)--(ua);
+\draw[reg] (ua.south) -- ++(0,-7mm) -| node[dl,pos=0.25,below] {1D} (w.south);
+\end{tikzpicture}
+\end{adjustbox}
+```
+
+Graphe de la boucle de A1.
+
+:::
+
+![Chemin critique de A1 (blocs en rouge).](../figures/models/A1_critical_path.png){#fig-a1cp height=93% fig-pos="H"}
+
+## Analyse théorique {#sec-a1-theorie}
+
+Pour estimer la limite théorique de cette boucle, il faut d'abord connaître le délai d'une multiplication et celui d'une addition. Ces délais ont été relevés dans les rapports de timing (`operator_delays.csv`). Une multiplication, c'est-à-dire un DSP48E1 et la connexion qui l'alimente, prend en moyenne $T_M=2{,}84$ ns. Une addition, réalisée avec des LUT et une chaîne de retenue, prend en moyenne $T_A=0{,}94$ ns.
+
+La boucle contient deux multiplications et six additions ou soustractions : quatre dans le filtre, la soustraction de l'erreur et l'addition de mise à jour. Comme elle ne contient qu'un seul registre, l'iteration bound est simplement égal au délai de la boucle :
+
+$$
+T_{\infty,\mathrm{A1}}\approx 2T_M+6T_A=11{,}34\ \text{ns}.
+$$ {#eq-tinf-a1}
+
+Le chemin mesuré atteint 13,77 ns. La différence d'environ 2,4 ns vient surtout des blocs de conversion (environ 1,5 ns au total) et de la logique de saturation de `add4`, qui prend 1,95 ns au lieu de 0,94 ns. Ce modèle simple sous-estime donc un peu le chemin réel, mais il identifie correctement les opérateurs en cause.
+
+Ce calcul montre aussi pourquoi on ne peut pas simplement ajouter un étage de pipeline. Un registre de plus dans la boucle ferait dépendre $w(n)$ de $w(n-2)$ au lieu de $w(n-1)$ : le circuit calculerait alors un autre algorithme, sans garantie de convergence. Pour pipeliner cette boucle, il faut d'abord transformer l'algorithme de façon contrôlée, ce que fait le relaxed look-ahead de A2.
+
+## Comparaison de A0 et A1
+
+Le @tbl-a0a1 compare les deux premières architectures. L'adaptation double le nombre de DSP, puisque les cinq produits $\mu e(n)x(n-k)$ s'ajoutent aux cinq produits du filtre. Les LUT supplémentaires servent au calcul de l'erreur, aux cinq additionneurs de mise à jour et à leurs conversions. Les bascules supplémentaires correspondent aux registres des coefficients (80 bits), au registre de $d(n)$ et aux sorties ajoutées (l'erreur et les cinq coefficients, soit 96 bits). Le chemin critique s'allonge de la partie mise à jour, environ $T_M+2T_A$ plus les conversions.
+
+\newpage
+
+| Métrique | A0 | A1 | Variation |
+|:---|---:|---:|---:|
+| LUT | 154 | 386 | +232 (+150,6 %) |
+| FF | 96 | 288 | +192 (+200 %) |
+| DSP | 5 | 10 | +5 (+100 %) |
+| BRAM | 0 | 0 | 0 |
+| Latence [cycles] | 2 | 2 | 0 |
+| Chemin critique [ns] | 7,83 | 13,77 | +5,94 (+75,9 %) |
+| $F_{\mathrm{max}}$ [MHz] | 127,4 | 72,5 | −54,9 (−43,1 %) |
+
+: Comparaison de A0 et de A1. {#tbl-a0a1}
+
+# Architecture A2 – FIR–LMS avec relaxed look-ahead {#sec-a2}
+
+## Rôle et sources
+
+A2 part de A1 et applique le relaxed look-ahead avec $D_1=5$ et $D_2=3$, sans retiming. La dérivation suit le chapitre 10 de Parhi [1], les notes de cours et l'article de Shanbhag et Parhi [2], qui a introduit cette technique.
+
+La @sec-a1 a montré que le pire chemin de A1 est la boucle d'adaptation au complet. Cette boucle ne contient qu'un registre, et même sa limite théorique (11,34 ns) dépasse les 10 ns visés. Aucune réorganisation du circuit qui garde l'algorithme de A1 ne peut donc respecter la contrainte : il faut modifier l'algorithme lui-même, en contrôlant l'effet sur la convergence.
+
+## Dérivation et graphe
+
+Dans le LMS de l'@eq-lms, le nouveau vecteur de coefficients dépend du précédent, et l'erreur $e(n)$ dépend elle aussi de $w(n-1)$. La boucle d'adaptation ne contient donc qu'un registre, et on ne peut pas y insérer d'étage de pipeline sans changer le calcul. Le relaxed look-ahead règle ce problème en quatre étapes.
+
+On commence par un look-ahead exact. En appliquant $D_2$ fois l'équation de mise à jour, on peut exprimer $w(n)$ en fonction de $w(n-D_2)$ :
+
+$$
+w(n)=w(n-D_2)+\mu\sum_{i=0}^{D_2-1}e(n-i)\,x(n-i).
+$$ {#eq-la}
+
+Cette forme donne exactement les mêmes résultats que l'originale, mais la boucle de mise à jour contient maintenant $D_2$ registres au lieu d'un seul.
+
+On relâche ensuite le délai. Lorsque $\mu$ est petit, le gradient $e(n)\,x(n)$ change lentement d'un échantillon à l'autre. On peut donc le remplacer par sa valeur d'il y a $D_1$ échantillons, $e(n-D_1-i)\,x(n-D_1-i)$. Cette approximation permet de placer $D_1$ registres sur le retour de l'erreur.
+
+La troisième étape consiste à relâcher la somme, en ne gardant que $L_A\le D_2$ termes. Dans ce projet, on garde $L_A=D_2=3$, donc aucun terme n'est retiré. Une version avec $L_A=1$ a aussi été simulée, mais elle diverge avec $\mu=0{,}25$ ; cette proposition est discutée à la @sec-equipe.
+
+Enfin, pour que le calcul du filtre profite lui aussi des registres de $D_2$, la sortie est calculée avec les coefficients $w(n-D_2)$ qui sortent de la mémoire des coefficients. On obtient ainsi les équations réalisées dans A2 :
+
+$$
+y(n)=w^T(n-D_2)\,x(n),\qquad e(n)=d(n)-y(n),
+$$ {#eq-a2-y}
+
+$$
+w(n)=w(n-D_2)+\mu\sum_{i=0}^{L_A-1}e(n-D_1-i)\,x(n-D_1-i),
+$$ {#eq-a2-w}
+
+avec $D_1=5$, $D_2=3$ et $L_A=3$. Ces paramètres ont la même signification dans MATLAB, dans Model Composer, dans les figures et dans les CSV.
+
+Dans le modèle, les $D_1=5$ registres sont placés juste après le calcul de l'erreur (bloc `D1_delay`) ; la correction utilise donc $e(n-5)$ et les entrées $x(n-5)$ à $x(n-9)$. Les $D_2=3$ registres forment la mémoire des coefficients (bloc `D2_weight_storage`), si bien que le filtre et la mise à jour utilisent $w(n-3)$. Enfin, les deux termes supplémentaires de la somme, $u_k(n-6)$ et $u_k(n-7)$, sont obtenus avec deux registres et deux additionneurs par coefficient (bloc `RLA_sum`). La @fig-dfga2 montre le graphe obtenu, que l'on peut comparer à celui de A1 (@fig-dfga1).
+
+::: {#fig-dfga2 fig-pos="H"}
+
+```{=latex}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=5mm]
+\node[op] (w) {$w_0$\\$(n-3)$};
+\node[op,right=of w] (m) {mult0\\(M)};
+\node[op,right=of m] (a) {add1 à add4\\(4A)};
+\node[op,right=of a] (s) {sub\_e\\(A)};
+\node[op,right=9mm of s] (mu) {$\mu$\\(décalage)};
+\node[op,right=of mu] (um) {upd\_mult0\\(M)};
+\node[op,right=of um] (rs) {somme RLA\\(2A)};
+\node[op,right=of rs] (ua) {upd\_add0\\(A)};
+\draw[sig] (w)--(m); \draw[sig] (m)--(a); \draw[sig] (a)--(s);
+\draw[reg] (s)-- node[dl,above] {5D} (mu);
+\draw[sig] (mu)--(um); \draw[sig] (um)--(rs); \draw[sig] (rs)--(ua);
+\draw[reg] (ua.south) -- ++(0,-7mm) -| node[dl,pos=0.25,below] {3D} (w.south);
+\end{tikzpicture}
+\end{adjustbox}
+```
+
+Graphe de A2.
+
+:::
+
+Ces deux graphes contiennent les mêmes opérateurs ; la différence se trouve dans le nombre de registres sur la boucle. Dans A1, la boucle ne contient qu'un seul registre. Le signal doit donc traverser toute la chaîne, soit deux multiplications et six additions, en un seul cycle d'horloge, et c'est ce délai qui fixe la période minimale. Dans A2, la même boucle contient huit registres : cinq après le calcul de l'erreur et trois avant le retour des coefficients. Un registre coupe le chemin combinatoire en deux. Le circuit n'a donc plus besoin de parcourir toute la boucle dans un seul cycle : le filtre et l'erreur sont calculés pendant un cycle, et la mise à jour pendant un autre. C'est ce qui permet de raccourcir la période d'horloge.
+
+En contrepartie, la mise à jour utilise une erreur vieille de cinq échantillons et des coefficients vieux de trois échantillons. Le filtre réagit donc un peu plus lentement au début, comme le montre la convergence détaillée à la @sec-validation-convergence. On remarque aussi que, dans A2, les huit registres sont regroupés à deux endroits. La chaîne « filtre puis erreur » reste donc entière entre deux registres, et c'est elle qui devient le nouveau chemin critique ; le retiming de A3 sert justement à mieux répartir ces registres.
+
+## Iteration bound
+
+L'iteration bound d'un circuit est la plus grande valeur, parmi toutes ses boucles, du délai de la boucle divisé par son nombre de registres :
+
+$$
+T_\infty=\max_{\ell}\ \frac{T_\ell}{w_\ell}.
+$$ {#eq-tinf}
+
+La multiplication par $\mu=0{,}25$ n'est qu'un décalage, elle n'est donc pas comptée. Le @tbl-loops présente les boucles de A1 et de A2.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+| Boucle | Opérateurs | Registres | $T_\ell/w_\ell$ |
+|:---|:---:|:---:|:---:|
+| A1 : $w_0\rightarrow$ filtre $\rightarrow e\rightarrow u_0\rightarrow w_0$ | $2T_M+6T_A$ | 1 | $2T_M+6T_A$ |
+| | | | |
+| A1 : $w_k\rightarrow$ addition de mise à jour $\rightarrow w_k$ | $T_A$ | 1 | $T_A$ |
+| | | | |
+| A2 : $w_0\rightarrow$ filtre $\rightarrow e\rightarrow D_1\rightarrow u_0\rightarrow$ somme $\rightarrow w_0$ | $2T_M+8T_A$ | 8 | $(2T_M+8T_A)/8$ |
+| | | | |
+| A2 : $w_k\rightarrow$ addition de mise à jour $\rightarrow D_2\rightarrow w_k$ | $T_A$ | 3 | $T_A/3$ |
+
+: Boucles de A1 et de A2. {#tbl-loops tbl-colwidths="[50,15,10,25]"}
+
+La grande boucle de A2 contient deux additions de plus que celle de A1, à cause de la somme du look-ahead, mais elle contient aussi huit registres ($D_1+D_2$). Avec $T_M=2{,}84$ ns et $T_A=0{,}94$ ns, on obtient :
+
+$$
+T_{\infty,\mathrm{A2}}=\frac{2T_M+8T_A}{8}=1{,}65\ \text{ns}.
+$$ {#eq-tinf-a2}
+
+La limite théorique est donc environ sept fois plus basse que celle de A1. Le @tbl-tinf la compare au chemin critique mesuré par Vivado.
+
+| Architecture | Iteration bound | Chemin critique mesuré |
+|:---|---:|---:|
+| A1 | 11,34 ns | 13,77 ns |
+| A2 | 1,65 ns | 9,42 ns |
+
+: Iteration bound et chemin critique mesuré. {#tbl-tinf}
+
+L'iteration bound correspond à la meilleure période possible si les registres de chaque boucle étaient parfaitement répartis. Dans A2, les huit registres sont regroupés à deux endroits seulement : $D_1$ juste après l'erreur et $D_2$ juste après la mise à jour. Le chemin réel reste donc bien au-dessus de la limite, ce qui justifie le retiming de A3.
+
+## Référence MATLAB
+
+Le script `A2_RLA_reference.m` programme directement l'@eq-a2-y et l'@eq-a2-w, sur les mêmes 2000 échantillons et avec $\mu=0{,}25$, $D_1=5$, $D_2=3$ et $L_A=3$. Les mémoires de retard partent de zéro : `wbuf` contient les coefficients $w(n-1)$ à $w(n-3)$, et `ubuf` les corrections $u(n-1)$ à $u(n-7)$. A2 est comparée à cette référence et non à celle de A1, puisque les deux algorithmes ne calculent plus la même chose.
+
+## Correspondance entre équations et blocs
+
+Le modèle de A2 est présenté à la @fig-a2. Le @tbl-a2map indique, pour chaque terme des équations, la variable MATLAB et le bloc Model Composer qui le calculent.
+
+![Modèle de A2.](../figures/models/A2_RLA__A2_RLA_DUT.png){#fig-a2 width=100% fig-pos="H"}
+
+\newpage
+
+| Terme | MATLAB (`A2_RLA_reference.m`) | Bloc Model Composer |
+|:---|:---|:---|
+| $x(n)$ à $x(n-9)$ | `xv`, `x(n-5-k)` | `FIR/xd1` à `xd9` |
+| $w(n-D_2)$ | `wbuf(:,D2)` | `D2_weight_storage/d2_w_k` (retard de 3) |
+| $y(n)$ | `qfix(wd2.'*xv)` | `FIR/mult0..4`, `add1..add4`, `conv_y` |
+| $e(n)$ | `e(n)` | `error/sub_e`, `conv_e` |
+| $e(n-D_1)$ | `uall(:,D1+1)` | `D1_delay/d1_e` (retard de 5) |
+| $u_k=Q(\mu e\,x_k)$ | `qfix(mu*e*xv)` | `cmult_mu`, `upd_mult_k`, `conv_u_k` |
+| $\sum_{i=0}^{2}u_k(n-5-i)$ | `sum(uall(:,D1+1:D1+LA),2)` | `RLA_sum` (`rla_add1_k`, `rla_add2_k`) |
+| $w_k(n)=Q(w_k(n-3)+s_k)$ | `qfix(wd2+s)` | `upd_add_k`, `conv_w_k` |
+
+: Correspondance entre les équations de A2, la référence MATLAB et le modèle. {#tbl-a2map tbl-colwidths="[24,38,38]"}
+
+```{=latex}
+\normalsize
+```
+
+## Validation et convergence {#sec-validation-convergence}
+
+Après compensation d'une latence de $L_{\mathrm{A2}}=2$ cycles, le modèle et la référence donnent exactement la même sortie, la même erreur et les mêmes coefficients. Le @tbl-a2conv compare ensuite la convergence de A2 à celle de A1.
+
+| Métrique | A1 | A2 |
+|:---|---:|---:|
+| $\mathrm{MSE}_{\mathrm{start}}$ | 0,03153 | 0,03660 |
+| $\mathrm{MSE}_{\mathrm{ss}}$ | 0,000388 | 0,000386 |
+| $G_e$ [dB] | 19,10 | 19,77 |
+
+: Convergence de A1 et de A2. {#tbl-a2conv}
+
+Comme la mise à jour de A2 utilise une erreur vieille de cinq échantillons, le filtre réagit un peu plus lentement au début : l'erreur moyenne des 200 premiers échantillons est 16 % plus élevée qu'avec A1. En régime permanent, par contre, l'erreur est pratiquement la même (0,5 % d'écart). Le gain $G_e$ un peu plus élevé de A2 vient donc de son erreur de départ plus grande, et non d'une meilleure convergence. Les coefficients finaux de A2 valent $[1{,}6605;\ -0{,}0859;\ 0{,}3779;\ -0{,}1027;\ 0{,}0499]$, soit à peine 0,0057 de différence (norme euclidienne) avec ceux de A1. La @fig-a2mse et la @fig-a2w illustrent ce comportement.
+
+![Erreur quadratique glissante de A2.](../figures/A2_mse.png){#fig-a2mse width=95% fig-pos="H"}
+
+![Coefficients de A2.](../figures/A2_weights.png){#fig-a2w width=95% fig-pos="H"}
+
+## Latence, ressources et timing
+
+Le @tbl-a1a2 compare les résultats de synthèse de A1 et de A2. A2 respecte la contrainte de 10 ns avec une marge de 0,50 ns, alors que A1 échouait.
+
+\newpage
+
+| Métrique | A1 | A2 | Variation |
+|:---|---:|---:|---:|
+| Latence [cycles] | 2 | 2 | 0 |
+| LUT | 386 | 695 | +309 (+80,1 %) |
+| FF | 288 | 544 | +256 (+88,9 %) |
+| DSP / BRAM | 10 / 0 | 10 / 0 | 0 |
+| Chemin critique [ns] | 13,771 | 9,422 | −4,349 |
+| WNS [ns] | −3,791 (échec) | +0,496 (respecté) | +4,287 |
+| $F_{\mathrm{max}}$ [MHz] | 72,5 | 105,2 | +32,7 |
+
+: Comparaison de A1 et de A2. {#tbl-a1a2}
+
+Les gains sur le chemin critique et sur la fréquence dus au relaxed look-ahead sont les suivants :
+
+$$
+\begin{aligned}
+G_{\mathrm{CP}}^{\mathrm{RLA}}&=100\,\frac{13{,}771-9{,}422}{13{,}771}=31{,}6\ \%,\\
+G_f^{\mathrm{RLA}}&=100\,\frac{105{,}2-72{,}5}{72{,}5}=45{,}1\ \%.
+\end{aligned}
+$$ {#eq-g-rla}
+
+Le cross-probing de la @fig-a2cp montre que le chemin critique s'est déplacé. Il part maintenant du registre de coefficient `d2_w_0`, traverse `mult0`, les quatre additionneurs, la soustraction de l'erreur et sa conversion, puis s'arrête au premier registre de $D_1$. La mise à jour des coefficients ne fait plus partie du chemin, puisque les registres de $D_1$ la séparent maintenant du filtre.
+
+Les ressources supplémentaires viennent des retards ajoutés : cinq registres de plus sur la ligne de $x$, les registres $D_1$ sur l'erreur, les retards de trois cycles sur les coefficients et ceux de la somme du look-ahead. Vivado réalise une partie de ces retards avec des registres à décalage logés dans des LUT (SRL), ce qui explique que les LUT augmentent presque autant que les bascules. Les dix additionneurs de la somme s'ajoutent aussi aux LUT, tandis que le nombre de DSP ne change pas.
+
+![Chemin critique de A2 (blocs en rouge).](../figures/models/A2_critical_path.png){#fig-a2cp height=100% fig-pos="H"}
+
+## Compromis
+
+Le relaxed look-ahead réduit le chemin critique de 4,35 ns (31,6 %) et permet de respecter la contrainte de 10 ns sans ajouter de latence. En contrepartie, il augmente les LUT de 80 % et les bascules de 89 %, et il ralentit un peu le début de la convergence, sans effet sur le régime permanent. Le résultat reste toutefois loin de la limite de 1,65 ns, parce que les registres ne sont pas encore répartis dans le circuit. C'est le rôle de l'architecture A3.
+
+# Architecture A3 – Relaxed look-ahead avec cut-set retiming {#sec-a3}
+
+## Point de départ
+
+A3 est construite à partir d'une copie du modèle de A2, dans laquelle on déplace des registres sans toucher aux opérateurs. L'algorithme reste exactement le même ; seuls les registres changent de place.
+
+Avant le retiming, le pire chemin de A2 part du registre de coefficient `d2_w_0` et se termine au premier registre de $D_1$ (`d1_e`). Il traverse le multiplicateur `mult0`, les quatre additionneurs du filtre, la soustraction de l'erreur et sa conversion, pour un total de 9,42 ns, dont 5,46 ns de logique et 3,96 ns de routage. Le deuxième pire chemin est le même sans la conversion (9,02 ns), et le troisième s'arrête au registre de sortie `reg_y` (7,97 ns). Le chemin de mise à jour, entre `d1_e` et la mémoire des coefficients, est beaucoup plus court. Le goulot de A2 est donc la suite « filtre puis erreur », alors que les registres disponibles, $D_1$ et $D_2$, sont placés juste après. L'idée du retiming est de ramener une partie de ces registres vers l'amont, à l'intérieur de cette chaîne.
+
+## Graphe et fonction de retiming
+
+On note $w(u,v)$ le nombre de registres sur l'arête qui va du sommet $u$ au sommet $v$. Après un retiming $r$, ce nombre devient $w_r(u,v)=w(u,v)+r(v)-r(u)$. Avec cette convention, choisir $r(v)=1$ revient à retirer un registre de chaque sortie du sommet $v$ et à en ajouter un sur chacune de ses entrées. Le @tbl-r donne la fonction de retiming choisie.
+
+| Sommets | $r(v)$ |
+|:---|:---:|
+| ligne de retard de $x$, entrées, multiplicateurs, `cmult_mu`, `conv_u_k`, sortie de la mémoire des coefficients | 0 |
+| | |
+| `add1`, `add2`, `rla_add1_k`, `rla_add2_k` | 1 |
+| | |
+| `add3`, `add4`, `conv_y`, `sub_e`, `conv_e`, `upd_add_k`, `conv_w_k`, sorties | 2 |
+
+: Fonction de retiming $r(v)$. {#tbl-r tbl-colwidths="[85, 5]"}
+
+Le @tbl-arcs donne le nombre de registres avant et après le retiming sur chaque arête modifiée. Toutes les arêtes ont $w_r\ge0$, ce qui confirme que le retiming est valide.
+
+| Arête $(u,v)$ | $w$ | $w_r$ | Registres dans A3 |
+|:---|:---:|:---:|:---|
+| `mult0..2` vers `add1`/`add2` | 0 | 1 | `pipe_p0` à `pipe_p2` |
+| `mult3`, `mult4` vers `add3`, `add4` | 0 | 2 | `pipe_p3`/`p3b`, `pipe_p4`/`p4b` |
+| `add2` vers `add3` | 0 | 1 | `pipe_a2` |
+| $d$ vers `sub_e` | 0 | 2 | `d_align` |
+| `conv_e` vers `cmult_mu` ($D_1$) | 5 | 3 | `D1_delay/d1_e` |
+| `conv_u_k` vers la somme du look-ahead | 0 | 1 | `pipe_u_k` |
+| `rla_add2_k` vers `upd_add_k` | 0 | 1 | `pipe_s_k` |
+| `conv_w_k` vers la mémoire ($D_2$) | 3 | 1 | `w_stor_k` |
+| mémoire vers `upd_add_k` | 0 | 2 | `w_fb_k` |
+| `conv_y`, `conv_e`, `conv_w_k` vers les sorties | 1 | 1 | registres de sortie inchangés |
+
+: Arêtes modifiées par le retiming. {#tbl-arcs tbl-colwidths="[55, 5, 5, 35]"}
+
+Le retiming ne change pas le nombre de registres d'une boucle, ce qui donne une vérification simple. La grande boucle contient toujours $1+1+3+1+1+1=8$ registres, comme les $D_1+D_2$ registres de A2, et la boucle des coefficients en contient $1+2=3$, comme $D_2$. Comme les sorties ont $r=2$, elles sont toutes retardées de deux cycles, et A3 doit donc respecter $\mathrm{A3}(n+2)=\mathrm{A2}(n)$.
+
+On peut aussi voir ce retiming comme quatre cut-sets : entre les multiplicateurs et la chaîne d'addition, entre `add2` et `add3`, entre la conversion des corrections et la somme du look-ahead, et entre cette somme et l'additionneur de mise à jour. Chaque coupe traverse la boucle dans un seul sens. On peut donc y déplacer des registres pris dans $D_1$ et $D_2$, à condition d'en ajouter autant sur les autres arêtes coupées dans le même sens, comme $d(n)$, les produits $p_3$ et $p_4$ et les sorties. Ces coupes ont été choisies pour briser les deux longues chaînes de A2 : d'un côté, la multiplication suivie des quatre additions et de la soustraction, et de l'autre, la multiplication suivie des trois additions de la mise à jour. La @fig-dfga3 montre le graphe obtenu, et la @fig-a3fir le sous-système FIR modifié.
+
+::: {#fig-dfga3 fig-pos="H"}
+
+```{=latex}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=5mm]
+\node[op] (w) {w\_stor0\\(mémoire)};
+\node[op,right=of w] (m) {mult0\\(M)};
+\node[op,right=9mm of m] (a12) {add1, add2\\(2A)};
+\node[op,right=9mm of a12] (a34) {add3, add4\\(2A)};
+\node[op,right=of a34] (s) {sub\_e\\(A)};
+\node[op,right=9mm of s] (mu) {$\mu$\\(décalage)};
+\node[op,right=of mu] (um) {upd\_mult0\\(M)};
+\node[op,right=9mm of um] (rs) {somme RLA\\(2A)};
+\node[op,right=9mm of rs] (ua) {upd\_add0\\(A)};
+\draw[sig] (w)--(m);
+\draw[reg] (m)-- node[dl,above] {1D} (a12);
+\draw[reg] (a12)-- node[dl,above] {1D} (a34);
+\draw[sig] (a34)--(s);
+\draw[reg] (s)-- node[dl,above] {3D} (mu);
+\draw[sig] (mu)--(um);
+\draw[reg] (um)-- node[dl,above] {1D} (rs);
+\draw[reg] (rs)-- node[dl,above] {1D} (ua);
+\draw[reg] (w.north) -- ++(0,8mm) -| node[dl,pos=0.25,above] {2D} (ua.north);
+\draw[reg] (ua.south) -- ++(0,-7mm) -| node[dl,pos=0.25,below] {1D} (w.south);
+\end{tikzpicture}
+\end{adjustbox}
+```
+
+Graphe de A3 après retiming.
+
+:::
+
+![Sous-système FIR de A3.](../figures/models/A3_Retimed__A3_RLA_Retimed_DUT__FIR.png){#fig-a3fir width=100% fig-pos="H"}
+
+## Équivalence avec A2
+
+Le @tbl-a3eq compare A3 à la référence MATLAB de A2 et au modèle A2. Avec un décalage de quatre cycles par rapport à MATLAB, ou de deux cycles par rapport au modèle A2, tous les écarts sont nuls. A3 donne donc exactement les mêmes valeurs que A2, deux cycles plus tard, et sa convergence est identique ($\mathrm{MSE}_{\mathrm{ss}}=0{,}000386$ et $G_e=19{,}77$ dB).
+
+| Comparaison | Décalage | $E_{\mathrm{max},y}$ | $\mathrm{MSE}_y$ | $E_{\mathrm{max},e}$ | $E_{w,\mathrm{max}}$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| MATLAB (A2) et A3 | 4 cycles | 0 | 0 | 0 | 0 |
+| A2 (MC) et A3 (MC) | 2 cycles | 0 | 0 | 0 | 0 |
+
+: Équivalence de A3 avec MATLAB et avec A2. {#tbl-a3eq tbl-colwidths="[26,18,14,14,14,14]"}
+
+## Fichiers et figures
+
+Le fichier `A3_RLA_Retimed_signals.csv` contient, en plus des signaux MATLAB et A3, la sortie et l'erreur de A2 décalées ainsi que les écarts entre A2 et A3. Le fichier `A3_RLA_Retimed_weights.csv` contient les coefficients MATLAB, A2 et A3. La @fig-a3dy montre que la différence entre les sorties de A2 et de A3 est nulle sur les 2000 échantillons.
+
+![Écart entre les sorties de A2 et de A3.](../figures/A3_abs_dy_A2_A3.png){#fig-a3dy width=95% fig-pos="H"}
+
+## Timing avant et après le retiming
+
+Le @tbl-a2a3 compare A2 et A3. Le chemin critique passe de 9,42 à 4,80 ns, et la marge de timing de 0,50 à 5,12 ns.
+
+| Métrique | A2 | A3 |
+|:---|---:|---:|
+| Période visée [ns] | 10 | 10 |
+| Chemin critique [ns] | 9,422 | 4,802 |
+| WNS [ns] | +0,496 | +5,116 |
+| $F_{\mathrm{max}}$ [MHz] | 105,2 | 204,8 |
+| Niveaux de logique | 24 | 18 |
+| LUT / FF / DSP / BRAM | 695 / 544 / 10 / 0 | 711 / 1068 / 10 / 0 |
+| Latence [cycles] | 2 | 4 |
+
+: Résultats de A2 et de A3. {#tbl-a2a3}
+
+Le nouveau pire chemin, montré à la @fig-a3cp, part du registre `pipe_a2` et traverse `add3`, `add4`, la soustraction de l'erreur et sa conversion. Il ne contient plus que trois additions et aucune multiplication, puisque chaque multiplication a maintenant son propre étage. Le plus long chemin qui passe par un multiplicateur, de `w_stor_0` à `pipe_p0`, ne dure que 3,59 ns.
+
+![Chemin critique de A3 (blocs en rouge).](../figures/models/A3_critical_path.png){#fig-a3cp width=100% fig-pos="H"}
+
+Les gains dus au retiming sont les suivants :
+
+$$
+\begin{aligned}
+G_{\mathrm{CP}}^{\mathrm{RET}}&=100\,\frac{9{,}422-4{,}802}{9{,}422}=49{,}0\ \%,\\
+G_f^{\mathrm{RET}}&=100\,\frac{204{,}8-105{,}2}{105{,}2}=94{,}6\ \%.
+\end{aligned}
+$$ {#eq-g-ret}
+
+Le retiming ajoute 524 bascules, parce que les nouveaux registres sont placés sur des signaux larges : sept registres de produits de 32 bits, `pipe_a2` sur 34 bits, `pipe_s` sur 18 bits et les retards `w_fb`. Les LUT n'augmentent que de 16 (2,3 %) et le nombre de DSP ne change pas. Il faut aussi bien distinguer trois grandeurs. La latence passe de 2 à 4 cycles, soit 40 ns au lieu de 20 ns à 100 MHz. Le débit reste d'un échantillon par cycle. La fréquence maximale double, ce qui porte le débit maximal à 204,8 millions d'échantillons par seconde au lieu de 105,2.
+
+## Décomposition du gain
+
+Par rapport à A1, le gain total sur le chemin critique est de
+
+$$
+G_{\mathrm{CP}}^{\mathrm{TOTAL}}=100\,\frac{13{,}771-4{,}802}{13{,}771}=65{,}1\ \%.
+$$ {#eq-g-tot}
+
+Les deux gains partiels ne s'additionnent pas ($31{,}6+49{,}0\neq65{,}1$), parce qu'ils ne sont pas calculés à partir de la même base : le chemin de A1 pour le premier, celui de A2 pour le second. Ils se combinent plutôt par multiplication : $(1-0{,}316)(1-0{,}490)=0{,}349$, ce qui donne bien un gain total de $1-0{,}349=65{,}1$ %.
+
+En résumé, le relaxed look-ahead fournit les registres qui rendent le LMS possible à 10 ns, puis le retiming les répartit et divise encore le chemin par deux. A3 respecte la contrainte avec 5,1 ns de marge, au prix de deux cycles de latence et de 96 % de bascules de plus que A2. Son chemin de 4,80 ns reste environ trois fois plus long que la limite de 1,65 ns ; un retiming plus fin, par exemple un registre entre `add3` et `add4` ou l'utilisation des registres internes des DSP, pourrait encore le réduire.
+
+# Analyse comparative A0–A3 {#sec-comp}
+
+## Objectif
+
+Cette section ne présente pas de nouvelle architecture : elle compare les quatre architectures à partir des valeurs de `A0_A3_comparison.csv`, regroupées dans le @tbl-master. La comparaison se fait en trois temps. On mesure d'abord l'effet de chaque étape de conception, de A0 à A3. On regarde ensuite comment le chemin critique se déplace dans le circuit, et on le compare à l'iteration bound calculé aux sections 4 et 5. On compare enfin le coût de chaque architecture en ressources et en latence, pour en tirer une première recommandation.
+
+| Métrique | A0 | A1 | A2 | A3 |
+|:---|---:|---:|---:|---:|
+| $D_1$ / $D_2$ | N/A | N/A | 5 / 3 | 5 / 3 |
+| Latence [cycles] | 2 | 2 | 2 | 4 |
+| Chemin critique [ns] | 7,828 | 13,771 | 9,422 | 4,802 |
+| WNS [ns] | +2,152 | −3,791 | +0,496 | +5,116 |
+| $F_{\mathrm{max}}$ [MHz] | 127,4 | 72,5 | 105,2 | 204,8 |
+| Timing à 10 ns | respecté | échec | respecté | respecté |
+| LUT / FF | 154 / 96 | 386 / 288 | 695 / 544 | 711 / 1068 |
+| DSP / BRAM | 5 / 0 | 10 / 0 | 10 / 0 | 10 / 0 |
+| $E_{\mathrm{max},y}$ / $\mathrm{MSE}_y$ | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| $\mathrm{MSE}_e$ / $E_{w,\mathrm{max}}$ | N/A | 0 / 0 | 0 / 0 | 0 / 0 |
+| $\mathrm{MSE}_{\mathrm{ss}}$ | N/A | 0,000388 | 0,000386 | 0,000386 |
+| $G_e$ [dB] | N/A | 19,10 | 19,77 | 19,77 |
+| Iteration bound [ns] | N/A | 11,34 | 1,65 | 1,65 |
+
+: Tableau comparatif des architectures A0 à A3. {#tbl-master tbl-colwidths="[45,18,18,18,18]"}
+
+## Les trois transitions
+
+Le @tbl-trans isole l'effet de chaque étape de conception. Chaque variation est calculée par rapport à l'architecture précédente : par exemple, la variation du chemin critique entre A1 et A2 vaut $(9{,}422-13{,}771)/13{,}771=-31{,}6\,\%$.
+
+```{=latex}
+\small
+```
+
+\newpage
+
+| Transition | ΔCP [ns] | ΔCP [%] | Δ$F_{\mathrm{max}}$ [%] | ΔLUT [%] | ΔFF [%] | ΔDSP | ΔLatence |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| A0 → A1 (adaptation) | +5,94 | +75,9 | −43,1 | +150,6 | +200,0 | +5 | 0 |
+| A1 → A2 (relaxed look-ahead) | −4,35 | −31,6 | +45,1 | +80,1 | +88,9 | 0 | 0 |
+| A2 → A3 (retiming) | −4,62 | −49,0 | +94,6 | +2,3 | +96,3 | 0 | +2 |
+
+: Variations entre architectures successives. {#tbl-trans tbl-colwidths="[30,10,10,10,10,10,8,12]"}
+
+```{=latex}
+\normalsize
+```
+
+Le passage de A0 à A1 montre ce que coûte l'adaptation. La mise à jour double le nombre de multiplicateurs et place toute la boucle en série, si bien que le chemin critique augmente de 76 % et que la contrainte de 10 ns n'est plus respectée.
+
+Le passage de A1 à A2 est un changement d'algorithme. La mise à jour utilise maintenant une erreur retardée de cinq échantillons, les coefficients de l'instant $n-3$ et une somme de trois corrections. Ce changement ajoute huit registres dans la boucle et divise l'iteration bound par 6,9, au prix de LUT et de bascules pour les retards et la somme. La convergence finale est conservée.
+
+Le passage de A2 à A3, au contraire, ne touche que l'architecture. L'algorithme reste identique, comme le montre l'équivalence bit à bit, et seule la position des registres change. La fréquence double presque, et le coût porte sur les bascules et la latence.
+
+## Déplacement du chemin critique
+
+Le @tbl-migr et la @fig-migr montrent comment le chemin critique se déplace d'une architecture à l'autre. Dans A1, toute la boucle est parcourue en un cycle, mise à jour comprise. Dans A2, la mise à jour sort du chemin, mais le filtre et l'erreur restent en série. Dans A3, c'est la multiplication qui sort à son tour, et il ne reste que la fin du filtre et le calcul de l'erreur.
+
+| Architecture | Sous-systèmes | Départ → arrivée | Opérateurs | Délai [ns] |
+|:---:|:---|:---:|:---:|:---:|
+| A0 | FIR | `reg_x` → `reg_y` | 1 M + 4 A | 7,83 |
+| A1 | FIR, erreur, mise à jour | `w_reg_0` → `w_reg_0` | 2 M + 6 A | 13,77 |
+| A2 | FIR, erreur | `d2_w_0` → `d1_e` | 1 M + 5 A | 9,42 |
+| A3 | FIR, erreur | `pipe_a2` → `d1_e` | 3 A | 4,80 |
+
+: Déplacement du chemin critique. {#tbl-migr tbl-colwidths="[15,20,30,20,15]"}
+
+![Composition du chemin critique.](../figures/cp_migration.png){#fig-migr width=95% fig-pos="H"}
+
+## WNS et iteration bound
+
+A1 est la seule architecture qui ne respecte pas la contrainte. Son iteration bound de 11,34 ns dépasse déjà la période visée : aucun retiming de A1 ne pourrait donc la faire passer. Pour A2 et A3, la limite est de 1,65 ns, alors que les chemins mesurés sont de 9,42 et 4,80 ns. Ces deux grandeurs ne mesurent pas la même chose. L'iteration bound est une limite de l'algorithme : elle suppose des registres parfaitement placés et ne regarde que les boucles. Le chemin critique, lui, dépend de la position réelle des registres, des chemins qui ne font pas partie d'une boucle (comme le filtre jusqu'à la sortie), des conversions et du routage. La limite dit jusqu'où un retiming pourrait aller ; le chemin critique dit où l'on est rendu.
+
+## Ressources par rapport à A1
+
+Pour comparer les ressources, on a divisé le nombre de LUT, de bascules, de DSP et de BRAM de A2 et de A3, tiré des rapports d'utilisation de Vivado, par celui de A1. Le @tbl-norm donne ces rapports. Chaque type de ressource est traité séparément, parce qu'ils ne sont pas interchangeables : une LUT, une bascule et un DSP n'occupent pas la même place sur la puce, et additionner leurs nombres ne donnerait pas une mesure qui a du sens.
+
+Le nombre de DSP ne change pas, parce que l'algorithme fait toujours dix multiplications par échantillon, cinq pour le filtre et cinq pour la mise à jour. Le relaxed look-ahead ajoute surtout des LUT et des bascules, qui servent à retarder l'erreur et les coefficients et à additionner les trois corrections. Le retiming, lui, ne change presque pas les LUT (+2 %), mais double le nombre de bascules, puisqu'il ajoute des registres de pipeline dans le filtre et dans la mise à jour.
+
+| Architecture | LUT | FF | DSP | BRAM |
+|:---:|:---:|:---:|:---:|:---:|
+| A1 | 1,00 | 1,00 | 1,00 | 0 |
+| A2 | 1,80 | 1,89 | 1,00 | 0 |
+| A3 | 1,84 | 3,71 | 1,00 | 0 |
+
+: Ressources normalisées par rapport à A1. {#tbl-norm}
+
+## Latence, débit et convergence
+
+Le @tbl-lat sépare la latence en cycles, la latence en temps et le débit. A3 a deux cycles de latence de plus que A1, mais chacun de ses cycles est 2,8 fois plus court. Sa latence en temps (19,5 ns) est donc même plus faible que celle de A1 (27,6 ns), et son débit est 2,8 fois plus élevé. Plus de cycles de latence ne veut donc pas dire moins de débit : le débit dépend de la fréquence et du nombre d'échantillons traités par cycle, qui reste égal à un. Enfin, A3 converge exactement comme A2, puisque les deux calculent les mêmes valeurs.
+
+| Métrique | A1 | A2 | A3 |
+|:---|---:|---:|---:|
+| Latence [cycles] | 2 | 2 | 4 |
+| Latence à $F_{\mathrm{max}}$ [ns] | 27,6 | 19,0 | 19,5 |
+| Débit maximal [Méch/s] | 72,5 | 105,2 | 204,8 |
+| $G_e$ [dB] | 19,10 | 19,77 | 19,77 |
+| $\mathrm{MSE}_{\mathrm{ss}}$ | $3{,}88\cdot10^{-4}$ | $3{,}86\cdot10^{-4}$ | $3{,}86\cdot10^{-4}$ |
+
+: Latence, débit et convergence. {#tbl-lat tbl-colwidths="[30,18,18,18]"}
+
+## Recommandation provisoire
+
+Si la priorité est la fréquence, A3 est clairement le meilleur choix, avec 204,8 MHz et 5,1 ns de marge. Si la priorité est d'économiser des ressources, A1 suffit lorsque la cadence le permet : avec $T_s=50$ ns, il pourrait fonctionner avec une horloge de 20 MHz. Avec une horloge de 10 ns, A2 est la solution la moins coûteuse qui passe, mais sa marge de 0,5 ns la rend fragile. Pour un bon compromis entre performance et coût, l'équipe privilégie A3 : sa grande marge de timing, obtenue avec 524 bascules de plus que A2, permet ensuite de réduire la largeur des mots (@sec-ch11) et de récupérer une partie des ressources. Cette recommandation sera revue après la comparaison des flots de conception et l'étude de précision.
+
+# Comparaison Vivado HLS, VHDL–Vivado et Vitis Model Composer {#sec-crossflow}
+
+## Principe et démarche
+
+Cette comparaison porte sur le même LMS conventionnel réalisé avec trois flots de conception : en HLS aux laboratoires A, en VHDL aux laboratoires B et dans Model Composer avec l'architecture A1 du projet. A2 et A3 sont ajoutés à la fin seulement comme architectures transformées. Leur gain vient surtout du relaxed look-ahead et du retiming, et ne peut donc pas être attribué à Model Composer.
+
+La démarche s'est faite en trois étapes. On a d'abord relu les rapports de synthèse des laboratoires pour en tirer, pour chaque solution, les valeurs demandées par l'énoncé : latence, II, horloge estimée et ressources pour HLS, et chemin critique, WNS, $F_{\mathrm{max}}$ et ressources pour VHDL. On a ensuite choisi une solution de référence par famille de laboratoires. Enfin, comme tous les laboratoires visaient la puce xc7k160t-fbg484-2, ces solutions ont été refaites dans les conditions du projet : puce xc7k160tfbg676-3, horloge de 10 ns et Vivado 2022.2. Pour HLS, on a relancé la synthèse C avec la nouvelle puce, puis l'exportation du RTL avec synthèse Vivado, afin d'obtenir des résultats après synthèse comme ceux de Model Composer. La cosimulation de la solution A2 a aussi été refaite et passe. Pour VHDL, les sources de B3 ont été synthétisées de nouveau avec la même contrainte de 10 ns. Les rapports d'origine et les rapports refaits sont rangés dans `04_CROSS_FLOW/`.
+
+## Choix des solutions de référence
+
+Le @tbl-cf-orig reprend les valeurs d'origine des laboratoires A. Pour les classer, le débit est défini comme le nombre d'échantillons traités par seconde, $F_{\mathrm{clk}}/\mathrm{II}$, avec $F_{\mathrm{clk}}=100$ MHz, l'horloge visée dans tous les laboratoires. Quand HLS donne une plage d'II, le débit est donné sous forme de plage aussi.
+
+```{=latex}
+\small
+```
+
+| Solution | Type numérique | Validée | Latence [cycles] | II | Horloge estimée [ns] | LUT / FF / DSP | Débit [Méch/s] |
+|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| A1-S1 | float | oui | 51–96 | 51–96 | 8,42 | 756 / 785 / 5 | 1,04–1,96 |
+| A1-S2 | int32 | non | 21–36 | 21–36 | 8,15 | 430 / 318 / 9 | 2,78–4,76 |
+| A2 | `ap_fixed<16,2>` | oui | 36–54 | 37–55 | 6,64 | 361 / 198 / 4 | 1,82–2,70 |
+| A3-S0 | int32 | non | 16–32 | 17–33 | 7,00 | 509 / 378 / 12 | 3,03–5,88 |
+| A3-S1 | int32 | non | 11 | 12 | 7,00 | 704 / 691 / 24 | 8,33 |
+| A3-S2 | int32 | non | 18–34 | 19–35 | 7,00 | 599 / 384 / 12 | 2,86–5,26 |
+| A3-S3 | int32 | non | 3 | 4 | 7,00 | 671 / 869 / 33 | 25,0 |
+
+: Résultats d'origine des laboratoires A. {#tbl-cf-orig tbl-colwidths="[11,17,9,12,9,13,16,13]"}
+
+```{=latex}
+\normalsize
+```
+
+Les solutions du laboratoire A3 ont les meilleurs débits, mais elles ont été synthétisées en `int32` sans vérifier qu'elles donnaient les bons résultats ; on ne peut donc pas les retenir comme référence. Parmi les solutions validées numériquement, A2 a le meilleur débit (1,82 à 2,70 Méch/s contre 1,04 à 1,96 pour A1-S1), et elle utilise déjà le même format Fix16,14 et le même pas $\mu=0{,}25$ que le projet. C'est donc elle qui sert de référence HLS. Son écart maximal par rapport à la référence du laboratoire était de 0,0022 en simulation C. La solution A3-S3 a tout de même été refaite, pour montrer le meilleur débit atteint en HLS, mais elle est toujours présentée avec cette réserve.
+
+Pour les laboratoires B, la référence est B3, c'est-à-dire la synthèse de l'architecture LMS écrite en VHDL au laboratoire B2. C'est le seul laboratoire B qui donne des mesures de timing. Après synthèse, sur la puce d'origine, son chemin critique était de 18,22 ns (WNS de −8,36 ns, $F_{\mathrm{max}}$ de 54,5 MHz), avec 265 LUT, 107 bascules, 11 DSP et aucune BRAM. Le circuit traite un échantillon par cycle, avec des données sur 8 bits et des produits sur 16 bits.
+
+## Résultats reproduits
+
+Le @tbl-cf-timing et le @tbl-cf-res présentent les résultats obtenus dans les conditions du projet. Pour HLS, on utilise les valeurs après synthèse Vivado, et non l'estimation de HLS, afin de comparer des résultats du même niveau que ceux de Model Composer. Cette différence n'est pas négligeable : pour A2, HLS estimait 168,5 MHz, alors que Vivado obtient 277,4 MHz après synthèse.
+
+```{=latex}
+\small
+```
+
+| Implantation | Format | Latence [cycles] | II | Débit à 100 MHz [Méch/s] | CP [ns] | WNS [ns] | $F_{\mathrm{max}}$ [MHz] |
+|:---|:---|:---:|:---:|---:|---:|---:|---:|
+| HLS A2 (refait) | Fix16,14 | 22–34 | 23–35 | 2,86–4,35 | 3,61 | +6,40 | 277,4 |
+| HLS A3-S3 (refait) | int32 (non validé) | 3 | 4 | 25,0 | 7,38 | +2,62 | 135,5 |
+| VHDL B3 (refait) | 8 / 16 bits | 0 | N/A | échec à 10 ns | 16,61 | −6,63 | 60,1 |
+| Model Composer A1 | Fix16,14 | 2 | N/A | échec à 10 ns | 13,77 | −3,79 | 72,5 |
+| Model Composer A3 | Fix16,14 | 4 | N/A | 100 | 4,80 | +5,12 | 204,8 |
+
+: Comparaison des flots : timing et débit. {#tbl-cf-timing tbl-colwidths="[22,15,11,8,12,10,10,12]"}
+
+```{=latex}
+\normalsize
+```
+
+| Implantation | Outil | LUT | FF | DSP | BRAM |
+|:---|:---|---:|---:|---:|---:|
+| HLS A2 (refait) | Vitis HLS 2022.2 | 195 | 128 | 4 | 0 |
+| HLS A3-S3 (refait) | Vitis HLS 2022.2 | 448 | 438 | 33 | 0 |
+| VHDL B3 (refait) | Vivado 2022.2 | 265 | 107 | 11 | 0 |
+| Model Composer A1 | VMC 2022.2 | 386 | 288 | 10 | 0 |
+| Model Composer A3 | VMC 2022.2 | 711 | 1068 | 10 | 0 |
+
+: Comparaison des flots : ressources. {#tbl-cf-res}
+
+## Fichier de comparaison et sources
+
+Le fichier `cross_flow_comparison.csv` contient 21 lignes : les résultats d'origine des laboratoires, les résultats refaits et ceux de Model Composer, avec toutes les colonnes demandées par l'énoncé. Chaque ligne indique si le résultat est d'origine ou refait, s'il est directement comparable, et dans quel rapport brut se trouvent ses valeurs (colonne `source_report`). Le fichier `SOURCE_MAP.md` fait le lien inverse : il associe chaque rapport du dossier `04_CROSS_FLOW/` au laboratoire dont il provient et aux lignes du CSV qu'il alimente. Un lecteur peut donc retrouver n'importe quelle valeur de cette section dans un rapport de Vivado ou de HLS.
+
+## Comparabilité
+
+Avant de tirer une conclusion, on a vérifié, critère par critère, ce que chaque paire avait en commun (@tbl-cf-comp). HLS A2 et Model Composer A1 partagent la cible, l'horloge, le format nominal et le pas $\mu$, mais pas la quantification interne ni la durée d'entraînement : la version HLS tronque et replie à chaque opération et arrête l'adaptation après 300 échantillons. Pour mesurer l'effet de ces différences, la solution HLS a été simulée avec notre jeu de données : son écart maximal par rapport à la référence du projet est de $4{,}3\cdot10^{-4}$. Cette comparaison est donc de classe B, avec réserve. VHDL B3 utilise des mots deux fois plus courts et un autre pas d'adaptation ; ses ressources et son timing ne peuvent être comparés à ceux de A1 que de façon qualitative, d'où la classe C.
+
+| Critère | HLS A2 et MC A1 | VHDL B3 et MC A1 |
+|:---|:---|:---|
+| Algorithme | LMS, mais adaptation arrêtée après 300 échantillons en HLS | LMS, un échantillon par cycle |
+| | | |
+| Coefficients | 5 et 5 | 5 et 5 |
+| | | |
+| $\mu$ | 0,25 et 0,25 | 0,125 et 0,25 |
+| | | |
+| Format | Fix16,14 tronqué à chaque opération, contre pleine précision interne | 8 bits (produits sur 16 bits), contre Fix16,14 |
+| | | |
+| FPGA et horloge | Identiques (refaits) | Identiques (refaits) |
+| | | |
+| Niveau | Après synthèse | Après synthèse |
+| | | |
+| Données | Jeu du laboratoire A2 ($E_{\mathrm{max},y}=4{,}3\cdot10^{-4}$ sur notre jeu) | Jeu du laboratoire B2 (200 échantillons) |
+| | | |
+| Classe | B (avec réserve) | C (qualitative) |
+
+: Comparabilité des résultats entre flots. {#tbl-cf-comp tbl-colwidths="[15,45,40]"}
+
+Les solutions A2 et A3 réalisées dans ce travail ne peuvent pas être comparées aux travaux précédents, puisque leurs algorithmes sont fondamentalement différents. Elles utilisent une erreur retardée de cinq échantillons et appliquent trois corrections, tandis que les laboratoires A et B utilisent l'erreur de l'instant $n-1$ avec une seule correction. Leurs résultats sont donc présentés uniquement à titre informatif.
+
+## Latence, II et débit
+
+La latence est le nombre de cycles entre une entrée et la sortie qui lui correspond, alors que l'II est le nombre de cycles entre deux échantillons successifs. L'II n'a de sens que pour HLS, où la fonction est ordonnancée sur plusieurs cycles. HLS donne d'ailleurs une plage plutôt qu'une valeur unique, parce que le nombre de cycles dépend du chemin suivi dans la fonction. Les architectures Model Composer et VHDL acceptent un nouvel échantillon à chaque cycle ; on indique donc pour elles un débit d'un échantillon par cycle plutôt qu'un II artificiel. Le débit vaut ainsi $F_{\mathrm{clk}}/\mathrm{II}$ en HLS et $F_{\mathrm{clk}}$ pour les autres architectures, à condition que le timing soit respecté.
+
+À la même horloge de 100 MHz, la meilleure solution validée du laboratoire A (HLS A2) traite de 2,86 à 4,35 millions d'échantillons par seconde, alors que A3 en traite 100 millions, soit 23 à 35 fois plus. Même la solution HLS la plus rapide, A3-S3, qui n'est pas validée, reste quatre fois plus lente que A3. A1 et B3 traitent aussi un échantillon par cycle, mais leur chemin critique dépasse 10 ns : ils n'atteindraient ce débit qu'avec une horloge plus lente, à 72,5 et 60,1 MHz au maximum. Il faut toutefois interpréter l'écart avec A3 avec prudence, puisque A3 utilise un algorithme différent. L'écart vient surtout de l'architecture, qui traite un échantillon par cycle, et de l'algorithme, dont la boucle est relâchée, et pas de l'outil lui-même.
+
+## Ressources
+
+Les écarts de ressources s'expliquent surtout par la façon dont chaque solution organise les calculs. HLS A2 réutilise ses 4 DSP d'un cycle à l'autre pour faire les dix multiplications d'un échantillon, ce qui lui donne la plus petite implantation (195 LUT et 128 bascules). Model Composer A1 et VHDL B3 font toutes les multiplications en parallèle : A1 utilise 10 DSP, et B3 en utilise 11, parce que le produit par $\mu$ y est fait par un multiplicateur plutôt que par un décalage. B3 utilise moins de LUT et de bascules que A1, ce qui est cohérent avec ses mots deux fois plus courts. La solution HLS A3-S3 utilise 33 DSP, parce que chaque multiplication en `int32` demande plusieurs DSP. Enfin, A3 a besoin de 1068 bascules, soit environ quatre fois plus que A1, à cause des registres ajoutés par le relaxed look-ahead et le retiming. Aucune solution n'utilise de BRAM, puisque toutes les données tiennent dans des registres.
+
+## Analyse des causes
+
+Pour chaque différence importante, on a d'abord vérifié dans le @tbl-cf-comp quelles conditions changeaient entre les deux solutions. On a ensuite classé les causes possibles en cinq catégories : l'algorithme, l'architecture, le type numérique, le flot et les conditions expérimentales. Une cause n'a été retenue dans la conclusion que si les mesures l'appuient directement, par exemple si l'on retrouve l'opérateur en question sur le chemin critique. Le @tbl-causal présente le résultat.
+
+\newpage
+
+| Différence mesurée | Causes possibles | Conclusion soutenue |
+|:---|:---|:---|
+| $F_{\mathrm{max}}$ : 277 MHz (HLS A2) contre 72,5 MHz (MC A1) | Architecture : un échantillon réparti sur 23 à 35 cycles courts ; flot : ordonnancement automatique ; type : quantification à chaque opération | La cause principale est architecturale : HLS fait les calculs les uns après les autres, ce qui raccourcit le cycle ; son débit à 100 MHz (2,86 à 4,35 Méch/s) reste 17 à 25 fois plus faible que celui de A1 à sa fréquence maximale de 72,5 MHz. |
+| | | |
+| Ressources : 195 LUT et 4 DSP (HLS A2) contre 386 LUT et 10 DSP (MC A1) | Architecture : 4 DSP réutilisés contre 10 opérateurs en parallèle ; type : formats internes différents | L'écart vient du choix séquentiel ou parallèle, pas de l'efficacité du flot. |
+| | | |
+| Chemin critique : 16,6 ns (B3) contre 13,8 ns (MC A1) | Architecture : $\mu$ réalisé par un multiplicateur dans B3 et par un décalage dans A1 ; type : mots de 8 bits dans B3 ; conditions : identiques | Le multiplicateur de plus explique l'écart (environ $T_M$), malgré des mots plus courts dans B3. |
+| | | |
+| II de 4 au mieux en HLS contre un échantillon par cycle pour A3 | Algorithme : boucle LMS avec trois multiplications en série ; flot : directives HLS | Aucun flot ne peut briser cette boucle sans changer l'algorithme ; c'est le relaxed look-ahead qui le permet. |
+
+: Analyse des causes des différences entre flots. {#tbl-causal tbl-colwidths="[27,38,35]"}
+
+## Forces de chaque flot
+
+Le flot HLS des laboratoires A offre le niveau de description le plus élevé : on écrit du C++ avec des directives, et c'est l'outil qui décide de l'ordonnancement. Au laboratoire A3, on ne pouvait agir sur l'architecture qu'indirectement, avec les directives PIPELINE, UNROLL et ARRAY_PARTITION, sans pouvoir placer un registre précis dans la boucle ; c'est ce qui limitait l'II à 4.
+
+Le flot VHDL des laboratoires B donne au contraire un contrôle total, puisque chaque registre est écrit à la main. En contrepartie, c'est lui qui demande le plus d'effort de conception et de vérification, et au laboratoire B3, le chemin non pipeliné faisait échouer la contrainte de 10 ns.
+
+Model Composer se situe entre les deux. La description est graphique, au niveau des blocs matériels, mais chaque registre, chaque format et chaque arrondi y est visible. C'est ce qui a permis d'appliquer exactement le retiming de la @sec-a3, tout en gardant une simulation identique bit à bit à MATLAB. De plus, comme les registres et les formats sont visibles dans le modèle, il est facile de vérifier qu'un modèle correspond bien à son graphe.
+
+## Recommandation
+
+Le scénario retenu est l'intégration du filtre comme bloc de traitement rapide dans un système FPGA plus grand, cadencé à 100 MHz. Les critères de choix sont le débit soutenu à cette horloge, le contrôle de la position des registres pour respecter le timing et l'effort de vérification. Selon ces critères, l'équipe recommande Model Composer avec relaxed look-ahead et retiming. Trois résultats appuient ce choix : un débit de 100 millions d'échantillons par seconde contre 4,35 millions au mieux pour la solution HLS validée, un WNS de +5,12 ns contre −3,79 ns pour A1 et −6,63 ns pour B3, et une validation bit à bit. Le prix à payer est un coût matériel plus élevé, puisque A3 utilise 3,6 fois plus de LUT et 8,3 fois plus de bascules que HLS A2. Cette recommandation reste limitée par la comparabilité de classe B ou C et par l'absence d'essai sur carte.
+
+La première recommandation technique concerne les blocs qui contiennent une boucle critique, comme la mise à jour du LMS. Pour ces blocs, il vaut mieux appliquer d'abord une transformation algorithmique comme le relaxed look-ahead, puis un retiming explicite dans un flot qui donne accès aux registres. Le projet le montre clairement : cette démarche a réduit le chemin critique de 65,1 % entre A1 et A3, alors qu'en HLS, les directives n'ont jamais permis de descendre sous un II de 4. Le bénéfice attendu est de respecter une horloge de 10 ns tout en traitant un échantillon par cycle. Le risque est d'ajouter des bascules et des cycles de latence, et la convergence doit être vérifiée de nouveau après chaque transformation, puisque l'algorithme n'est plus exactement le même.
+
+La seconde recommandation est de garder HLS pour les blocs à faible cadence ou orientés contrôle. La solution HLS A2 n'utilise que 195 LUT et 4 DSP pour traiter de 2,86 à 4,35 millions d'échantillons par seconde, ce qui suffit largement pour un bloc qui n'a pas besoin d'un échantillon par cycle. Dans ce cas, HLS permet d'économiser des ressources et de développer plus rapidement. Le risque est que le débit devienne insuffisant si la cadence demandée augmente, puisqu'il faudrait alors revoir l'architecture.
+
+# Mise à l'échelle, quantification et bruit d'approximation {#sec-ch11}
+
+## Principe et démarche
+
+Dans cette section, l'architecture A3 ne change plus : seule la représentation des nombres varie. Selon le chapitre 11 de Parhi [1], le nombre de bits entiers d'un signal doit être choisi selon sa dynamique, c'est-à-dire sa puissance, sa variance et sa valeur maximale. Donner le même format à tous les signaux n'est justifié que s'ils ont tous des niveaux semblables. Dans le format Fix16,14 utilisé jusqu'ici, tous les signaux ont deux bits entiers, sans que ce choix ait été vérifié. Le but de cette section est donc de vérifier, à partir des signaux réellement observés, combien de bits entiers chaque signal demande, puis de voir combien de bits on peut retirer sans nuire au filtre.
+
+La démarche suit six étapes. On calcule d'abord une référence sans erreur d'arrondi, dont on tire les statistiques de 21 signaux internes. On regroupe ensuite les signaux qui ont des niveaux semblables et on choisit le nombre de bits entiers de chaque groupe. Avec ce choix, on définit les configurations P0, P1 et P2, qui ne diffèrent que par leur largeur totale. On simule chaque configuration dans MATLAB et dans Model Composer, en comptant les débordements, puis on compare sa sortie à la référence. On synthétise enfin chaque configuration pour mesurer ce qu'elle fait gagner en ressources, avant de choisir la configuration finale.
+
+La référence, appelée `A3_HIGH_PRECISION`, est calculée par le modèle MATLAB `rla_fx.m`. Ce modèle reproduit le calcul de A3 et reçoit en paramètre le format de chaque groupe de signaux ; lorsqu'on ne lui donne aucun format, il ne fait aucune quantification et calcule en double précision. Comme A2 et A3 calculent les mêmes valeurs, ce modèle sert pour les deux. En plus de la sortie, de l'erreur et des coefficients, il enregistre à chaque échantillon les valeurs de 21 signaux internes, ce qui donne une matrice de 2000 lignes et 21 colonnes.
+
+## Signaux étudiés et statistiques
+
+Les 21 signaux étudiés sont regroupés dans le vecteur
+
+$$
+z(n)=[x,\ d,\ y,\ e,\ \mu e,\ p_0\ldots p_4,\ a_{\mathrm{FIR}},\ \Delta w_0\ldots\Delta w_4,\ w_0\ldots w_4]^T,
+$$ {#eq-z}
+
+où $p_k$ désigne les produits du filtre, $a_{\mathrm{FIR}}$ la somme du filtre avant conversion et $\Delta w_k$ la correction totale appliquée au coefficient $k$. Ces signaux ont été choisis parce qu'ils correspondent aux entrées, aux sorties des multiplicateurs et des additionneurs principaux, et aux points de conversion du modèle A3. Comme A3 additionne trois corrections à chaque mise à jour, $\Delta w_k$ est ici cette somme de trois termes.
+
+Le script `ch11_statistics.m` calcule ensuite la moyenne de chaque colonne de la matrice, puis la matrice de covariance avec la fonction `cov` de MATLAB. La variance de chaque signal est sur la diagonale de cette matrice, et l'écart-type en est la racine carrée. La corrélation normalisée est obtenue en divisant chaque covariance par le produit des deux écarts-types. Les résultats sont enregistrés dans `chapter11_statistics.csv` et `chapter11_covariance.csv`, et le @tbl-stats les résume par groupe.
+
+| Groupe de signaux | Écart-type $\sigma$ | Valeur maximale $\max\lvert z\rvert$ |
+|:---|:---:|:---:|
+| $x$, $d$ | 0,28 – 0,46 | 0,42 – 0,50 |
+| $y$, $a_{\mathrm{FIR}}$, $p_0$ | 0,45 – 0,46 | 0,56 – 0,70 |
+| $p_1$ à $p_4$ | 0,02 – 0,10 | 0,06 – 0,16 |
+| $e$ | 0,063 | 0,50 (premier échantillon) |
+| $\mu e$, $\Delta w_k$ | 0,007 – 0,016 | 0,10 – 0,125 |
+| $w_0$ | 0,18 (moyenne 1,63) | 1,69 |
+| $w_1$ à $w_4$ | 0,01 – 0,05 | 0,15 – 0,40 |
+
+: Statistiques des signaux de la référence haute précision. {#tbl-stats}
+
+Pour interpréter ces valeurs, on peut imaginer qu'on divise chaque signal par son écart-type : tous les signaux auraient alors le même niveau. Le rapport entre les écarts-types indique donc de combien de bits il faudrait décaler la virgule pour ramener les groupes au même niveau. Or ces niveaux varient beaucoup d'un groupe à l'autre : la variance de l'erreur est environ 50 fois plus faible que celle de la sortie, et celle des corrections environ 1000 fois plus faible, soit un écart d'environ cinq bits. La matrice de corrélation de la @fig-corr montre aussi que $y$, $a_{\mathrm{FIR}}$, $d$ et $p_0$ sont très liés (corrélation supérieure à 0,96) et forment en pratique un seul groupe. L'erreur, au contraire, n'est presque pas corrélée à la sortie, ce qui est attendu pour un LMS qui a convergé. Enfin, les coefficients sont corrélés entre eux (de 0,5 à 0,95 en valeur absolue), parce qu'ils évoluent ensemble pendant la convergence.
+
+![Corrélation des 21 signaux.](../figures/ch11_correlation.png){#fig-corr width=75% fig-pos="H"}
+
+## Choix du nombre de bits entiers
+
+Pour chaque groupe, on définit une amplitude de conception
+
+$$
+A_{\mathrm{design}}=\max\left(\max\lvert z\rvert,\ \delta\,\sigma\right),\qquad \delta=2,
+$$ {#eq-adesign}
+
+puis on choisit le plus petit nombre de bits entiers $I$, bit de signe compris, qui respecte $A_{\mathrm{design}}<2^{I-1}$. Dans Model Composer, un format Fix$W$,$F$ a $I=W-F$ bits entiers, signe compris, et couvre l'intervalle $[-2^{I-1},\,2^{I-1})$. Dans le script, ce calcul s'écrit $I=\lfloor\log_2 A_{\mathrm{design}}\rfloor+2$. Par exemple, pour les coefficients, $A_{\mathrm{design}}=1{,}69$ et $\log_2 1{,}69=0{,}76$, ce qui donne $I=2$ et l'intervalle $[-2,\,2)$.
+
+Le facteur $\delta=2$ a été choisi en regardant la forme des signaux. Pour un signal gaussien, $2\sigma$ couvre environ 95 % des valeurs. Les signaux du projet sont toutefois bornés (symboles de $\pm0{,}5$, canal fixe et bruit faible), donc leur valeur maximale ne peut pas grandir beaucoup d'un essai à l'autre, et une marge plus grande aurait ajouté des bits entiers sans raison. Pour l'entrée et la sortie, c'est le terme $2\sigma$ qui décide (0,92 et 0,90), ce qui laisse une marge au-dessus des valeurs observées tout en restant sous 1. Pour l'erreur, les corrections et les coefficients, c'est la valeur maximale observée qui décide. La saturation reste activée par sécurité. Le @tbl-ibits donne le résultat, enregistré dans `chapter11_wordlength_decision.csv`.
+
+| Groupe | $A_{\mathrm{design}}$ | Bits entiers $I$ | Plage |
+|:---|---:|:---:|:---:|
+| in ($x$, $d$) | 0,92 | 1 | $[-1,\,1)$ |
+| y ($y$, $a_{\mathrm{FIR}}$) | 0,90 | 1 | $[-1,\,1)$ |
+| e | 0,50 | 1 | $[-1,\,1)$ |
+| u ($\mu e\,x_k$, $\Delta w_k$) | 0,125 | 0 | $[-0{,}5,\,0{,}5)$ |
+| w | 1,69 | 2 | $[-2,\,2)$ |
+
+: Nombre de bits entiers retenu par groupe. {#tbl-ibits}
+
+Il n'est donc pas nécessaire de donner le même nombre de bits entiers à tous les signaux. Seuls les coefficients ont besoin de deux bits entiers, à cause de $w_0\approx1{,}69$ ; les corrections n'en ont besoin d'aucun, et tous les autres groupes d'un seul.
+
+Une première version du critère utilisait $\lceil\log_2 A\rceil+1$. Elle donnait $I=0$ pour l'erreur, dont la valeur maximale est exactement $0,5$. Or $+0{,}5$ ne peut pas être représenté dans l'intervalle $[-0{,}5,\,0{,}5)$, ce qui causait deux saturations. Le comptage des débordements a permis de repérer ce cas, corrigé ensuite avec la condition stricte $A<2^{I-1}$. Il faut aussi préciser qu'aucun facteur d'échelle n'est ajouté dans le circuit : on déplace seulement la position de la virgule, et les bits économisés sur la partie entière sont donnés à la partie fractionnaire.
+
+## Dynamique et formats
+
+Le fichier `chapter11_signal_ranges.csv` donne le minimum, le maximum et la valeur crête des 21 signaux ; ces valeurs viennent de la même simulation que les statistiques et sont donc cohérentes avec elles. Le fichier `chapter11_signal_formats.csv` donne, pour chaque configuration et chaque groupe, la largeur, le nombre de bits fractionnaires, le signe, le mode d'arrondi et le traitement des débordements. Les produits et les sommes internes restent en pleine précision : le bit gagné à chaque addition sert de bit de garde, et seuls les cinq points de conversion sont réduits. Pour une largeur totale $W$ donnée, chaque groupe reçoit $F=W-I$ bits fractionnaires, avec le nombre de bits entiers $I$ du @tbl-ibits. Par exemple, sur 14 bits, les coefficients ont deux bits entiers et donc douze bits fractionnaires (Fix14,12), alors que les corrections n'ont aucun bit entier et gardent les 14 bits pour la partie fractionnaire (Fix14,14). Le @tbl-cfg résume les formats de chaque configuration.
+
+| Configuration | in, y, e | u | w | Arrondi | Débordement |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| BASE (A3) | Fix16,14 | Fix16,14 | Fix16,14 | troncature | saturation |
+| P0 | Fix16,15 | Fix16,16 | Fix16,14 | troncature | saturation |
+| P1_TRUNC | Fix14,13 | Fix14,14 | Fix14,12 | troncature | saturation |
+| P1_ROUND | Fix14,13 | Fix14,14 | Fix14,12 | arrondi | saturation |
+| P2 | Fix12,11 | Fix12,12 | Fix12,10 | troncature | saturation |
+
+: Formats des configurations de précision. {#tbl-cfg}
+
+## Configurations et résultats numériques
+
+Les quatre configurations ont été construites dans Model Composer à partir d'une copie de A3, en changeant seulement les formats des blocs de conversion. Chacune a été simulée avec le même jeu de données, puis comparée à `rla_fx.m` utilisé avec les mêmes formats : elles donnent exactement les mêmes valeurs, avec une latence de quatre cycles (`chapter11_mc_validation.csv`). On peut donc calculer les métriques numériques avec le modèle MATLAB.
+
+Pour chaque configuration, le script `ch11_precision.m` compare la sortie $y_{P_i}(n)$ à la sortie de référence $y_{HP}(n)$ pour obtenir $\mathrm{MSE}_y$ et $\mathrm{SNR}_q$, puis calcule l'écart maximal sur les coefficients et les métriques de convergence avec les mêmes fenêtres qu'aux sections 4 à 6. Les débordements sont comptés par la fonction `qfix.m` : à chaque conversion, elle vérifie si la valeur sort de la plage du format avant de la saturer ou de la replier. $N_{\mathrm{overflow}}$ est le total de ces événements sur les cinq groupes et les 2000 échantillons. Pour vérifier que ce comptage fonctionne et voir l'effet d'un débordement, on a aussi simulé deux configurations volontairement trop petites, avec un bit entier de moins que nécessaire, une avec saturation et une avec repliement. Le @tbl-prec présente tous ces résultats.
+
+\newpage
+
+```{=latex}
+\small
+```
+
+| Configuration | $\mathrm{MSE}_y$ | $\mathrm{SNR}_q$ [dB] | $E_{w,\mathrm{max}}$ | $\mathrm{MSE}_{\mathrm{ss}}$ | $G_e$ [dB] | Débordements |
+|:---|---:|---:|---:|---:|---:|---:|
+| BASE Fix16,14 | $6{,}4\cdot10^{-7}$ | 55,7 | 0,0020 | $3{,}857\cdot10^{-4}$ | 19,77 | 0 |
+| | | | | | | |
+| P0 (16 bits) | $2{,}0\cdot10^{-7}$ | 60,8 | 0,0017 | $3{,}859\cdot10^{-4}$ | 19,77 | 0 |
+| | | | | | | |
+| P1_TRUNC (14 bits) | $2{,}9\cdot10^{-6}$ | 49,1 | 0,0054 | $3{,}879\cdot10^{-4}$ | 19,75 | 0 |
+| | | | | | | |
+| P1_ROUND (14 bits) | $8{,}1\cdot10^{-7}$ | 54,8 | 0,0047 | $3{,}843\cdot10^{-4}$ | 19,78 | 0 |
+| | | | | | | |
+| P2 (12 bits) | $5{,}1\cdot10^{-5}$ | 36,7 | 0,0252 | $4{,}142\cdot10^{-4}$ | 19,50 | 0 |
+| | | | | | | |
+| P1 trop petit, saturation | $3{,}7\cdot10^{-2}$ | 8,1 | 0,688 | $3{,}7\cdot10^{-2}$ | 2,40 | 3358 |
+| | | | | | | |
+| P1 trop petit, repliement | $3{,}5\cdot10^{-1}$ | −1,6 | 2,675 | $7{,}8\cdot10^{-2}$ | 0,48 | 3119 |
+
+: Résultats numériques des configurations de précision. {#tbl-prec tbl-colwidths="[17,15,10,11,18,10,19]"}
+
+```{=latex}
+\normalsize
+```
+
+Avec la même largeur de 16 bits, P0 améliore le rapport signal sur bruit de quantification de 5,1 dB par rapport au format unique Fix16,14, simplement parce qu'il ne gaspille plus de bits entiers. Sur 14 bits, l'arrondi de P1_ROUND gagne 5,6 dB par rapport à la troncature de P1_TRUNC, car la troncature crée un petit biais négatif ; l'effet sur la convergence reste toutefois négligeable (0,03 dB sur $G_e$). Avec 12 bits, le bruit de quantification de P2 atteint environ 13 % de l'erreur résiduelle du LMS, si bien que l'erreur en régime permanent augmente de 7 % et que $G_e$ baisse de 0,27 dB.
+
+Les configurations trop petites montrent ce que coûte un débordement. Avec la saturation, l'erreur est écrêtée et le filtre converge mal ($G_e=2{,}4$ dB). Avec le repliement (*wrap*), les changements de signe font diverger le filtre, et le rapport signal sur bruit devient négatif. C'est pourquoi la saturation a été retenue. Avec les formats choisis, aucun débordement ne se produit sur les 2000 échantillons.
+
+## Synthèse de P0, P1 et P2
+
+Chaque configuration a été synthétisée avec le même script Vivado, la même puce et la même horloge de 10 ns que A3, de sorte que seule la précision change d'une synthèse à l'autre. Le @tbl-prec-synth présente les résultats. Passer de 16 à 14 bits, puis de 14 à 12 bits, retire environ 80 LUT et 132 bascules à chaque étape. Le nombre de DSP ne change pas, parce qu'un DSP48E1, dont le multiplicateur fait 25 × 18 bits, accepte toutes ces largeurs.
+
+```{=latex}
+\small
+```
+
+| Configuration | LUT | FF | DSP | BRAM | CP [ns] | WNS [ns] | $F_{\mathrm{max}}$ [MHz] |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| BASE (A3) | 711 | 1068 | 10 | 0 | 4,802 | +5,116 | 204,8 |
+| P0 | 666 | 1068 | 10 | 0 | 4,802 | +5,116 | 204,8 |
+| P1_TRUNC | 586 | 936 | 10 | 0 | 4,782 | +5,136 | 205,6 |
+| P1_ROUND | 595 | 936 | 10 | 0 | 6,205 | +3,713 | 159,1 |
+| P2 | 506 | 804 | 10 | 0 | 4,639 | +5,279 | 211,8 |
+
+: Résultats de synthèse des configurations de précision. {#tbl-prec-synth tbl-colwidths="[18,10,10,8,10,13,13,18]"}
+
+```{=latex}
+\normalsize
+```
+
+Réduire la largeur des mots n'améliore presque pas le timing (moins de 0,2 ns), parce que le chemin critique est formé de courtes chaînes de retenue. L'arrondi de P1_ROUND ajoute au contraire un additionneur dans `conv_y`, qui se retrouve sur le chemin critique et l'allonge de 1,4 ns. Ce résultat défavorable est conservé dans l'analyse.
+
+## Choix final
+
+Les quatre configurations sont acceptables : elles sont stables, sans débordement, et gardent une bonne convergence ($G_e\geq19{,}5$ dB). Pour choisir parmi elles, on a comparé leur coût en ressources et en timing à la dégradation numérique qu'elles causent. L'équipe retient $P_{\mathrm{FINAL}}$ = P1_TRUNC. Cette configuration réduit les LUT de 17,6 % et les bascules de 12,4 % par rapport à A3 en 16 bits, offre la meilleure marge de timing parmi les configurations de 14 bits (+5,14 ns) et laisse un bruit de quantification environ 130 fois plus faible que l'erreur résiduelle du LMS ($\mathrm{SNR}_q$ de 49 dB). La convergence est pratiquement la même, puisque l'erreur en régime permanent n'augmente que de 0,6 %.
+
+P2 serait plus économique, mais il dégrade la convergence de façon visible et laisse moins de marge si les données changent. P1_ROUND a un meilleur rapport signal sur bruit, mais il perd 1,4 ns sur le chemin critique sans améliorer la convergence. De façon générale, l'analyse statistique justifie de choisir le nombre de bits entiers par groupe de signaux (zéro, un ou deux bits) plutôt qu'un format unique.
+
+# Décision d'ingénierie finale et recommandation {#sec-decision}
+
+## Objectif et critères
+
+La décision finale rassemble les résultats des sections 7, 8 et 9. Elle repose sur cinq critères : le respect du timing à 10 ns, les ressources, la latence, la précision et la convergence, et la complexité de réalisation. Le @tbl-final compare l'architecture retenue, $\mathrm{A3}_{\mathrm{FINAL}}$ (A3 en précision P1_TRUNC), aux autres options.
+
+| Critère | A1 | A2 | A3 | $\mathrm{A3}_{\mathrm{FINAL}}$ |
+|:---|:---:|:---:|:---:|:---:|
+| CP / WNS [ns] | 13,77 / −3,79 | 9,42 / +0,50 | 4,80 / +5,12 | 4,78 / +5,14 |
+| $F_{\mathrm{max}}$ [MHz] | 72,5 | 105,2 | 204,8 | 205,6 |
+| LUT / FF | 386 / 288 | 695 / 544 | 711 / 1068 | 586 / 936 |
+| DSP / BRAM | 10 / 0 | 10 / 0 | 10 / 0 | 10 / 0 |
+| Latence [cycles] | 2 | 2 | 4 | 4 |
+| $\mathrm{MSE}_{\mathrm{ss}}$ | $3{,}88\cdot10^{-4}$ | $3{,}86\cdot10^{-4}$ | $3{,}86\cdot10^{-4}$ | $3{,}88\cdot10^{-4}$ |
+| $G_e$ [dB] | 19,10 | 19,77 | 19,77 | 19,75 |
+| $\mathrm{SNR}_q$ [dB] | N/A | N/A | 55,7 | 49,1 |
+| Complexité | faible | moyenne | élevée | élevée |
+
+: Comparaison finale des options. {#tbl-final tbl-colwidths="[28,17,17,17,17]"}
+
+## Résultats décisifs
+
+L'équipe retient $\mathrm{A3}_{\mathrm{FINAL}}$, pour trois raisons. D'abord le timing : le WNS passe de −3,79 ns pour A1 à +5,14 ns, ce qui correspond à un chemin critique ramené de 13,77 à 4,78 ns, soit environ 65 % de moins. Ensuite, le comportement adaptatif est conservé : l'erreur en régime permanent est la même que celle de A1 ($3{,}88\cdot10^{-4}$), avec un gain de convergence de 19,75 dB. Enfin, la précision P1 récupère 125 LUT et 132 bascules par rapport à A3 en 16 bits, sans aucun débordement.
+
+Ce choix a aussi un inconvénient clair : $\mathrm{A3}_{\mathrm{FINAL}}$ utilise 3,25 fois plus de bascules que A1 (936 contre 288) et deux cycles de latence de plus. Ce coût reste acceptable dans le contexte du projet. Les ressources utilisées représentent moins de 1 % de la puce xc7k160t, qui compte 101 400 LUT et 202 800 bascules, et la latence de 40 ns à 100 MHz reste plus courte qu'une période d'échantillonnage de 50 ns. Il faut aussi rappeler que le gain vient de deux sources différentes : le relaxed look-ahead modifie l'algorithme, alors que le retiming ne modifie que l'architecture. Model Composer n'est pas la cause du gain, mais il a permis de placer les registres exactement là où l'analyse le demandait.
+
+## Scénarios
+
+Le meilleur choix dépend de la priorité du système. Si le timing est prioritaire, $\mathrm{A3}_{\mathrm{FINAL}}$ convient ; la configuration A3 + P2 atteindrait même 211,8 MHz si l'on accepte une erreur en régime permanent 7 % plus élevée. Si les ressources sont prioritaires, A1 n'est acceptable que si l'horloge peut descendre à la cadence d'échantillonnage de 20 MHz, puisque son chemin de 13,8 ns reste plus court que 50 ns. À 10 ns, la solution la moins coûteuse qui passe est A2, mais sa marge de 0,5 ns est trop faible pour une intégration fiable. Enfin, pour un système temps réel cadencé à 100 MHz avec un échantillonnage à 20 MHz, $\mathrm{A3}_{\mathrm{FINAL}}$ offre le meilleur compromis : il respecte la contrainte avec 5 ns de marge, ce qui laisse de la place pour le routage, et sa latence reste plus courte qu'une période d'échantillonnage.
+
+## Limites et travaux futurs
+
+Cette décision a plusieurs limites. Un seul jeu de 2000 échantillons, un seul pas $\mu$ et un seul canal ont été testés, donc le format choisi n'est validé que pour cette dynamique. Les résultats ont été obtenus pour un seul FPGA et seulement après synthèse, sans placement-routage, sans mesure de puissance et sans essai sur carte. Les valeurs de $D_1$ et de $D_2$ étaient imposées, et leur effet sur la convergence n'a pas été étudié. Enfin, la comparaison entre flots n'atteint que les classes B et C.
+
+Le @tbl-futur propose trois travaux futurs, chacun motivé par un résultat du projet.
+
+| Action | Motivation | Bénéfice attendu | Risque |
+|:---|:---|:---|:---|
+| Implémentation complète et mesure de puissance de $\mathrm{A3}_{\mathrm{FINAL}}$ | Marge mesurée après synthèse seulement | Confirmer la marge et estimer la puissance | Le routage peut réduire la marge |
+| | | | |
+| Retiming plus fin (registre entre `add3` et `add4`, registres internes des DSP) | Chemin de 4,78 ns contre une limite de 1,65 ns | Viser environ 300 MHz | Plus de bascules et un cycle de latence de plus |
+| | | | |
+| Essais avec d'autres valeurs de $\mu$, $D_1$ et $D_2$ et d'autres jeux de données | Un seul jeu testé | Vérifier la robustesse du format P1 et de la convergence | Débordements avec des données plus dynamiques |
+
+: Travaux futurs. {#tbl-futur tbl-colwidths="[30,24,23,23]"}
+
+# Travail d'équipe, intégration et vérification croisée {#sec-equipe}
+
+## Matrice de responsabilités
+
+La base commune du projet (paramètres, jeu de données, format de départ et méthode de validation) a été fixée ensemble avant le début de la conception, comme décrit à la section 1. Chaque tâche a ensuite été confiée à un responsable, et un autre membre a été chargé de la vérifier. Le @tbl-resp présente cette répartition, la méthode de vérification et, s'il y a lieu, la divergence rencontrée et sa résolution.
+
+```{=latex}
+\small
+```
+
+| Tâche | Responsable | Vérificateur | Méthode de vérification | Divergence et résolution |
+|:---|:---:|:---:|:---|:---|
+| Contrat commun et données (section 1) | Sébastien Cabana | Équipe | Relancer `gen_dataset.m` et comparer les paramètres à l'énoncé | MATLAB R2022a au lieu de R2021a/b ; écart signalé |
+| | | | | |
+| Dossier de preuves et traçabilité (section 2) | Sébastien Cabana | Zachary Bessette | Vérifier que chaque fichier cité dans le rapport existe dans le dossier | Aucune |
+| | | | | |
+| A0 | Yohan Lefebvre | Zachary Bessette | Relancer la référence, contrôler $E_{\mathrm{max},y}=0$ et $L=2$ | Aucune |
+| | | | | |
+| A1 | Sébastien Cabana | Yohan Lefebvre | Relancer la référence, vérifier $G_e$ et les coefficients finaux | Aucune |
+| | | | | |
+| A2 (dérivation) | Simon Pellerin | Sébastien Cabana | Refaire la dérivation, simuler $L_A=1$ et $L_A=3$ | $L_A=1$ diverge ; choix de $L_A=3$ |
+| | | | | |
+| A3 (cut-set) | Sébastien Cabana | Simon Pellerin | Vérifier $w_r\geq0$ et le nombre de registres de chaque boucle | Aucune |
+| | | | | |
+| Analyse comparative A0–A3 et chemins critiques (section 7) | Simon Pellerin | Zachary Bessette | Recalculer les variations à partir de `A0_A3_comparison.csv`, retrouver le pire chemin dans les rapports de timing | Aucune |
+| | | | | |
+| Comparaison des flots (section 8) | Yohan Lefebvre | Simon Pellerin | Relire les rapports d'origine des laboratoires | Cible différente ; résultats refaits |
+| | | | | |
+| Chapitre 11 (section 9) | Zachary Bessette | Yohan Lefebvre | Recompter les débordements | 2 saturations sur $e$ ; critère strict |
+| | | | | |
+| Décision finale (section 10) | Équipe | Équipe | Revue commune du @tbl-final | Aucune |
+| | | | | |
+| Sections 11 à 13 | Yohan Lefebvre | Simon Pellerin | Comparer chaque affirmation aux fichiers du dossier de preuves | Aucune |
+| | | | | |
+| Analyse économique (section 14) | Zachary Bessette | Sébastien Cabana | Recalculer les coûts à partir de `economic_assumptions.csv` | Aucune |
+| | | | | |
+| Recherche autonome (section 15) | Chaque membre | Un autre membre | Relire la fiche de recherche et vérifier les sources citées | Aucune |
+| | | | | |
+| Création et organisation du dépôt GitHub | Sébastien Cabana | Yohan Lefebvre | Cloner le dépôt sur un autre poste, vérifier la licence et le README | Aucune |
+| | | | | |
+| Composition et mise en page du rapport | Sébastien Cabana | Équipe | Relire le PDF compilé, vérifier les renvois aux figures et aux tableaux | Aucune |
+| | | | | |
+| Préparation des documents pour la remise | Sébastien Cabana | Zachary Bessette | Comparer le PDF, l'archive de preuves et le lien du dépôt à la liste de l'énoncé | Aucune |
+
+: Matrice de responsabilités. {#tbl-resp tbl-colwidths="[30,15,15,35,20]"}
+
+```{=latex}
+\normalsize
+```
+
+## Conceptions candidates indépendantes
+
+Avant de choisir une solution commune, trois propositions ont été préparées séparément, sans harmoniser les schémas. Toutes respectent les contraintes communes ($D_1=5$, $D_2=3$ et le même algorithme cible), mais elles diffèrent par la position des registres et par l'organisation du filtre. Elles sont décrites dans `05_TEAM_BCAPG/candidates/` et résumées au @tbl-cand.
+
+```{=latex}
+\small
+```
+
+| Candidat | Auteur | Idée | Bénéfice attendu | Coût ou risque | Statut |
+|:---:|:---:|:---|:---|:---|:---:|
+| C1 | Yohan Lefebvre | Relaxation du délai seulement ($L_A=1$) | Aucun additionneur pour la somme | Un seul gradient sur trois est utilisé ; convergence incertaine | Rejeté |
+| | | | | | |
+| C2 | Sébastien Cabana | $L_A=3$, registres $D_1$ sur l'erreur, puis retiming du filtre et de la mise à jour | Tous les gradients sont gardés ; peu de registres pour $D_1$ | Dix additionneurs de plus pour la somme | Retenu |
+| | | | | | |
+| C3 | Simon Pellerin et Zachary Bessette | $L_A=3$, registres $D_1$ sur les cinq corrections et filtre transposé | Chemin du filtre court sans retiming | 400 bascules pour $D_1$ au lieu de 80 ; structure de A0 modifiée | Rejeté |
+
+: Conceptions candidates indépendantes. {#tbl-cand tbl-colwidths="[9,14,24,20,23,10]"}
+
+```{=latex}
+\normalsize
+```
+
+La première proposition (C1) a été écartée parce que sa simulation diverge avec $\mu=0{,}25$ : chaque coefficient n'est mis à jour qu'avec un gradient sur trois, et le pas devient trop grand compte tenu du retard ajouté. 
+
+La troisième proposition (C3) demanderait cinq fois plus de registres pour $D_1$, puisque le retard porterait sur cinq signaux au lieu d'un, et la forme transposée aurait modifié la structure de A0 imposée par l'énoncé. 
+
+Finalement, la deuxième proposition (C2) a donc été retenue : elle reprend A1 presque tel quel et laisse au retiming le soin de répartir les registres. Les mesures l'ont confirmé, puisque A2 et A3 sont identiques bit à bit et que A3 atteint 204,8 MHz.
+
+## Vérifications croisées
+
+Six résultats ont été vérifiés par un membre autre que leur auteur. Le @tbl-xcheck les résume, et le détail se trouve dans `05_TEAM_BCAPG/team_cross_checks.csv`. Chaque vérification a été faite à partir des fichiers remis, avec les scripts du dossier `02_MATLAB_VALIDATION/` ou directement dans les rapports Vivado.
+
+```{=latex}
+\clearpage
+\small
+```
+
+| Résultat vérifié | Auteur | Vérificateur | Méthode | Statut |
+|:---|:---|:---|:---|:---:|
+| Équivalence A2–A3 | S. Cabana | Z. Bessette | Recalcul de $\mathrm{MSE}_y$ et de $E_{w,\mathrm{max}}$ à partir des CSV | Validé |
+| | | | | |
+| Chemin critique de $\mathrm{A3}_{\mathrm{FINAL}}$ | Z. Bessette | Y. Lefebvre | Recherche du pire chemin dans le rapport Vivado | Validé |
+| | | | | |
+| Gains $G_{\mathrm{CP}}$ | S. Cabana | S. Pellerin | Recalcul à partir des chemins critiques | Validé |
+| | | | | |
+| $\mathrm{SNR}_q$ de P0, P1 et P2 | Z. Bessette | Y. Lefebvre | Nouvelle exécution de l'analyse de précision | Validé |
+| | | | | |
+| Bits entiers du groupe $e$ | Z. Bessette | S. Cabana | Comptage des débordements par groupe | Corrigé |
+| | | | | |
+| Coefficients de A0 | Y. Lefebvre | S. Cabana | Reconstruction de $y$ à partir de $x$ et des coefficients | Validé |
+
+: Vérifications croisées. {#tbl-xcheck tbl-colwidths="[24,15,15,28,18]"}
+
+```{=latex}
+\normalsize
+```
+
+## Divergence rencontrée
+
+Une vraie divergence est apparue pendant l'étude de précision. Lors de la première validation de P0, deux débordements ont été comptés sur l'erreur, alors que le format avait justement été choisi pour les éviter. L'hypothèse était que le critère de bits entiers était trop serré pour une valeur maximale d'exactement $\pm0{,}5$. Le comptage des débordements par groupe a confirmé cette hypothèse : la valeur $+0{,}5$ ne peut pas être représentée avec $I=0$. Le critère a donc été remplacé par la condition stricte $A<2^{I-1}$, ce qui a fait passer l'erreur de zéro à un bit entier. Après cette correction, aucun débordement ne subsiste et les modèles Model Composer sont de nouveau identiques à MATLAB. Cette vérification a donc réellement modifié une décision de conception.
+
+## Vérifications obligatoires
+
+Les trois vérifications exigées par l'énoncé ont été faites par un membre autre que l'auteur. Zachary Bessette a recalculé l'équivalence entre A2 et A3 à partir des CSV : avec un décalage de deux cycles, il obtient $\mathrm{MSE}_y=0$ et $E_{w,\mathrm{max}}=0$, comme dans la @sec-a3. Yohan Lefebvre a retrouvé de façon indépendante le chemin critique final dans le rapport de timing de $\mathrm{A3}_{\mathrm{FINAL}}$ : 4,782 ns entre `pipe_a2` et `d1_e`, avec un WNS de +5,136 ns. Enfin, Simon Pellerin a recalculé les gains $G_{\mathrm{CP}}$ (31,6 %, 49,0 % et 65,1 %) et Yohan Lefebvre les valeurs de $\mathrm{SNR}_q$ (60,8, 49,1 et 36,7 dB). Toutes ces valeurs correspondent à celles du rapport.
+
+## Décisions collectives
+
+Le fichier `team_decisions.csv` documente les cinq décisions prises en équipe : l'architecture A2 avec $L_A=3$ (candidat C2), le cut-set de A3, le choix de $P_{\mathrm{FINAL}}$ = P1_TRUNC, les classes de comparabilité B et C pour la comparaison des flots, et la recommandation finale $\mathrm{A3}_{\mathrm{FINAL}}$. Chaque décision y est accompagnée des options considérées, de la justification et des fichiers qui l'appuient.
+
+## Compréhension partagée
+
+Chaque membre a rédigé une courte fiche (`shared_understanding_<initiales>.md`) qui répond aux cinq questions de l'énoncé : la principale limite de A1, ce que change A2, ce que change A3, le résultat qui appuie le plus la recommandation et l'apport de sa propre proposition à la décision finale. Les réponses concordent sur l'essentiel : la limite de A1 est sa boucle d'adaptation à un seul registre, A2 change l'algorithme pour y ajouter des registres, A3 ne fait que les déplacer, et le résultat le plus convaincant est le passage d'un WNS de −3,79 ns à +5,14 ns avec la même convergence.
+
+# Responsabilités de l'ingénieur
+
+## Scénario, statut et limites
+
+Dans le scénario retenu, $\mathrm{A3}_{\mathrm{FINAL}}$ est remise à une autre équipe pour être intégrée dans un système plus grand. Le @tbl-statut résume l'état de la conception au moment de ce transfert.
+
+| Élément | Statut |
+|:---|:---|
+| Équivalence MATLAB et Model Composer | Respectée (écart nul pour A0–A3 et P0–P2) |
+| Équivalence A2–A3 | Respectée (décalage de 2 cycles, écarts nuls) |
+| Timing après synthèse, 10 ns | Respecté (WNS de +5,14 ns) |
+| Timing après implémentation | Non mesuré |
+| Débordements sur le jeu officiel | Aucun |
+| Convergence | Respectée ($G_e=19{,}75$ dB) |
+| Ressources | Mesurées (586 LUT, 936 FF, 10 DSP) |
+| Validation sur carte | Non faite |
+| Puissance | Non mesurée |
+
+: État de $\mathrm{A3}_{\mathrm{FINAL}}$ au moment du transfert. {#tbl-statut tbl-colwidths="[46,54]"}
+
+Ce transfert vient avec plusieurs limites, détaillées dans `engineering_limitations.csv` avec leurs conséquences possibles. Un seul jeu de données a été utilisé, donc des données plus dynamiques pourraient causer des débordements. Le timing n'a été mesuré qu'après synthèse, et le routage pourrait réduire la marge. Aucun essai sur carte n'a été fait, si bien qu'un problème d'intégration pourrait passer inaperçu. MATLAB R2022a a été utilisé au lieu de R2021a/b. Enfin, le format P1 n'est validé que pour une entrée inférieure à 1 en valeur absolue et des coefficients inférieurs à 2.
+
+## Scénarios de responsabilité
+
+Le @tbl-scen décrit ce que l'équipe ferait face à quatre incidents possibles, de la détection jusqu'à la nouvelle validation.
+
+```{=latex}
+\small
+```
+
+| Incident | Détection | Analyse | Information | Correction | Revalidation |
+|:---|:---|:---|:---|:---|:---|
+| Violation de timing après un changement de fréquence | WNS négatif dans le résumé de timing | Cross-probing du nouveau pire chemin | Avis à l'équipe d'intégration avec la nouvelle $F_{\mathrm{max}}$ | Registre supplémentaire ou fréquence réduite | Nouvelle synthèse et équivalence avec la nouvelle latence |
+| | | | | | |
+| Débordement sur de nouvelles données | Compteur de débordements ou saturation observée | Refaire l'analyse statistique sur les nouvelles données | Indiquer la plage validée | Revoir les bits entiers par groupe | Étude de précision et validation Model Composer |
+| | | | | | |
+| Divergence des coefficients | Erreur en hausse, coefficients saturés | Vérifier $\mu$, $D_1$, la dynamique et les débordements | Avertir l'utilisateur et suspendre la version | Réduire $\mu$ ou élargir le format | Convergence sur l'ancien et le nouveau jeu |
+| | | | | | |
+| Synthèse incohérente (par exemple 0 DSP) | Ressources anormales | Cœurs IP traités comme des boîtes noires (cas réel) | Inscription au registre des défauts | Générer les IP avant la synthèse | Nouvelle synthèse complète |
+
+: Scénarios de responsabilité. {#tbl-scen tbl-colwidths="[19,16,17,16,16,16]"}
+
+```{=latex}
+\normalsize
+```
+
+## Gestion des défauts
+
+Lorsqu'un défaut est signalé, l'équipe suit toujours les mêmes étapes : le reproduire, le classer, trouver sa cause, le corriger, relancer les scripts de validation pour vérifier qu'aucun autre résultat n'a changé, le documenter, puis avertir les utilisateurs et publier une nouvelle version. Le fichier `DEFECT_REGISTER.csv` contient les trois défauts réels rencontrés pendant le projet : le critère de bits entiers qui causait deux débordements, les cœurs IP traités comme des boîtes noires à la synthèse, et le nom de la famille de FPGA mal écrit dans la configuration de Model Composer.
+
+## Compromis et transparence
+
+Le principal compromis du projet consiste à échanger des bascules contre du timing : A3 ajoute 524 bascules à A2 pour diviser son chemin critique par deux. Ce compromis est acceptable ici, parce que les ressources restent sous 1 % du FPGA et que la marge obtenue facilite l'intégration à 100 MHz. Il ne le serait plus sur un FPGA presque plein, ou si la latence de 40 ns devenait trop longue pour l'application ; A2, ou A1 à basse fréquence, serait alors préférable.
+
+Les conclusions de ce rapport ne valent que dans les conditions testées : la puce xc7k160tfbg676-3 après synthèse à 10 ns, le jeu officiel de 2000 échantillons, les paramètres $\mu=0{,}25$, $D_1=5$ et $D_2=3$, et les versions 2022.2 de Vivado et de Model Composer. Elles ne garantissent ni le timing après implémentation, ni le fonctionnement sur carte, ni la convergence avec d'autres signaux.
+
+# Éthique, intégrité, provenance et professionnalisme
+
+## Dépôt, dossier de preuves et licence
+
+Le projet est conservé dans le dépôt GitHub public <https://github.com/CABS72030202/GEI1064_Projet>. L'équipe a choisi la licence MIT pour les scripts et les modèles qu'elle a développés. Cette licence permet de réutiliser, de modifier et de redistribuer le code, à la seule condition de garder l'avis de droit d'auteur, ce qui convient bien à du code pédagogique. Elle ne couvre pas les documents de l'enseignant (énoncé et scripts d'origine des laboratoires), les bibliothèques AMD/Xilinx, ni les fichiers générés par leurs outils, qui gardent leurs propres licences.
+
+## Provenance
+
+Les fichiers `PROVENANCE.md` et `results_provenance.csv` distinguent trois origines. L'énoncé, le script `FIR_LMS_EQ.m` du laboratoire A1, qui sert de base au jeu de données, et les fichiers des laboratoires A et B ont été fournis par l'enseignant. Les références MATLAB, les modèles Model Composer, les scripts de synthèse et de collecte, la dérivation du relaxed look-ahead, le retiming et l'étude de précision ont été réalisés par l'équipe. Les équations de Parhi [1] et de Shanbhag et Parhi [2], ainsi que la documentation AMD [3], sont des sources externes.
+
+## Intégrité et résultats défavorables
+
+Aucune valeur n'a été modifiée à la main : tous les tableaux sont produits par `collect_results.py` et par les scripts MATLAB. Les données brutes, soit les rapports Vivado et les fichiers de simulation, sont conservées à part des données qui en sont tirées, soit les CSV. Plusieurs résultats défavorables sont volontairement présentés dans le rapport : l'échec de timing de A1, la hausse de 96 % des bascules de A3, le timing moins bon de P1_ROUND, les débordements causés par le premier critère de bits entiers, la fréquence plus élevée obtenue en HLS malgré un débit plus faible, et le fait que les comparaisons entre flots ne dépassent pas les classes B et C.
+
+## Outils externes
+
+Les outils utilisés pour produire les résultats sont ceux du @tbl-outils : MATLAB pour les données et les références, Model Composer pour les modèles et Vivado pour la synthèse. Des scripts Python servent seulement à rassembler les valeurs des rapports Vivado dans les CSV, et le rapport est mis en page avec Quarto. Tous les résultats ont été vérifiés par l'équipe, qui en garde l'entière responsabilité.
+
+Conformément aux règles du cours, l'équipe déclare avoir utilisé un outil d'intelligence artificielle générative pour quatre usages seulement : mieux comprendre l'énoncé et les consignes du projet, créer des scripts qui produisent les fichiers CSV et qui extraient en masse les données des rapports Vivado et des simulations, vérifier que toutes les preuves et les exigences de remise sont présentes, et aider à la révision de la langue et de la mise en page du rapport. La conception des architectures, les analyses et les conclusions présentées dans ce rapport ont été réalisées par les membres de l'équipe. Le détail de cette déclaration se trouve dans `EXTERNAL_TOOL_USE.md`.
+
+## Scénarios d'intégrité
+
+Deux situations montrent comment présenter un résultat honnêtement. Dans la première, P2 consomme moins de ressources, mais converge un peu moins bien. Il faut alors présenter à la fois le gain matériel et la perte, soit 7 % d'erreur de plus en régime permanent ; ne montrer que les 506 LUT serait trompeur. De la même façon, aucune configuration retenue ne déborde, mais la configuration trop petite compte 3358 débordements, et ce chiffre doit rester visible.
+
+Dans la seconde situation, A3 obtient le meilleur timing, mais la comparaison avec HLS n'est pas faite dans des conditions identiques. Il faut préciser que le gain de débit de 23 à 35 fois vient surtout de l'algorithme et de l'architecture, et que la comparaison est de classe B. Affirmer que « Model Composer est 23 fois plus rapide que HLS » serait une conclusion trompeuse.
+
+# Analyse économique et cycle de vie
+
+## Scénario, hypothèses et coûts d'ingénierie
+
+Le scénario économique consiste à transformer $\mathrm{A3}_{\mathrm{FINAL}}$ en bloc IP réutilisable dans un système Zynq assemblé avec IP Integrator. Les hypothèses sont un taux de 100 \$/h pour un ingénieur et de 60 \$/h pour un technicien, et un coût de maintenance de 15 % du NRE par année pendant trois ans. Le détail des activités, des heures et des coûts se trouve dans `NRE_Workbook.xlsx`. Le @tbl-nre compare l'estimation initiale R1, faite avant les résultats de $\mathrm{A3}_{\mathrm{FINAL}}$, et l'estimation révisée R2.
+
+| Coût | R1 (avant $\mathrm{A3}_{\mathrm{FINAL}}$) | R2 (après les résultats) |
+|:---|---:|---:|
+| $C_{\mathrm{NRE}}$ | 11 360 \$ | 10 900 \$ |
+| $C_{\mathrm{maint}}$ (3 ans) | 5 112 \$ | 4 905 \$ |
+| $C_{\mathrm{LC,eng}}$ | 16 472 \$ | 15 805 \$ |
+
+: Coûts d'ingénierie des révisions R1 et R2. {#tbl-nre}
+
+Six postes ont changé entre R1 et R2, comme le montre le @tbl-r1r2 tiré de `NRE_change_log.csv`. Les résultats techniques ont réduit l'effort prévu pour le timing, la spécification, l'horloge et les tests de non-régression, mais ils ont aussi montré qu'il fallait plus d'effort pour l'interface et pour la validation sur carte.
+
+| Poste | Heures R1 → R2 | Raison |
+|:---|:---:|:---|
+| Fermeture du timing | 10 → 5 | WNS de +5,14 ns |
+| Spécification | 8 → 6 | formats fixés par l'étude de précision |
+| Horloge | 6 → 4 | un seul domaine d'horloge |
+| Tests de non-régression | 10 → 8 | scripts de validation déjà prêts |
+| Interface AXI | 16 → 20 | sept sorties, dont les coefficients, à rendre accessibles |
+| Validation sur carte | 16 → 20 | aucune validation après implémentation pour l'instant |
+
+: Postes révisés entre R1 et R2. {#tbl-r1r2}
+
+Le coût supplémentaire attribuable à l'optimisation, soit la dérivation du relaxed look-ahead, le retiming, l'étude de précision et leur validation, est estimé à 40 heures d'ingénierie, ce qui donne $C_{\mathrm{opt}}=4000$ \$.
+
+## Bénéfices et scénario matériel
+
+L'optimisation multiplie la fréquence maximale par 2,8 et laisse 5,1 ns de marge à 100 MHz, alors que A1 échoue avec −3,79 ns. Sans elle, une intégration à 100 MHz demanderait de refaire la conception tard dans le projet. Elle n'utilise de plus que 0,6 % des LUT et 0,5 % des bascules du xc7k160t.
+
+Passer d'un FPGA de classe M (120 \$) à un FPGA de classe S (85 \$) n'est possible que si la marge de timing le permet. Pour le vérifier, A1 et $\mathrm{A3}_{\mathrm{FINAL}}$ ont été synthétisées de nouveau sur la version la plus lente de la puce (xc7k160tfbg676-1), avec le même flot ; les résultats sont présentés au @tbl-grade et dans `speed_grade_sensitivity.csv`. Les ressources ne changent pas, et $\mathrm{A3}_{\mathrm{FINAL}}$ respecte encore les 10 ns sur la puce la plus lente, alors que A1 échoue dans les deux cas. Le grade −1 sert ici d'équivalent mesurable de la classe S, mais le prix de cette classe reste une hypothèse de l'énoncé.
+
+| Architecture | Grade | WNS [ns] | Chemin critique [ns] | $F_{\mathrm{max}}$ [MHz] | Timing à 10 ns |
+|:---|:---:|---:|---:|---:|:---:|
+| A1 | −3 | −3,791 | 13,771 | 72,5 | échec |
+| A1 | −1 | −7,554 | 17,534 | 57,0 | échec |
+| $\mathrm{A3}_{\mathrm{FINAL}}$ | −3 | +5,136 | 4,782 | 205,6 | respecté |
+| $\mathrm{A3}_{\mathrm{FINAL}}$ | −1 | +4,079 | 5,826 | 168,9 | respecté |
+
+: Sensibilité au grade de vitesse. {#tbl-grade}
+
+L'économie par unité vaut alors $\Delta C_{\mathrm{unit}}=35$ \$, et le volume à partir duquel l'optimisation est rentabilisée est
+
+$$
+V_{\mathrm{BE}}=\frac{C_{\mathrm{opt}}}{\Delta C_{\mathrm{unit}}}=\frac{4000}{35}\approx115\ \text{unités}.
+$$ {#eq-vbe}
+
+Le @tbl-volume donne le bilan pour trois volumes : l'économie matérielle seule ne rembourse pas l'optimisation à 10 ou 100 unités, mais elle la rembourse largement à 1000 unités.
+
+| Volume | Économie matérielle | Bilan par rapport à $C_{\mathrm{opt}}$ |
+|:---|---:|---:|
+| 10 unités | 350 \$ | −3 650 \$ |
+| 100 unités | 3 500 \$ | −500 \$ |
+| 1 000 unités | 35 000 \$ | +31 000 \$ |
+
+: Bilan selon le volume de production. {#tbl-volume}
+
+## Réutilisation, redesign et sensibilité
+
+Si le bloc est réutilisé dans un autre projet, l'énoncé suppose qu'il reste 30 % du NRE initial à dépenser, soit $C_{\mathrm{reuse}}=0{,}30\times10\,900=3\,270$ \$. Chaque réutilisation fait donc économiser 7 630 \$, ce qui donne 7 630 \$ pour un projet futur, 22 890 \$ pour trois projets et 38 150 \$ pour cinq projets.
+
+L'équipe estime que refaire la conception après l'intégration coûterait environ deux fois $C_{\mathrm{opt}}$, plus 20 heures pour réintégrer le bloc, soit environ 10 000 \$. Ce montant n'est pas ajouté à l'économie matérielle, car il ne s'applique que si le système impose une horloge de 100 MHz. Enfin, le @tbl-sens montre que le volume de rentabilité varie de 86 à 143 unités lorsque $C_{\mathrm{opt}}$ varie de ±25 %.
+
+| $C_{\mathrm{opt}}$ | 0,75 $C_{\mathrm{opt}}$ (3 000 \$) | $C_{\mathrm{opt}}$ (4 000 \$) | 1,25 $C_{\mathrm{opt}}$ (5 000 \$) |
+|:---|---:|---:|---:|
+| $V_{\mathrm{BE}}$ [unités] | 86 | 115 | 143 |
+
+: Sensibilité du volume de rentabilité au coût de l'optimisation. {#tbl-sens}
+
+## Conclusion économique
+
+L'optimisation se justifie économiquement dans deux cas : lorsque le système impose une horloge de 100 MHz, puisqu'elle évite alors de refaire la conception (environ 10 000 \$) pour un coût de 4 000 \$, et lorsque le volume dépasse environ 115 unités avec un passage à la classe S. L'hypothèse la plus sensible est l'écart de prix de 35 \$ entre les classes M et S ; la faisabilité technique a été vérifiée sur le grade −1, mais seulement après synthèse.
+
+# Recherche autonome et analyse de l'information
+
+## Démarche
+
+Chaque membre a mené sa propre recherche à partir d'une question technique liée à une décision du projet, et en particulier à sa proposition de conception de la @sec-equipe. La démarche est la même pour tous : formuler la question, chercher avec des mots-clés dans IEEE Xplore, Google Scholar et la documentation AMD, retenir au moins trois sources (dont une source scientifique et une source technique primaire), évaluer leur qualité, comparer ce qu'elles disent, puis indiquer l'effet sur la décision. Chaque fiche individuelle (`research_<initiales>.md`, dans `07_ECONOMICS_RESEARCH`) fait environ une page et donne un lien DOI ou une adresse web pour chaque source, et les fichiers `autonomous_research_log.csv`, `source_assessment.csv` et `research_to_decision.csv` gardent la trace de chaque étape. Le @tbl-recherche résume les quatre recherches.
+
+```{=latex}
+\small
+```
+
+| Membre | Question | Sources principales | Effet sur la décision |
+|:---|:---|:---|:---|
+| Y. Lefebvre (C1) | Quel retard la mise à jour du LMS peut-elle tolérer avec $\mu=0{,}25$ ? | Long, Ling et Proakis [6] ; Kabal [7] ; Haykin [8] | rejet de C1 confirmé (CONFIRMED) |
+| S. Cabana (C2) | Où placer les registres pour réduire la période sans changer la fonction ? | Leiserson et Saxe [9] ; AMD UG479 [10] ; AMD UG901 [11] | cut-set de A3 précisé (REFINED) |
+| S. Pellerin (C3) | Vaut-il mieux retarder l'erreur ou les corrections ? | Shanbhag et Parhi [12] ; Meher et Park [13] ; Van et Feng [14] | rejet de C3 précisé (REFINED) |
+| Z. Bessette (C3) | Comment choisir la largeur des mots par groupe, et la troncature suffit-elle ? | Constantinides et al. [15] ; Caraiscos et Liu [16] ; AMD UG1483 [17] | choix de P1_TRUNC confirmé (CONFIRMED) |
+
+: Résumé des recherches autonomes. {#tbl-recherche tbl-colwidths="[17,33,27,23]"}
+
+```{=latex}
+\normalsize
+```
+
+## Qualité et comparaison des sources
+
+Les sources scientifiques retenues sont des articles de revues avec comité de lecture (IEEE et *Algorithmica*), donc des sources primaires fiables, même si certaines sont anciennes. Leurs résultats de base sur le LMS retardé et le retiming n'ont pas été remis en question depuis. Les guides AMD sont des sources techniques primaires, à jour pour la famille 7 Series, mais propres à un fabricant. Le livre de Haykin est une source secondaire, utile pour situer les résultats.
+
+Les comparaisons ont fait ressortir des accords, mais aussi des différences d'hypothèses. Par exemple, Long, Ling et Proakis [6] et Kabal [7] montrent tous deux que la plage de pas stable diminue lorsque le retard d'adaptation augmente, mais avec des hypothèses différentes sur le signal d'entrée. De même, Caraiscos et Liu [16] indiquent que l'adaptation peut s'arrêter lorsque les corrections deviennent plus petites que le bit le moins significatif des coefficients, ce qui semble favoriser plus de bits ; or ce problème touche surtout les petits pas, alors que $\mu=0{,}25$ donne ici des corrections bien au-dessus du bit le moins significatif. Plutôt que de trancher arbitrairement, chaque fiche analyse ces différences.
+
+## Synthèse d'équipe
+
+L'équipe retient trois apports majeurs de ces recherches :
+
+1. **Retard et stabilité du LMS** (sections 5 et 11). Les travaux sur le LMS retardé [6], [7] expliquent pourquoi C1 diverge : avec un seul gradient sur trois et un retard de cinq échantillons, le pas effectif dépasse la plage stable. Ils confirment le choix de $L_A=3$.
+2. **Retiming et registres des DSP** (sections 6 et 10). La théorie du retiming [9] justifie la vérification $w_r\geq0$ et l'invariance des registres de boucle utilisées pour A3. Le guide des DSP48E1 [10] montre que les registres placés après les multiplicateurs pourraient être absorbés dans les registres internes des DSP, ce qui a été ajouté aux travaux futurs.
+3. **Largeur des mots par groupe et troncature** (section 9). L'optimisation de la largeur des mots signal par signal [15] appuie le choix de formats différents par groupe, et l'analyse des erreurs d'arrondi du LMS [16] confirme que la troncature est acceptable avec le pas utilisé, ce qui soutient le choix de P1_TRUNC.
+
+# Conclusion générale {.unnumbered}
+
+Ce projet montre que le relaxed look-ahead et le cut-set retiming se complètent bien pour accélérer un filtre adaptatif dont la boucle de mise à jour empêchait toute montée en fréquence. Le relaxed look-ahead modifie l'algorithme de façon contrôlée : il ajoute des registres dans la boucle et abaisse beaucoup la limite théorique de vitesse, sans nuire à la convergence finale. Le retiming répartit ensuite ces registres dans le circuit, sans changer aucune des valeurs calculées.
+
+Ce gain se paie en bascules et en latence, mais un choix de format adapté à chaque groupe de signaux permet d'en récupérer une partie, sans débordement et avec une convergence pratiquement inchangée. Pour une cadence modeste, le LMS conventionnel reste suffisant ; les deux transformations deviennent vraiment utiles lorsque le système impose une horloge rapide ou une bonne marge de timing. Ces conclusions restent limitées aux conditions testées, soit un seul jeu de données et des résultats après synthèse seulement ; une implémentation complète et des essais sur carte seraient nécessaires avant une intégration réelle.
+
+# Références {.unnumbered}
+
+[1] K. K. Parhi, *VLSI Digital Signal Processing Systems: Design and Implementation*, Wiley, 1999 (ISBN 978-0-471-24186-7), chapitres 4, 10 et 11.
+
+[2] N. R. Shanbhag et K. K. Parhi, « Relaxed look-ahead pipelined LMS adaptive filters and their application to ADPCM coder », *IEEE Transactions on Circuits and Systems II*, vol. 40, no 12, p. 753–766, 1993. <https://doi.org/10.1109/82.260240>
+
+[3] AMD/Xilinx, *Vitis Model Composer 2022.2 – Documentation*, 2022.
+
+[4] UQTR, *Plan de cours GEI1064 – Conception en VLSI*, automne 2026.
+
+[5] GEI1064, énoncés des laboratoires A1 à A3 et B1 à B3, automne 2026.
+
+[6] G. Long, F. Ling et J. G. Proakis, « The LMS algorithm with delayed coefficient adaptation », *IEEE Transactions on Acoustics, Speech, and Signal Processing*, vol. 37, no 9, p. 1397–1405, 1989. <https://doi.org/10.1109/29.31293>
+
+[7] P. Kabal, « The stability of adaptive minimum mean square error equalizers using delayed adjustment », *IEEE Transactions on Communications*, vol. 31, no 3, p. 430–432, 1983. <https://doi.org/10.1109/TCOM.1983.1095815>
+
+[8] S. Haykin, *Adaptive Filter Theory*, 5e éd., Pearson, 2014 (ISBN 978-0-13-267145-3).
+
+[9] C. E. Leiserson et J. B. Saxe, « Retiming synchronous circuitry », *Algorithmica*, vol. 6, p. 5–35, 1991. <https://doi.org/10.1007/BF01759032>
+
+[10] AMD/Xilinx, *7 Series DSP48E1 Slice User Guide* (UG479), v1.10, 2018. <https://docs.amd.com/v/u/en-US/ug479_7Series_DSP48E1>
+
+[11] AMD/Xilinx, *Vivado Design Suite User Guide: Synthesis* (UG901), version 2022.2. <https://docs.amd.com/r/2022.2-English/ug901-vivado-synthesis>
+
+[12] N. R. Shanbhag et K. K. Parhi, *Pipelined Adaptive Digital Filters*, Kluwer Academic Publishers (Springer), 1994. <https://doi.org/10.1007/978-1-4615-2678-0>
+
+[13] P. K. Meher et S. Y. Park, « Area-delay-power efficient fixed-point LMS adaptive filter with low adaptation-delay », *IEEE Transactions on VLSI Systems*, vol. 22, no 2, p. 362–371, 2014. <https://doi.org/10.1109/TVLSI.2013.2239321>
+
+[14] L.-D. Van et W.-S. Feng, « An efficient systolic architecture for the DLMS adaptive filter and its applications », *IEEE Transactions on Circuits and Systems II*, vol. 48, no 4, p. 359–366, 2001. <https://doi.org/10.1109/82.933794>
+
+[15] G. A. Constantinides, P. Y. K. Cheung et W. Luk, « Wordlength optimization for linear digital signal processing », *IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems*, vol. 22, no 10, p. 1432–1442, 2003. <https://doi.org/10.1109/TCAD.2003.818119>
+
+[16] C. Caraiscos et B. Liu, « A roundoff error analysis of the LMS adaptive algorithm », *IEEE Transactions on Acoustics, Speech, and Signal Processing*, vol. 32, no 1, p. 34–41, 1984. <https://doi.org/10.1109/TASSP.1984.1164286>
+
+[17] AMD/Xilinx, *Vitis Model Composer User Guide* (UG1483), version 2022.2. <https://docs.amd.com/r/2022.2-English/ug1483-model-composer-sys-gen-user-guide>

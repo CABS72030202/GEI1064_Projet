@@ -1,0 +1,71 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Dec 10 00:04:11 2026
+| Host         : SC_Studio running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file P:/GEI1064_Project/labs_reproduction/vhdl_B3/reports/utilization_hier_synth.rpt
+| Design       : fir_lms_rtl
+| Device       : xc7k160tfbg676-3
+| Speed File   : -3
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+|   Instance  |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+| fir_lms_rtl |           (top) |        265 |        265 |       0 |    0 | 107 |      0 |      0 |         11 |
+|   FIR1      |         fir_rtl |        107 |        107 |       0 |    0 |  32 |      0 |      0 |          5 |
+|     pe1     |      pe_fir_rtl |         15 |         15 |       0 |    0 |   8 |      0 |      0 |          1 |
+|       mult1 |     mult_rtl_31 |         15 |         15 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       reg1  |      reg_rtl_32 |          0 |          0 |       0 |    0 |   8 |      0 |      0 |          0 |
+|     pe2     |   pe_fir_rtl_17 |         31 |         31 |       0 |    0 |   8 |      0 |      0 |          1 |
+|       add1  |      add_rtl_28 |         15 |         15 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       mult1 |     mult_rtl_29 |         16 |         16 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       reg1  |      reg_rtl_30 |          0 |          0 |       0 |    0 |   8 |      0 |      0 |          0 |
+|     pe3     |   pe_fir_rtl_18 |         32 |         32 |       0 |    0 |   8 |      0 |      0 |          1 |
+|       add1  |      add_rtl_25 |         17 |         17 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       mult1 |     mult_rtl_26 |         15 |         15 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       reg1  |      reg_rtl_27 |          0 |          0 |       0 |    0 |   8 |      0 |      0 |          0 |
+|     pe4     |   pe_fir_rtl_19 |         32 |         32 |       0 |    0 |   8 |      0 |      0 |          1 |
+|       add1  |      add_rtl_23 |         16 |         16 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       mult1 |     mult_rtl_24 |         16 |         16 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       reg1  |         reg_rtl |          0 |          0 |       0 |    0 |   8 |      0 |      0 |          0 |
+|     pe5     |   pe_fir_rtl_20 |         39 |         39 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       add1  |      add_rtl_21 |         20 |         20 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       mult1 |     mult_rtl_22 |         19 |         19 |       0 |    0 |   0 |      0 |      0 |          1 |
+|   LMS1      |         lms_rtl |        158 |        158 |       0 |    0 |  75 |      0 |      0 |          6 |
+|     PE1_1   |   pe_adpt_1_rtl |          8 |          8 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       MULT1 |     mult_rtl_16 |          8 |          8 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       SOUS1 |        sous_rtl |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     PE2_1   |   pe_adpt_2_rtl |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          1 |
+|       ADD1  |      add_rtl_13 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       MUL1  |     mult_rtl_14 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       REG2  |    reg16_rtl_15 |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          0 |
+|     PE2_2   | pe_adpt_2_rtl_0 |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          1 |
+|       ADD1  |      add_rtl_10 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       MUL1  |     mult_rtl_11 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       REG2  |    reg16_rtl_12 |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          0 |
+|     PE2_3   | pe_adpt_2_rtl_1 |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          1 |
+|       ADD1  |       add_rtl_7 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       MUL1  |      mult_rtl_8 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       REG2  |     reg16_rtl_9 |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          0 |
+|     PE2_4   | pe_adpt_2_rtl_2 |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          1 |
+|       ADD1  |       add_rtl_4 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       MUL1  |      mult_rtl_5 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       REG2  |     reg16_rtl_6 |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          0 |
+|     PE2_5   | pe_adpt_2_rtl_3 |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          1 |
+|       ADD1  |         add_rtl |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       MUL1  |        mult_rtl |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       REG2  |       reg16_rtl |         30 |         30 |       0 |    0 |  15 |      0 |      0 |          0 |
++-------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

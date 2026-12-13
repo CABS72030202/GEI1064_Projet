@@ -1,0 +1,87 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Dec 10 00:20:21 2026
+| Host         : SC_Studio running 64-bit major release  (build 9200)
+| Command      : report_design_analysis -file ./report/fir_lms_design_analysis_synth.rpt
+| Design       : bd_0_wrapper
+| Device       : xc7k160t
+| Design State : Synthesized
+-----------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Setup Path Characteristics 1-1
+2. Logic Level Distribution
+3. Placer Final Level Congestion Reporting
+4. SLR Net Crossing Reporting
+
+1. Setup Path Characteristics 1-1
+---------------------------------
+
++---------------------------+---------------------------------+
+|      Characteristics      |             Path #1             |
++---------------------------+---------------------------------+
+| Requirement               | 10.000                          |
+| Path Delay                | 2.676                           |
+| Logic Delay               | 2.626(99%)                      |
+| Net Delay                 | 0.050(1%)                       |
+| Clock Skew                | -0.025                          |
+| Slack                     | 6.395                           |
+| Clock Uncertainty         | 0.035                           |
+| Clock Relationship        | Safely Timed                    |
+| Clock Delay Group         | Same Clock                      |
+| Logic Levels              | 0                               |
+| Routes                    | NA                              |
+| Logical Path              | DSP48E1/CLK-(1)-DSP48E1/PCIN[0] |
+| Start Point Clock         | ap_clk                          |
+| End Point Clock           | ap_clk                          |
+| DSP Block                 | Seq                             |
+| RAM Registers             | None-None                       |
+| IO Crossings              | 0                               |
+| Config Crossings          | 0                               |
+| SLR Crossings             | 0                               |
+| PBlocks                   | 0                               |
+| High Fanout               | 1                               |
+| Dont Touch                | 0                               |
+| Mark Debug                | 0                               |
+| Start Point Pin Primitive | DSP48E1/CLK                     |
+| End Point Pin Primitive   | DSP48E1/PCIN[0]                 |
+| Start Point Pin           | dout/CLK                        |
+| End Point Pin             | mul_ln1347_reg_178_reg/PCIN[0]  |
++---------------------------+---------------------------------+
+* Bounding box calculated as % of dimensions for the target device (308, 500)
+
+
+2. Logic Level Distribution
+---------------------------
+
++-----------------+-------------+-----+-----+----+-----+----+----+---+---+---+
+| End Point Clock | Requirement |  0  |  1  |  2 |  3  |  4 |  5 | 6 | 7 | 8 |
++-----------------+-------------+-----+-----+----+-----+----+----+---+---+---+
+| ap_clk          | 10.000ns    | 129 | 326 | 85 | 116 | 94 | 30 | 6 | 4 | 4 |
++-----------------+-------------+-----+-----+----+-----+----+----+---+---+---+
+* Columns represent the logic levels per end point clock
+** Distribution is for top worst 794 paths
+
+
+3. Placer Final Level Congestion Reporting
+------------------------------------------
+
++-----------+------+-------+------------+--------+---------------+---------------+-----+--------+------+------+------+-----+-------+-----+------------+
+| Direction | Type | Level | Congestion | Window | Combined LUTs | Avg LUT Input | LUT | LUTRAM | Flop | MUXF | RAMB | DSP | CARRY | SRL | Cell Names |
++-----------+------+-------+------------+--------+---------------+---------------+-----+--------+------+------+------+-----+-------+-----+------------+
+* The design has not been placed, hence congestion data is not available. The command report_design_analysis -congestion should be run only after place_design has completed.
+
+
+4. SLR Net Crossing Reporting
+-----------------------------
+
++------------+-----------------------------+
+| Cell Names | Number of Nets crossing SLR |
++------------+-----------------------------+
+* The current part is not an SSI device
+
+

@@ -1,0 +1,5 @@
+architecture,lut,ff,dsp,bram,latency_cycles,estimated_fmax_mhz
+A0,154,96,5,0,2,127.42
+A1,386,288,10,0,2,72.51
+A2,695,544,10,0,2,105.22
+A3,711,1068,10,0,4,204.75

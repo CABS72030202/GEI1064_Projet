@@ -1,0 +1,154 @@
+<profile>
+  <RunData>
+    <RUN_TYPE>synth</RUN_TYPE>
+    <VIVADO_VERSION>v.2022.2</VIVADO_VERSION>
+    <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+  </RunData>
+  <TimingReport>
+    <TargetClockPeriod>10.000</TargetClockPeriod>
+    <AchievedClockPeriod>3.605</AchievedClockPeriod>
+    <CLOCK_NAME>ap_clk</CLOCK_NAME>
+    <CP_FINAL>3.605</CP_FINAL>
+    <CP_ROUTE>NA</CP_ROUTE>
+    <CP_SYNTH>3.605</CP_SYNTH>
+    <CP_TARGET>10.000</CP_TARGET>
+    <SLACK_FINAL>6.395</SLACK_FINAL>
+    <SLACK_ROUTE/>
+    <SLACK_SYNTH>6.395</SLACK_SYNTH>
+    <TIMING_MET>TRUE</TIMING_MET>
+    <TNS_FINAL>0.000</TNS_FINAL>
+    <TNS_ROUTE>NA</TNS_ROUTE>
+    <TNS_SYNTH>0.000</TNS_SYNTH>
+    <WNS_FINAL>6.395</WNS_FINAL>
+    <WNS_ROUTE>NA</WNS_ROUTE>
+    <WNS_SYNTH>6.395</WNS_SYNTH>
+  </TimingReport>
+  <AreaReport>
+    <Resources>
+      <BRAM>0</BRAM>
+      <CLB>0</CLB>
+      <DSP>4</DSP>
+      <FF>128</FF>
+      <LATCH>0</LATCH>
+      <LUT>195</LUT>
+      <SRL>1</SRL>
+      <URAM>0</URAM>
+    </Resources>
+    <AvailableResources>
+      <BRAM>650</BRAM>
+      <CLB>0</CLB>
+      <DSP>600</DSP>
+      <FF>202800</FF>
+      <LUT>101400</LUT>
+      <URAM>0</URAM>
+    </AvailableResources>
+  </AreaReport>
+  <RtlModules>
+    <RtlModule CELL="U0" DEPTH="0" IS_TOP="1" TYPE="function" MODULENAME="fir_lms" DISPNAME="U0" RTLNAME="fir_lms">
+      <SubModules count="6">grp_fir_lms_Pipeline_VITIS_LOOP_18_1_fu_75 grp_fir_lms_Pipeline_VITIS_LOOP_24_2_fu_81 grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90 mul_mul_16s_16s_32_4_1_U12 samples_V_U weights_V_U</SubModules>
+      <Resources DSP="4" FF="128" LUT="195"/>
+      <LocalResources FF="47" LUT="16"/>
+    </RtlModule>
+    <RtlModule CELL="U0/grp_fir_lms_Pipeline_VITIS_LOOP_18_1_fu_75" DEPTH="1" TYPE="function" MODULENAME="fir_lms_Pipeline_VITIS_LOOP_18_1" DISPNAME="grp_fir_lms_Pipeline_VITIS_LOOP_18_1_fu_75" RTLNAME="fir_lms_fir_lms_Pipeline_VITIS_LOOP_18_1">
+      <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+      <Resources FF="9" LUT="16"/>
+      <LocalResources FF="7" LUT="5"/>
+    </RtlModule>
+    <RtlModule CELL="U0/grp_fir_lms_Pipeline_VITIS_LOOP_18_1_fu_75/flow_control_loop_pipe_sequential_init_U" BINDMODULE="fir_lms_flow_control_loop_pipe_sequential_init" DEPTH="2" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="fir_lms_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="11"/>
+    </RtlModule>
+    <RtlModule CELL="U0/grp_fir_lms_Pipeline_VITIS_LOOP_24_2_fu_81" DEPTH="1" TYPE="function" MODULENAME="fir_lms_Pipeline_VITIS_LOOP_24_2" DISPNAME="grp_fir_lms_Pipeline_VITIS_LOOP_24_2_fu_81" RTLNAME="fir_lms_fir_lms_Pipeline_VITIS_LOOP_24_2">
+      <SubModules count="2">flow_control_loop_pipe_sequential_init_U mac_muladd_16s_16s_30ns_30_4_1_U2</SubModules>
+      <Resources DSP="1" FF="26" LUT="46"/>
+      <LocalResources FF="24" LUT="35"/>
+    </RtlModule>
+    <RtlModule CELL="U0/grp_fir_lms_Pipeline_VITIS_LOOP_24_2_fu_81/flow_control_loop_pipe_sequential_init_U" BINDMODULE="fir_lms_flow_control_loop_pipe_sequential_init" DEPTH="2" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="fir_lms_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="11"/>
+    </RtlModule>
+    <RtlModule CELL="U0/grp_fir_lms_Pipeline_VITIS_LOOP_24_2_fu_81/mac_muladd_16s_16s_30ns_30_4_1_U2" BINDMODULE="fir_lms_mac_muladd_16s_16s_30ns_30_4_1" DEPTH="2" TYPE="resource" MODULENAME="mac_muladd_16s_16s_30ns_30_4_1" DISPNAME="mac_muladd_16s_16s_30ns_30_4_1_U2" RTLNAME="fir_lms_mac_muladd_16s_16s_30ns_30_4_1">
+      <Resources DSP="1"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp48" LATENCY="3" LOOP="VITIS_LOOP_24_2" OPTYPE="mul" PRAGMA="" RTLNAME="mac_muladd_16s_16s_30ns_30_4_1_U2" SOURCE="C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_fixed_base.h:1347" URAM="0" VARIABLE="mul_ln1347"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="1" ID="" IMPL="dsp48" LATENCY="3" LOOP="VITIS_LOOP_24_2" OPTYPE="add" PRAGMA="" RTLNAME="mac_muladd_16s_16s_30ns_30_4_1_U2" SOURCE="C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_fixed_base.h:1347" URAM="0" VARIABLE="ret_V"/>
+    </RtlModule>
+    <RtlModule CELL="U0/grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90" DEPTH="1" TYPE="function" MODULENAME="fir_lms_Pipeline_VITIS_LOOP_31_3" DISPNAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90" RTLNAME="fir_lms_fir_lms_Pipeline_VITIS_LOOP_31_3">
+      <SubModules count="2">flow_control_loop_pipe_sequential_init_U mul_32s_16s_44_1_1_U7</SubModules>
+      <Resources DSP="2" FF="14" LUT="34"/>
+      <LocalResources DSP="1" FF="12" LUT="24"/>
+    </RtlModule>
+    <RtlModule CELL="U0/grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/flow_control_loop_pipe_sequential_init_U" BINDMODULE="fir_lms_flow_control_loop_pipe_sequential_init" DEPTH="2" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="fir_lms_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="10"/>
+    </RtlModule>
+    <RtlModule CELL="U0/grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7" BINDMODULE="fir_lms_mul_32s_16s_44_1_1" DEPTH="2" TYPE="resource" MODULENAME="mul_32s_16s_44_1_1" DISPNAME="mul_32s_16s_44_1_1_U7" RTLNAME="fir_lms_mul_32s_16s_44_1_1">
+      <Resources DSP="1"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="2" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_31_3" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_16s_44_1_1_U7" SOURCE="C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_fixed_base.h:1347" URAM="0" VARIABLE="mul_ln1347"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_mul_16s_16s_32_4_1_U12" BINDMODULE="fir_lms_mul_mul_16s_16s_32_4_1" DEPTH="1" TYPE="resource" MODULENAME="mul_mul_16s_16s_32_4_1" DISPNAME="mul_mul_16s_16s_32_4_1_U12" RTLNAME="fir_lms_mul_mul_16s_16s_32_4_1">
+      <Resources DSP="1"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp48" LATENCY="3" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_mul_16s_16s_32_4_1_U12" SOURCE="C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_fixed_base.h:813" URAM="0" VARIABLE="r_V_1"/>
+    </RtlModule>
+    <RtlModule CELL="U0/samples_V_U" BINDMODULE="fir_lms_samples_V_RAM_AUTO_1R1W" DEPTH="1" TYPE="resource" MODULENAME="samples_V_RAM_AUTO_1R1W" DISPNAME="samples_V_U" RTLNAME="fir_lms_samples_V_RAM_AUTO_1R1W">
+      <Resources FF="16" LUT="51"/>
+      <BindNode BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_storage ram_s2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_s2p" PRAGMA="" RTLNAME="samples_V_U" SOURCE="" URAM="0" VARIABLE="samples_V"/>
+    </RtlModule>
+    <RtlModule CELL="U0/weights_V_U" BINDMODULE="fir_lms_samples_V_RAM_AUTO_1R1W" DEPTH="1" TYPE="resource" MODULENAME="samples_V_RAM_AUTO_1R1W" DISPNAME="weights_V_U" RTLNAME="fir_lms_samples_V_RAM_AUTO_1R1W">
+      <Resources FF="16" LUT="32"/>
+      <BindNode BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_storage ram_s2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_s2p" PRAGMA="" RTLNAME="weights_V_U" SOURCE="" URAM="0" VARIABLE="weights_V"/>
+    </RtlModule>
+  </RtlModules>
+  <TimingPaths>
+    <TPATH DATAPATH_DELAY="2.676" DATAPATH_LOGIC_DELAY="2.626" DATAPATH_NET_DELAY="0.050" ENDPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg/PCIN[0]" LOGIC_LEVELS="0" MAX_FANOUT="1" SLACK="6.395" STARTPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout/CLK">
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="232"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.676" DATAPATH_LOGIC_DELAY="2.626" DATAPATH_NET_DELAY="0.050" ENDPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg/PCIN[10]" LOGIC_LEVELS="0" MAX_FANOUT="1" SLACK="6.395" STARTPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout/CLK">
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="232"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.676" DATAPATH_LOGIC_DELAY="2.626" DATAPATH_NET_DELAY="0.050" ENDPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg/PCIN[11]" LOGIC_LEVELS="0" MAX_FANOUT="1" SLACK="6.395" STARTPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout/CLK">
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="232"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.676" DATAPATH_LOGIC_DELAY="2.626" DATAPATH_NET_DELAY="0.050" ENDPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg/PCIN[12]" LOGIC_LEVELS="0" MAX_FANOUT="1" SLACK="6.395" STARTPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout/CLK">
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="232"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.676" DATAPATH_LOGIC_DELAY="2.626" DATAPATH_NET_DELAY="0.050" ENDPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg/PCIN[13]" LOGIC_LEVELS="0" MAX_FANOUT="1" SLACK="6.395" STARTPOINT_PIN="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout/CLK">
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_32s_16s_44_1_1_U7/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="grp_fir_lms_Pipeline_VITIS_LOOP_31_3_fu_90/mul_ln1347_reg_178_reg" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="232"/>
+    </TPATH>
+  </TimingPaths>
+  <VivadoReportFiles>
+    <ReportFile TYPE="design_analysis" PATH="vhdl/report/fir_lms_design_analysis_synth.rpt"/>
+    <ReportFile TYPE="failfast" PATH="vhdl/report/fir_lms_failfast_synth.rpt"/>
+    <ReportFile TYPE="timing" PATH="vhdl/report/fir_lms_timing_synth.rpt"/>
+    <ReportFile TYPE="timing_paths" PATH="vhdl/report/fir_lms_timing_paths_synth.rpt"/>
+    <ReportFile TYPE="utilization" PATH="vhdl/report/fir_lms_utilization_synth.rpt"/>
+    <ReportFile TYPE="utilization_hierarchical" PATH="vhdl/report/fir_lms_utilization_hierarchical_synth.rpt"/>
+  </VivadoReportFiles>
+  <GeneralInfo NAME="General Information">
+    <item NAME="Date" VALUE="Thu Dec 10 00:20:25 -0500 2026"/>
+    <item NAME="Version" VALUE="2022.2 (Build 3670227 on Oct 13 2022)"/>
+    <item NAME="Project" VALUE="prj_A2"/>
+    <item NAME="Solution" VALUE="sol (Vivado IP Flow Target)"/>
+    <item NAME="Product family" VALUE="kintex7"/>
+    <item NAME="Target device" VALUE="xc7k160t-fbg676-3"/>
+  </GeneralInfo>
+  <RunOptions NAME="Run Constraints &amp; Options">
+    <General NAME="Design Constraints &amp; Options">
+      <item NAME="RTL Synthesis target clock" VALUE="10 ns"/>
+      <item NAME="C-Synthesis target clock" VALUE="10 ns"/>
+      <item NAME="C-Synthesis uncertainty" VALUE="27%"/>
+      <item NAME="config_export -ip_xdc_file" VALUE=""/>
+      <item NAME="config_export -ip_xdc_ooc_file" VALUE=""/>
+    </General>
+    <Syn NAME="RTL Synthesis Options">
+      <item NAME="config_export -vivado_synth_strategy" VALUE="default"/>
+      <item NAME="config_export -vivado_synth_design_args" VALUE="-directive sdx_optimization_effort_high"/>
+    </Syn>
+    <Reporting NAME="Reporting Options">
+      <item NAME="config_export -vivado_report_level" VALUE="2"/>
+      <item NAME="config_export -vivado_max_timing_paths" VALUE="10"/>
+    </Reporting>
+  </RunOptions>
+</profile>
+

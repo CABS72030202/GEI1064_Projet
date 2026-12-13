@@ -1,0 +1,756 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Dec 10 00:24:42 2026
+| Host         : SC_Studio running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 10 -file ./report/fir_LMS_timing_paths_synth.rpt
+| Design       : bd_0_wrapper
+| Device       : 7k160t-fbg676
+| Speed File   : -3  PRODUCTION 1.12 2017-02-17
+-------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             2.617ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[12]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.972ns  (logic 4.827ns (69.237%)  route 2.145ns (30.763%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.046 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[31]_i_1/O[1]
+                         net (fo=2, unplaced)         0.434     7.480    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/D[29]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[12])
+                                                     -0.351    10.096    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout
+  -------------------------------------------------------------------
+                         required time                         10.096    
+                         arrival time                          -7.480    
+  -------------------------------------------------------------------
+                         slack                                  2.617    
+
+Slack (MET) :             2.617ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/dout/B[12]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.972ns  (logic 4.827ns (69.237%)  route 2.145ns (30.763%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry_i_3__6/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry_i_3__6_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.046 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7_reg[31]_i_1/O[1]
+                         net (fo=2, unplaced)         0.434     7.480    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/D[29]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/dout/B[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[12])
+                                                     -0.351    10.096    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/dout
+  -------------------------------------------------------------------
+                         required time                         10.096    
+                         arrival time                          -7.480    
+  -------------------------------------------------------------------
+                         slack                                  2.617    
+
+Slack (MET) :             2.617ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U3/dout/B[12]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.972ns  (logic 4.827ns (69.237%)  route 2.145ns (30.763%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout_carry_i_3__0/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout_carry_i_3__0_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/LMS_int_int_int_int_int_c_6[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/LMS_int_int_int_int_int_c_6[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/LMS_int_int_int_int_int_c_6_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/LMS_int_int_int_int_int_c_6_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.046 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U9/LMS_int_int_int_int_int_c_6_reg[31]_i_1/O[1]
+                         net (fo=2, unplaced)         0.434     7.480    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U3/D[29]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U3/dout/B[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U3/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U3/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[12])
+                                                     -0.351    10.096    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U3/dout
+  -------------------------------------------------------------------
+                         required time                         10.096    
+                         arrival time                          -7.480    
+  -------------------------------------------------------------------
+                         slack                                  2.617    
+
+Slack (MET) :             2.617ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U4/dout/B[12]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.972ns  (logic 4.827ns (69.237%)  route 2.145ns (30.763%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout_carry_i_3/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout_carry_i_3_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/LMS_int_int_int_int_int_c_5[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/LMS_int_int_int_int_int_c_5[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/LMS_int_int_int_int_int_c_5_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/LMS_int_int_int_int_int_c_5_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.046 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U8/LMS_int_int_int_int_int_c_5_reg[31]_i_2/O[1]
+                         net (fo=2, unplaced)         0.434     7.480    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U4/D[29]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U4/dout/B[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U4/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U4/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[12])
+                                                     -0.351    10.096    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U4/dout
+  -------------------------------------------------------------------
+                         required time                         10.096    
+                         arrival time                          -7.480    
+  -------------------------------------------------------------------
+                         slack                                  2.617    
+
+Slack (MET) :             2.617ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U5/dout/B[12]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.972ns  (logic 4.827ns (69.237%)  route 2.145ns (30.763%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout_carry_i_3__1/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout_carry_i_3__1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/LMS_int_int_int_int_int_c[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/LMS_int_int_int_int_int_c[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/LMS_int_int_int_int_int_c_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/LMS_int_int_int_int_int_c_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.046 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U7/LMS_int_int_int_int_int_c_reg[31]_i_1/O[1]
+                         net (fo=2, unplaced)         0.434     7.480    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U5/D[29]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U5/dout/B[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U5/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U5/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[12])
+                                                     -0.351    10.096    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U5/dout
+  -------------------------------------------------------------------
+                         required time                         10.096    
+                         arrival time                          -7.480    
+  -------------------------------------------------------------------
+                         slack                                  2.617    
+
+Slack (MET) :             2.621ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[14]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.967ns  (logic 4.822ns (69.215%)  route 2.145ns (30.785%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     7.041 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[31]_i_1/O[3]
+                         net (fo=5, unplaced)         0.434     7.475    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/D[31]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[14])
+                                                     -0.352    10.095    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout
+  -------------------------------------------------------------------
+                         required time                         10.095    
+                         arrival time                          -7.475    
+  -------------------------------------------------------------------
+                         slack                                  2.621    
+
+Slack (MET) :             2.621ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[15]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.967ns  (logic 4.822ns (69.215%)  route 2.145ns (30.785%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     7.041 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[31]_i_1/O[3]
+                         net (fo=5, unplaced)         0.434     7.475    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/D[31]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[15])
+                                                     -0.352    10.095    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout
+  -------------------------------------------------------------------
+                         required time                         10.095    
+                         arrival time                          -7.475    
+  -------------------------------------------------------------------
+                         slack                                  2.621    
+
+Slack (MET) :             2.621ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[16]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.967ns  (logic 4.822ns (69.215%)  route 2.145ns (30.785%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     7.041 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[31]_i_1/O[3]
+                         net (fo=5, unplaced)         0.434     7.475    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/D[31]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[16])
+                                                     -0.352    10.095    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout
+  -------------------------------------------------------------------
+                         required time                         10.095    
+                         arrival time                          -7.475    
+  -------------------------------------------------------------------
+                         slack                                  2.621    
+
+Slack (MET) :             2.621ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[17]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.967ns  (logic 4.822ns (69.215%)  route 2.145ns (30.785%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_i_3__5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     7.041 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[31]_i_1/O[3]
+                         net (fo=5, unplaced)         0.434     7.475    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/D[31]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/B[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[17])
+                                                     -0.352    10.095    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U1/dout
+  -------------------------------------------------------------------
+                         required time                         10.095    
+                         arrival time                          -7.475    
+  -------------------------------------------------------------------
+                         slack                                  2.621    
+
+Slack (MET) :             2.621ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/dout/B[14]
+                            (rising edge-triggered cell DSP48E1 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.967ns  (logic 4.822ns (69.215%)  route 2.145ns (30.785%))
+  Logic Levels:           10  (CARRY4=6 DSP48E1=2 LUT2=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.508     0.508    bd_0_i/hls_inst/U0/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.226     0.734 r  bd_0_i/hls_inst/U0/mul_i7_reg_423_reg[16]__0/Q
+                         net (fo=1, unplaced)         0.331     1.065    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/p_1_in[0]
+                         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.235     1.300 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U6/dout_i_1__0/O[0]
+                         net (fo=10, unplaced)        0.434     1.734    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/B[16]
+                         DSP48E1 (Prop_dsp48e1_B[16]_PCOUT[47])
+                                                      2.483     4.217 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__0/PCOUT[47]
+                         net (fo=1, unplaced)         0.050     4.267    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__0_n_106
+                         DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      0.938     5.205 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__1/P[0]
+                         net (fo=2, unplaced)         0.434     5.638    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__1_n_105
+                         LUT2 (Prop_lut2_I0_O)        0.043     5.681 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry_i_3__6/O
+                         net (fo=1, unplaced)         0.000     5.681    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry_i_3__6_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     5.927 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry/CO[3]
+                         net (fo=1, unplaced)         0.007     5.934    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     5.984 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry__0/CO[3]
+                         net (fo=1, unplaced)         0.000     5.984    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry__0_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.138 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout_carry__1/O[3]
+                         net (fo=1, unplaced)         0.456     6.594    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/dout__3[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.714 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7[27]_i_2/O
+                         net (fo=1, unplaced)         0.000     6.714    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7[27]_i_2_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.887 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     6.887    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7_reg[27]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     7.041 r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7_reg[31]_i_1/O[3]
+                         net (fo=5, unplaced)         0.434     7.475    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/D[31]
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/dout/B[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=469, unset)          0.483    10.483    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/ap_clk
+                         DSP48E1                                      r  bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/dout/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         DSP48E1 (Setup_dsp48e1_CLK_B[14])
+                                                     -0.352    10.095    bd_0_i/hls_inst/U0/mul_32s_32s_32_1_1_U2/dout
+  -------------------------------------------------------------------
+                         required time                         10.095    
+                         arrival time                          -7.475    
+  -------------------------------------------------------------------
+                         slack                                  2.621    
+
+
+
+

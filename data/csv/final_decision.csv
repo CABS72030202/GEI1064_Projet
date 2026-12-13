@@ -1,0 +1,12 @@
+criterion,selected_architecture,selected_precision,measured_value,comparison_reference,engineering_interpretation
+timing_wns_ns,A3,P1_TRUNC,+5.136,A1 -3.791 / A2 +0.496,meets 10 ns with >50% margin; A1 fails
+critical_path_ns,A3,P1_TRUNC,4.782,A1 13.771 (G_CP_TOTAL 65%),RLA + retiming remove multipliers from the critical path
+fmax_mhz,A3,P1_TRUNC,205.6,A1 72.5 / A2 105.2,2.8x A1
+lut,A3,P1_TRUNC,586,A3 16-bit 711 / A1 386,precision study recovers 17.6% LUT
+ff,A3,P1_TRUNC,936,A1 288 / A3 16-bit 1068,unfavorable: 3.25x A1 due to retiming registers
+dsp_bram,A3,P1_TRUNC,10 / 0,A1 10 / 0,unchanged: fixed by the 10 multiplications
+latency_cycles,A3,P1_TRUNC,4,A1 2,+2 cycles from retiming; 40 ns at 100 MHz < Ts = 50 ns
+mse_ss,A3,P1_TRUNC,3.879e-4,A1 3.88e-4 / HP 3.857e-4,convergence preserved
+ge_db,A3,P1_TRUNC,19.75,A1 19.10,adaptive behaviour preserved
+snrq_db,A3,P1_TRUNC,49.1,P0 60.8 / P2 36.7,quantization noise ~130x below LMS residual error
+n_overflow,A3,P1_TRUNC,0,P1 undersized 3358,heterogeneous allocation avoids overflow

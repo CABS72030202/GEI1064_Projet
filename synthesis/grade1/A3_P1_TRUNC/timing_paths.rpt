@@ -1,0 +1,956 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Dec 10 01:21:31 2026
+| Host         : SC_Studio running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 10 -nworst 1 -delay_type max -sort_by slack -file P:/GEI1064_Project/synthesis/grade1/A3_P1_TRUNC/timing_paths.rpt
+| Design       : a3_p1_trunc
+| Device       : 7k160t-fbg676
+| Speed File   : -1  PRODUCTION 1.12 2017-02-17
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             4.079ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[11].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.826ns  (logic 2.967ns (50.927%)  route 2.859ns (49.073%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.167     6.240 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[11].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.498    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[11]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[11].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[11].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[11].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.498    
+  -------------------------------------------------------------------
+                         slack                                  4.079    
+
+Slack (MET) :             4.079ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.826ns  (logic 2.967ns (50.927%)  route 2.859ns (49.073%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.167     6.240 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.498    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[1]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.498    
+  -------------------------------------------------------------------
+                         slack                                  4.079    
+
+Slack (MET) :             4.079ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[3].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.826ns  (logic 2.967ns (50.927%)  route 2.859ns (49.073%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.167     6.240 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[3].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.498    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[3]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[3].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[3].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[3].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.498    
+  -------------------------------------------------------------------
+                         slack                                  4.079    
+
+Slack (MET) :             4.079ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[5].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.826ns  (logic 2.967ns (50.927%)  route 2.859ns (49.073%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.167     6.240 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[5].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.498    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[5]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[5].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[5].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[5].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.498    
+  -------------------------------------------------------------------
+                         slack                                  4.079    
+
+Slack (MET) :             4.079ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[7].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.826ns  (logic 2.967ns (50.927%)  route 2.859ns (49.073%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.167     6.240 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[7].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.498    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[7]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[7].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[7].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[7].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.498    
+  -------------------------------------------------------------------
+                         slack                                  4.079    
+
+Slack (MET) :             4.079ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[9].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.826ns  (logic 2.967ns (50.927%)  route 2.859ns (49.073%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.167     6.240 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[9].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.498    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[9]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[9].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[9].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[9].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.498    
+  -------------------------------------------------------------------
+                         slack                                  4.079    
+
+Slack (MET) :             4.091ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[0].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.814ns  (logic 2.955ns (50.826%)  route 2.859ns (49.174%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.155     6.228 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[0].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.486    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[0]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[0].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[0].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[0].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.486    
+  -------------------------------------------------------------------
+                         slack                                  4.091    
+
+Slack (MET) :             4.091ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[10].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.814ns  (logic 2.955ns (50.826%)  route 2.859ns (49.174%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.155     6.228 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[10].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.486    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[10]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[10].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[10].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[10].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.486    
+  -------------------------------------------------------------------
+                         slack                                  4.091    
+
+Slack (MET) :             4.091ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[12].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.814ns  (logic 2.955ns (50.826%)  route 2.859ns (49.174%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.155     6.228 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[12].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.486    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[12]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[12].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[12].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[12].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.486    
+  -------------------------------------------------------------------
+                         slack                                  4.091    
+
+Slack (MET) :             4.091ns  (required time - arrival time)
+  Source:                 a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[2].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.814ns  (logic 2.955ns (50.826%)  route 2.859ns (49.174%))
+  Logic Levels:           18  (CARRY4=12 LUT2=3 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.034ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.638ns = ( 10.638 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.672ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1033, unset)         0.672     0.672    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.281     0.953 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/pipe_p3b/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].fde_used.u2/Q
+                         net (fo=1, unplaced)         0.350     1.303    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.153     1.456 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     1.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     1.766 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     1.774    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.834 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.834    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.894 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.894    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     1.954 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     1.954    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     2.014 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.014    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     2.234 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[1]
+                         net (fo=2, unplaced)         0.251     2.485    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[21]
+                         LUT2 (Prop_lut2_I1_O)        0.155     2.640 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     2.640    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[21].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     2.950 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     2.950    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     3.170 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[1]
+                         net (fo=14, unplaced)        0.741     3.911    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/add4_s_net[25]
+                         LUT5 (Prop_lut5_I2_O)        0.155     4.066 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2/O
+                         net (fo=13, unplaced)        0.390     4.456    a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[12].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.053     4.509 r  a3_p1_trunc_struct/a3_rla_retimed_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.351     4.860    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.053     4.913 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.913    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.310     5.223 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.008     5.231    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.291 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.291    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.060     5.351 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.351    a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.220     5.571 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=13, unplaced)        0.502     6.073    a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I1_O)        0.155     6.228 r  a3_p1_trunc_struct/a3_rla_retimed_dut/error/conv_e/std_conversion_generate.convert/reg_array[2].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.258     6.486    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[2]
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[2].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=1033, unset)         0.638    10.638    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[2].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.638    
+                         clock uncertainty           -0.035    10.603    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.026    10.577    a3_p1_trunc_struct/a3_rla_retimed_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[2].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.577    
+                         arrival time                          -6.486    
+  -------------------------------------------------------------------
+                         slack                                  4.091    
+
+
+
+

@@ -1,0 +1,13 @@
+activity_id,task,role,hours,rate,cost,assumption_evidence,owner,revision_comment
+1.1,Specification and freeze of A3_FINAL,Engineer,8,100,800,Spec from report sections 6 and 9,Team,
+1.2,Model cleanup and parameterization,Engineer,6,100,600,Models already parameterized,Team,
+2.1,IP packaging (Model Composer IP catalog),Engineer,6,100,600,Standard MC export flow,Team,
+2.2,AXI4-Stream data and AXI-Lite control wrapper,Engineer,16,100,1600,No AXI in current DUT,Team,
+3.1,IP Integrator block design (Zynq PS + IP),Engineer,12,100,1200,Typical first Zynq integration,Team,
+3.2,"Clocking, reset and constraints",Engineer,6,100,600,Single 100 MHz domain assumed,Team,
+3.3,"Implementation, bitstream and timing closure",Engineer,10,100,1000,Timing margin unknown at R1,Team,
+4.1,Software driver and test application,Engineer,16,100,1600,Bare-metal driver,Team,
+5.1,Hardware validation on board,Technician,16,60,960,Board tests with 2000-sample set,Technician,
+5.2,Regression suite (MATLAB vs hardware),Engineer,10,100,1000,Reuse export_results.m,Team,
+6.1,Documentation and user guide,Engineer,8,100,800,README/EVIDENCE_INDEX reused,Team,
+6.2,Technical reviews and management,Engineer,6,100,600,Two design reviews,Team,

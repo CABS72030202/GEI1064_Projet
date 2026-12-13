@@ -1,0 +1,43 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Dec 10 00:24:31 2026
+| Host         : SC_Studio running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 5 -file ./report/fir_LMS_utilization_hierarchical_synth.rpt
+| Design       : bd_0_wrapper
+| Device       : xc7k160tfbg676-3
+| Speed File   : -3
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------+----------------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|            Instance            |                    Module                    | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------------------+----------------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| bd_0_wrapper                   |                                        (top) |        448 |        448 |       0 |    0 | 438 |      0 |      0 |         33 |
+|   bd_0_i                       |                                         bd_0 |        448 |        448 |       0 |    0 | 438 |      0 |      0 |         33 |
+|     hls_inst                   |                              bd_0_hls_inst_0 |        448 |        448 |       0 |    0 | 438 |      0 |      0 |         33 |
+|       U0                       |                      bd_0_hls_inst_0_fir_LMS |        448 |        448 |       0 |    0 | 438 |      0 |      0 |         33 |
+|         (U0)                   |                      bd_0_hls_inst_0_fir_LMS |         36 |         36 |       0 |    0 | 438 |      0 |      0 |          1 |
+|         mul_32s_32s_32_1_1_U1  |   bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1 |         15 |         15 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U10 | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_0 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U11 | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_1 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U2  | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_2 |         17 |         17 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U3  | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_3 |         16 |         16 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U4  | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_4 |         15 |         15 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U5  | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_5 |         50 |         50 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U6  | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_6 |         64 |         64 |       0 |    0 |   0 |      0 |      0 |          2 |
+|         mul_32s_32s_32_1_1_U7  | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_7 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U8  | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_8 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U9  | bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_9 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
++--------------------------------+----------------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

@@ -1,0 +1,128 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Dec 10 00:32:13 2026
+| Host         : SC_Studio running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file P:/GEI1064_Project/synthesis/A0/utilization_hier.rpt
+| Design       : a0_fir
+| Device       : xc7k160tfbg676-3
+| Speed File   : -3
+| Design State : Synthesized
+-------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------------+-------------------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|                  Instance                  |                      Module                     | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------------------------------+-------------------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| a0_fir                                     |                                           (top) |        154 |        154 |       0 |    0 |  96 |      0 |      0 |          5 |
+|   a0_fir_struct                            |                                   a0_fir_struct |        154 |        154 |       0 |    0 |  96 |      0 |      0 |          5 |
+|     a0_fir_dut                             |                               a0_fir_a0_fir_dut |        154 |        154 |       0 |    0 |  96 |      0 |      0 |          5 |
+|       add1                                 |                                 a0_fir_xladdsub |         33 |         33 |       0 |    0 |   0 |      0 |      0 |          0 |
+|         comp0.core_instance0               |                        a0_fir_c_addsub_v12_0_i0 |         33 |         33 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           (comp0.core_instance0)           |                        a0_fir_c_addsub_v12_0_i0 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           U0                               |                               c_addsub_v12_0_14 |         33 |         33 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             (U0)                           |                               c_addsub_v12_0_14 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             xst_addsub                     |                           c_addsub_v12_0_14_viv |         33 |         33 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               (xst_addsub)                 |                           c_addsub_v12_0_14_viv |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               i_baseblox.i_baseblox_addsub |                        c_addsub_v12_0_14_legacy |         33 |         33 |       0 |    0 |   0 |      0 |      0 |          0 |
+|                 no_pipelining.the_addsub   |                 c_addsub_v12_0_14_fabric_legacy |         33 |         33 |       0 |    0 |   0 |      0 |      0 |          0 |
+|                   i_lut6.i_lut6_addsub     |                   c_addsub_v12_0_14_lut6_legacy |         33 |         33 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       add2                                 |                 a0_fir_xladdsub__parameterized0 |         34 |         34 |       0 |    0 |   0 |      0 |      0 |          0 |
+|         comp1.core_instance1               |                        a0_fir_c_addsub_v12_0_i1 |         34 |         34 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           (comp1.core_instance1)           |                        a0_fir_c_addsub_v12_0_i1 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           U0                               |               c_addsub_v12_0_14__parameterized1 |         34 |         34 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             (U0)                           |               c_addsub_v12_0_14__parameterized1 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             xst_addsub                     |           c_addsub_v12_0_14_viv__parameterized1 |         34 |         34 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               (xst_addsub)                 |           c_addsub_v12_0_14_viv__parameterized1 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               i_baseblox.i_baseblox_addsub |        c_addsub_v12_0_14_legacy__parameterized1 |         34 |         34 |       0 |    0 |   0 |      0 |      0 |          0 |
+|                 no_pipelining.the_addsub   | c_addsub_v12_0_14_fabric_legacy__parameterized1 |         34 |         34 |       0 |    0 |   0 |      0 |      0 |          0 |
+|                   i_lut6.i_lut6_addsub     |   c_addsub_v12_0_14_lut6_legacy__parameterized1 |         34 |         34 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       add3                                 |                 a0_fir_xladdsub__parameterized1 |         35 |         35 |       0 |    0 |   0 |      0 |      0 |          0 |
+|         comp2.core_instance2               |                        a0_fir_c_addsub_v12_0_i2 |         35 |         35 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           (comp2.core_instance2)           |                        a0_fir_c_addsub_v12_0_i2 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           U0                               |               c_addsub_v12_0_14__parameterized3 |         35 |         35 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             (U0)                           |               c_addsub_v12_0_14__parameterized3 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             xst_addsub                     |           c_addsub_v12_0_14_viv__parameterized3 |         35 |         35 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               (xst_addsub)                 |           c_addsub_v12_0_14_viv__parameterized3 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               i_baseblox.i_baseblox_addsub |        c_addsub_v12_0_14_legacy__parameterized3 |         35 |         35 |       0 |    0 |   0 |      0 |      0 |          0 |
+|                 no_pipelining.the_addsub   | c_addsub_v12_0_14_fabric_legacy__parameterized3 |         35 |         35 |       0 |    0 |   0 |      0 |      0 |          0 |
+|                   i_lut6.i_lut6_addsub     |   c_addsub_v12_0_14_lut6_legacy__parameterized3 |         35 |         35 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       add4                                 |                 a0_fir_xladdsub__parameterized2 |         52 |         52 |       0 |    0 |   0 |      0 |      0 |          0 |
+|         comp3.core_instance3               |                        a0_fir_c_addsub_v12_0_i3 |         52 |         52 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           (comp3.core_instance3)           |                        a0_fir_c_addsub_v12_0_i3 |         16 |         16 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           U0                               |               c_addsub_v12_0_14__parameterized5 |         36 |         36 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             (U0)                           |               c_addsub_v12_0_14__parameterized5 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             xst_addsub                     |           c_addsub_v12_0_14_viv__parameterized5 |         36 |         36 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               (xst_addsub)                 |           c_addsub_v12_0_14_viv__parameterized5 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               i_baseblox.i_baseblox_addsub |        c_addsub_v12_0_14_legacy__parameterized5 |         36 |         36 |       0 |    0 |   0 |      0 |      0 |          0 |
+|                 no_pipelining.the_addsub   | c_addsub_v12_0_14_fabric_legacy__parameterized5 |         36 |         36 |       0 |    0 |   0 |      0 |      0 |          0 |
+|                   i_lut6.i_lut6_addsub     |   c_addsub_v12_0_14_lut6_legacy__parameterized5 |         36 |         36 |       0 |    0 |   0 |      0 |      0 |          0 |
+|       mult0                                |                                   a0_fir_xlmult |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|         comp0.core_instance0               |                     a0_fir_mult_gen_v12_0_i0_25 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|           (comp0.core_instance0)           |                     a0_fir_mult_gen_v12_0_i0_25 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           U0                               |                            mult_gen_v12_0_18__1 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|             (U0)                           |                            mult_gen_v12_0_18__1 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             i_mult                         |                        mult_gen_v12_0_18_viv__1 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|               (i_mult)                     |                        mult_gen_v12_0_18_viv__1 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               gDSP.gDSP_only.iDSP          |                                          dsp_26 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       mult1                                |                                 a0_fir_xlmult_0 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|         comp0.core_instance0               |                     a0_fir_mult_gen_v12_0_i0_23 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|           (comp0.core_instance0)           |                     a0_fir_mult_gen_v12_0_i0_23 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           U0                               |                            mult_gen_v12_0_18__2 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|             (U0)                           |                            mult_gen_v12_0_18__2 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             i_mult                         |                        mult_gen_v12_0_18_viv__2 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|               (i_mult)                     |                        mult_gen_v12_0_18_viv__2 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               gDSP.gDSP_only.iDSP          |                                          dsp_24 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       mult2                                |                                 a0_fir_xlmult_1 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|         comp0.core_instance0               |                     a0_fir_mult_gen_v12_0_i0_21 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|           (comp0.core_instance0)           |                     a0_fir_mult_gen_v12_0_i0_21 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           U0                               |                            mult_gen_v12_0_18__3 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|             (U0)                           |                            mult_gen_v12_0_18__3 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             i_mult                         |                        mult_gen_v12_0_18_viv__3 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|               (i_mult)                     |                        mult_gen_v12_0_18_viv__3 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               gDSP.gDSP_only.iDSP          |                                          dsp_22 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       mult3                                |                                 a0_fir_xlmult_2 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|         comp0.core_instance0               |                     a0_fir_mult_gen_v12_0_i0_19 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|           (comp0.core_instance0)           |                     a0_fir_mult_gen_v12_0_i0_19 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           U0                               |                            mult_gen_v12_0_18__4 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|             (U0)                           |                            mult_gen_v12_0_18__4 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             i_mult                         |                        mult_gen_v12_0_18_viv__4 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|               (i_mult)                     |                        mult_gen_v12_0_18_viv__4 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               gDSP.gDSP_only.iDSP          |                                          dsp_20 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       mult4                                |                                 a0_fir_xlmult_3 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|         comp0.core_instance0               |                        a0_fir_mult_gen_v12_0_i0 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|           (comp0.core_instance0)           |                        a0_fir_mult_gen_v12_0_i0 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|           U0                               |                               mult_gen_v12_0_18 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|             (U0)                           |                               mult_gen_v12_0_18 |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|             i_mult                         |                           mult_gen_v12_0_18_viv |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|               (i_mult)                     |                           mult_gen_v12_0_18_viv |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|               gDSP.gDSP_only.iDSP          |                                             dsp |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          1 |
+|       reg_x                                |                                  a0_fir_xldelay |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|         srl_delay.synth_reg_srl_inst       |                                    synth_reg_17 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|           partial_one.last_srlc33e         |                                      srlc33e_18 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|       reg_y                                |                                a0_fir_xldelay_4 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|         srl_delay.synth_reg_srl_inst       |                                    synth_reg_15 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|           partial_one.last_srlc33e         |                                      srlc33e_16 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|       xd1                                  |                                a0_fir_xldelay_5 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|         srl_delay.synth_reg_srl_inst       |                                    synth_reg_13 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|           partial_one.last_srlc33e         |                                      srlc33e_14 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|       xd2                                  |                                a0_fir_xldelay_6 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|         srl_delay.synth_reg_srl_inst       |                                    synth_reg_11 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|           partial_one.last_srlc33e         |                                      srlc33e_12 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|       xd3                                  |                                a0_fir_xldelay_7 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|         srl_delay.synth_reg_srl_inst       |                                     synth_reg_9 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|           partial_one.last_srlc33e         |                                      srlc33e_10 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|       xd4                                  |                                a0_fir_xldelay_8 |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|         srl_delay.synth_reg_srl_inst       |                                       synth_reg |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
+|           partial_one.last_srlc33e         |                                         srlc33e |          0 |          0 |       0 |    0 |  16 |      0 |      0 |          0 |
++--------------------------------------------+-------------------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

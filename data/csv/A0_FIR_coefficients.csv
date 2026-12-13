@@ -1,0 +1,6 @@
+tap,coefficient,integer_code_Fix16_14,format,origin
+0,1.66510009765625,27281,"Fix16_14 (signed, 16 bits, 14 fractional)","final weights of a floating-point LMS on the official dataset, rounded and saturated (gen_dataset.m)"
+1,-0.0811767578125,-1330,"Fix16_14 (signed, 16 bits, 14 fractional)","final weights of a floating-point LMS on the official dataset, rounded and saturated (gen_dataset.m)"
+2,0.37841796875,6200,"Fix16_14 (signed, 16 bits, 14 fractional)","final weights of a floating-point LMS on the official dataset, rounded and saturated (gen_dataset.m)"
+3,-0.10137939453125,-1661,"Fix16_14 (signed, 16 bits, 14 fractional)","final weights of a floating-point LMS on the official dataset, rounded and saturated (gen_dataset.m)"
+4,0.05218505859375,855,"Fix16_14 (signed, 16 bits, 14 fractional)","final weights of a floating-point LMS on the official dataset, rounded and saturated (gen_dataset.m)"

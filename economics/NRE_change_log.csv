@@ -1,0 +1,7 @@
+activity_id,hours_R1,hours_R2,reason_evidence
+1.1,8,6,"Formats fixed by chapter 11 study (P1_TRUNC), spec simpler"
+3.2,6,4,Single 100 MHz domain confirmed; A3 WNS +5.1 ns
+3.3,10,5,A3_FINAL WNS +5.14 ns at 10 ns post-synthesis: little closure effort
+5.1,16,20,No post-implementation/board validation yet: more test time
+5.2,10,8,Bit-exact automated validation scripts already exist
+2.2,16,20,"DUT has 7 outputs (y, e, w0..w4): AXI-Lite readout of weights added"

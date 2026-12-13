@@ -1,0 +1,23 @@
+
+
+Implementation tool: Xilinx Vivado v.2022.2
+Project:             prj_A2
+Solution:            sol
+Device target:       xc7k160t-fbg676-3
+Report date:         Thu Dec 10 00:20:24 -0500 2026
+
+#=== Post-Synthesis Resource usage ===
+SLICE:            0
+LUT:            195
+FF:             128
+DSP:              4
+BRAM:             0
+URAM:             0
+LATCH:            0
+SRL:              1
+CLB:              0
+
+#=== Final timing ===
+CP required:                     10.000
+CP achieved post-synthesis:      3.605
+Timing met

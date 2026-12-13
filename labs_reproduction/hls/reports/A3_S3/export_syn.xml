@@ -1,0 +1,203 @@
+<profile>
+  <RunData>
+    <RUN_TYPE>synth</RUN_TYPE>
+    <VIVADO_VERSION>v.2022.2</VIVADO_VERSION>
+    <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+  </RunData>
+  <TimingReport>
+    <TargetClockPeriod>10.000</TargetClockPeriod>
+    <AchievedClockPeriod>7.383</AchievedClockPeriod>
+    <CLOCK_NAME>ap_clk</CLOCK_NAME>
+    <CP_FINAL>7.383</CP_FINAL>
+    <CP_ROUTE>NA</CP_ROUTE>
+    <CP_SYNTH>7.383</CP_SYNTH>
+    <CP_TARGET>10.000</CP_TARGET>
+    <SLACK_FINAL>2.617</SLACK_FINAL>
+    <SLACK_ROUTE/>
+    <SLACK_SYNTH>2.617</SLACK_SYNTH>
+    <TIMING_MET>TRUE</TIMING_MET>
+    <TNS_FINAL>0.000</TNS_FINAL>
+    <TNS_ROUTE>NA</TNS_ROUTE>
+    <TNS_SYNTH>0.000</TNS_SYNTH>
+    <WNS_FINAL>2.617</WNS_FINAL>
+    <WNS_ROUTE>NA</WNS_ROUTE>
+    <WNS_SYNTH>2.617</WNS_SYNTH>
+  </TimingReport>
+  <AreaReport>
+    <Resources>
+      <BRAM>0</BRAM>
+      <CLB>0</CLB>
+      <DSP>33</DSP>
+      <FF>438</FF>
+      <LATCH>0</LATCH>
+      <LUT>448</LUT>
+      <SRL>0</SRL>
+      <URAM>0</URAM>
+    </Resources>
+    <AvailableResources>
+      <BRAM>650</BRAM>
+      <CLB>0</CLB>
+      <DSP>600</DSP>
+      <FF>202800</FF>
+      <LUT>101400</LUT>
+      <URAM>0</URAM>
+    </AvailableResources>
+  </AreaReport>
+  <RtlModules>
+    <RtlModule CELL="U0" DEPTH="0" IS_TOP="1" TYPE="function" MODULENAME="fir_LMS" DISPNAME="U0" RTLNAME="fir_LMS">
+      <SubModules count="11">mul_32s_32s_32_1_1_U1 mul_32s_32s_32_1_1_U10 mul_32s_32s_32_1_1_U11 mul_32s_32s_32_1_1_U2 mul_32s_32s_32_1_1_U3 mul_32s_32s_32_1_1_U4 mul_32s_32s_32_1_1_U5 mul_32s_32s_32_1_1_U6 mul_32s_32s_32_1_1_U7 mul_32s_32s_32_1_1_U8 mul_32s_32s_32_1_1_U9</SubModules>
+      <Resources DSP="33" FF="438" LUT="448"/>
+      <LocalResources DSP="1" FF="438" LUT="36"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U1" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U1" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="15"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U1" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:20" URAM="0" VARIABLE="acc"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U10" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U10" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="47"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U10" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:44" URAM="0" VARIABLE="mul_ln44_3"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U11" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U11" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="47"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U11" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:44" URAM="0" VARIABLE="mul_ln44_4"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U2" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U2" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="17"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U2" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:20" URAM="0" VARIABLE="mul_ln20"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U3" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U3" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="16"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U3" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:20" URAM="0" VARIABLE="mul_ln20_1"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U4" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U4" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="15"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U4" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:20" URAM="0" VARIABLE="mul_ln20_2"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U5" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U5" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="50"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U5" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:26" URAM="0" VARIABLE="mul_ln26"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U6" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U6" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="2" LUT="64"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U6" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:40" URAM="0" VARIABLE="mul_i7"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U7" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U7" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="47"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U7" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:44" URAM="0" VARIABLE="mul_ln44"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U8" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U8" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="47"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U8" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:44" URAM="0" VARIABLE="mul_ln44_1"/>
+    </RtlModule>
+    <RtlModule CELL="U0/mul_32s_32s_32_1_1_U9" BINDMODULE="fir_LMS_mul_32s_32s_32_1_1" DEPTH="1" TYPE="resource" MODULENAME="mul_32s_32s_32_1_1" DISPNAME="mul_32s_32s_32_1_1_U9" RTLNAME="fir_LMS_mul_32s_32s_32_1_1">
+      <Resources DSP="3" LUT="47"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="3" ID="" IMPL="auto" LATENCY="0" LOOP="" OPTYPE="mul" PRAGMA="" RTLNAME="mul_32s_32s_32_1_1_U9" SOURCE="P:/GEI1064_Project/labs_reproduction/hls/A3_src/LMS.cpp:44" URAM="0" VARIABLE="mul_ln44_2"/>
+    </RtlModule>
+  </RtlModules>
+  <TimingPaths>
+    <TPATH DATAPATH_DELAY="6.972" DATAPATH_LOGIC_DELAY="4.827" DATAPATH_NET_DELAY="2.145" ENDPOINT_PIN="mul_32s_32s_32_1_1_U1/dout/B[12]" LOGIC_LEVELS="10" MAX_FANOUT="10" SLACK="2.617" STARTPOINT_PIN="mul_i7_reg_423_reg[16]__0/C">
+      <CELL NAME="mul_i7_reg_423_reg[16]__0" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" LINE_NUMBER="210"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U6/dout_i_1__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U11/dout__0" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U11/dout__1" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U11/dout_carry_i_3__5" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U11/dout_carry" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U11/dout_carry__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U11/dout_carry__1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8[27]_i_2" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="371"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[27]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U11/LMS_int_int_int_int_int_c_8_reg[31]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U1/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="6.972" DATAPATH_LOGIC_DELAY="4.827" DATAPATH_NET_DELAY="2.145" ENDPOINT_PIN="mul_32s_32s_32_1_1_U2/dout/B[12]" LOGIC_LEVELS="10" MAX_FANOUT="10" SLACK="2.617" STARTPOINT_PIN="mul_i7_reg_423_reg[16]__0/C">
+      <CELL NAME="mul_i7_reg_423_reg[16]__0" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" LINE_NUMBER="210"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U6/dout_i_1__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U10/dout__0" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U10/dout__1" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U10/dout_carry_i_3__6" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U10/dout_carry" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U10/dout_carry__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U10/dout_carry__1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7[27]_i_2" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="370"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7_reg[27]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U10/LMS_int_int_int_int_int_c_7_reg[31]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U2/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="6.972" DATAPATH_LOGIC_DELAY="4.827" DATAPATH_NET_DELAY="2.145" ENDPOINT_PIN="mul_32s_32s_32_1_1_U3/dout/B[12]" LOGIC_LEVELS="10" MAX_FANOUT="10" SLACK="2.617" STARTPOINT_PIN="mul_i7_reg_423_reg[16]__0/C">
+      <CELL NAME="mul_i7_reg_423_reg[16]__0" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" LINE_NUMBER="210"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U6/dout_i_1__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U9/dout__0" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U9/dout__1" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U9/dout_carry_i_3__0" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U9/dout_carry" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U9/dout_carry__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U9/dout_carry__1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U9/LMS_int_int_int_int_int_c_6[27]_i_2" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="369"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U9/LMS_int_int_int_int_int_c_6_reg[27]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U9/LMS_int_int_int_int_int_c_6_reg[31]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U3/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="6.972" DATAPATH_LOGIC_DELAY="4.827" DATAPATH_NET_DELAY="2.145" ENDPOINT_PIN="mul_32s_32s_32_1_1_U4/dout/B[12]" LOGIC_LEVELS="10" MAX_FANOUT="10" SLACK="2.617" STARTPOINT_PIN="mul_i7_reg_423_reg[16]__0/C">
+      <CELL NAME="mul_i7_reg_423_reg[16]__0" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" LINE_NUMBER="210"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U6/dout_i_1__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U8/dout__0" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U8/dout__1" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U8/dout_carry_i_3" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U8/dout_carry" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U8/dout_carry__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U8/dout_carry__1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U8/LMS_int_int_int_int_int_c_5[27]_i_2" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="368"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U8/LMS_int_int_int_int_int_c_5_reg[27]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U8/LMS_int_int_int_int_int_c_5_reg[31]_i_2" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U4/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="6.972" DATAPATH_LOGIC_DELAY="4.827" DATAPATH_NET_DELAY="2.145" ENDPOINT_PIN="mul_32s_32s_32_1_1_U5/dout/B[12]" LOGIC_LEVELS="10" MAX_FANOUT="10" SLACK="2.617" STARTPOINT_PIN="mul_i7_reg_423_reg[16]__0/C">
+      <CELL NAME="mul_i7_reg_423_reg[16]__0" PRIMITIVE_TYPE="FLOP_LATCH.flop.FDRE" LINE_NUMBER="210"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U6/dout_i_1__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U7/dout__0" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U7/dout__1" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U7/dout_carry_i_3__1" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U7/dout_carry" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U7/dout_carry__0" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U7/dout_carry__1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U7/LMS_int_int_int_int_int_c[27]_i_2" PRIMITIVE_TYPE="LUT.others.LUT2" LINE_NUMBER="372"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U7/LMS_int_int_int_int_int_c_reg[27]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U7/LMS_int_int_int_int_int_c_reg[31]_i_1" PRIMITIVE_TYPE="CARRY.others.CARRY4" LINE_NUMBER="30"/>
+      <CELL NAME="mul_32s_32s_32_1_1_U5/dout" PRIMITIVE_TYPE="MULT.dsp.DSP48E1" LINE_NUMBER="30"/>
+    </TPATH>
+  </TimingPaths>
+  <VivadoReportFiles>
+    <ReportFile TYPE="design_analysis" PATH="vhdl/report/fir_LMS_design_analysis_synth.rpt"/>
+    <ReportFile TYPE="failfast" PATH="vhdl/report/fir_LMS_failfast_synth.rpt"/>
+    <ReportFile TYPE="timing" PATH="vhdl/report/fir_LMS_timing_synth.rpt"/>
+    <ReportFile TYPE="timing_paths" PATH="vhdl/report/fir_LMS_timing_paths_synth.rpt"/>
+    <ReportFile TYPE="utilization" PATH="vhdl/report/fir_LMS_utilization_synth.rpt"/>
+    <ReportFile TYPE="utilization_hierarchical" PATH="vhdl/report/fir_LMS_utilization_hierarchical_synth.rpt"/>
+  </VivadoReportFiles>
+  <GeneralInfo NAME="General Information">
+    <item NAME="Date" VALUE="Thu Dec 10 00:24:47 -0500 2026"/>
+    <item NAME="Version" VALUE="2022.2 (Build 3670227 on Oct 13 2022)"/>
+    <item NAME="Project" VALUE="prj_A3_S3"/>
+    <item NAME="Solution" VALUE="sol (Vivado IP Flow Target)"/>
+    <item NAME="Product family" VALUE="kintex7"/>
+    <item NAME="Target device" VALUE="xc7k160t-fbg676-3"/>
+  </GeneralInfo>
+  <RunOptions NAME="Run Constraints &amp; Options">
+    <General NAME="Design Constraints &amp; Options">
+      <item NAME="RTL Synthesis target clock" VALUE="10 ns"/>
+      <item NAME="C-Synthesis target clock" VALUE="10 ns"/>
+      <item NAME="C-Synthesis uncertainty" VALUE="27%"/>
+      <item NAME="config_export -ip_xdc_file" VALUE=""/>
+      <item NAME="config_export -ip_xdc_ooc_file" VALUE=""/>
+    </General>
+    <Syn NAME="RTL Synthesis Options">
+      <item NAME="config_export -vivado_synth_strategy" VALUE="default"/>
+      <item NAME="config_export -vivado_synth_design_args" VALUE="-directive sdx_optimization_effort_high"/>
+    </Syn>
+    <Reporting NAME="Reporting Options">
+      <item NAME="config_export -vivado_report_level" VALUE="2"/>
+      <item NAME="config_export -vivado_max_timing_paths" VALUE="10"/>
+    </Reporting>
+  </RunOptions>
+</profile>
+

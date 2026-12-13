@@ -1,0 +1,5 @@
+architecture,part,target_clock_ns,wns_ns,critical_path_ns,estimated_fmax_mhz,lut,ff,dsp,timing_pass
+A1,xc7k160tfbg676-3,10,-3.791,13.771,72.5,386,288,10,no
+A1,xc7k160tfbg676-1,10,-7.554,17.534,57.0,386,288,10,no
+A3_P1_TRUNC,xc7k160tfbg676-3,10,5.136,4.782,205.6,586,936,10,yes
+A3_P1_TRUNC,xc7k160tfbg676-1,10,4.079,5.826,168.9,586,936,10,yes

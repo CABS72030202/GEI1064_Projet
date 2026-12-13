@@ -1,0 +1,44 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Dec 10 00:28:39 2026
+| Host         : SC_Studio running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 6 -file ./report/fir_LMS_utilization_hierarchical_synth.rpt
+| Design       : bd_0_wrapper
+| Device       : xc7k160tfbg676-3
+| Speed File   : -3
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------------------------------+----------------------------------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|                         Instance                         |                             Module                             | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------------------------------------+----------------------------------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| bd_0_wrapper                                             |                                                          (top) |        537 |        513 |      24 |    0 | 323 |      0 |      0 |         24 |
+|   bd_0_i                                                 |                                                           bd_0 |        537 |        513 |      24 |    0 | 323 |      0 |      0 |         24 |
+|     hls_inst                                             |                                                bd_0_hls_inst_0 |        537 |        513 |      24 |    0 | 323 |      0 |      0 |         24 |
+|       U0                                                 |                                        bd_0_hls_inst_0_fir_LMS |        537 |        513 |      24 |    0 | 323 |      0 |      0 |         24 |
+|         (U0)                                             |                                        bd_0_hls_inst_0_fir_LMS |          3 |          3 |       0 |    0 | 248 |      0 |      0 |          1 |
+|         grp_fir_LMS_Pipeline_Shift_Accum_Loop_fu_122     |      bd_0_hls_inst_0_fir_LMS_fir_LMS_Pipeline_Shift_Accum_Loop |        131 |        131 |       0 |    0 |  43 |      0 |      0 |          3 |
+|           (grp_fir_LMS_Pipeline_Shift_Accum_Loop_fu_122) |      bd_0_hls_inst_0_fir_LMS_fir_LMS_Pipeline_Shift_Accum_Loop |         10 |         10 |       0 |    0 |  41 |      0 |      0 |          0 |
+|           flow_control_loop_pipe_sequential_init_U       | bd_0_hls_inst_0_fir_LMS_flow_control_loop_pipe_sequential_init |         10 |         10 |       0 |    0 |   2 |      0 |      0 |          0 |
+|           mul_32s_32s_32_1_1_U2                          |                   bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_6 |        111 |        111 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U15                           |                     bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1 |         48 |         48 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U16                           |                   bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_0 |         64 |         64 |       0 |    0 |   0 |      0 |      0 |          2 |
+|         mul_32s_32s_32_1_1_U17                           |                   bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_1 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U18                           |                   bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_2 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U19                           |                   bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_3 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U20                           |                   bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_4 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         mul_32s_32s_32_1_1_U21                           |                   bd_0_hls_inst_0_fir_LMS_mul_32s_32s_32_1_1_5 |         47 |         47 |       0 |    0 |   0 |      0 |      0 |          3 |
+|         shift_reg_U                                      |                bd_0_hls_inst_0_fir_LMS_shift_reg_RAM_AUTO_1R1W |         56 |         32 |      24 |    0 |  32 |      0 |      0 |          0 |
++----------------------------------------------------------+----------------------------------------------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

@@ -1,0 +1,133 @@
+
+
+================================================================
+== Synthesis Summary Report of 'fir_LMS'
+================================================================
++ General Information: 
+    * Date:           Thu Dec 10 00:25:19 2026
+    * Version:        2022.2 (Build 3670227 on Oct 13 2022)
+    * Project:        prj_A3_S1
+    * Solution:       sol (Vivado IP Flow Target)
+    * Product family: kintex7
+    * Target device:  xc7k160t-fbg676-3
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +--------------------------------------+------+------+---------+---------+----------+---------+------+----------+------+---------+-----------+-----------+-----+
+    |                Modules               | Issue|      | Latency | Latency | Iteration|         | Trip |          |      |         |           |           |     |
+    |                & Loops               | Type | Slack| (cycles)|   (ns)  |  Latency | Interval| Count| Pipelined| BRAM |   DSP   |     FF    |    LUT    | URAM|
+    +--------------------------------------+------+------+---------+---------+----------+---------+------+----------+------+---------+-----------+-----------+-----+
+    |+ fir_LMS                             |     -|  0.09|       11|  110.000|         -|       12|     -|        no|     -|  24 (4%)|  723 (~0%)|  704 (~0%)|    -|
+    | + fir_LMS_Pipeline_Shift_Accum_Loop  |     -|  0.09|        7|   70.000|         -|        7|     -|        no|     -|  3 (~0%)|  236 (~0%)|  147 (~0%)|    -|
+    |  o Shift_Accum_Loop                  |     -|  7.30|        5|   50.000|         3|        1|     4|       yes|     -|        -|          -|          -|    -|
+    +--------------------------------------+------+------+---------+---------+----------+---------+------+----------+------+---------+-----------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* Other Ports
++-----------+---------+----------+
+| Interface | Mode    | Bitwidth |
++-----------+---------+----------+
+| mhu       | ap_none | 32       |
+| nbTrain   | ap_none | 32       |
+| ref_in    | ap_none | 32       |
+| x         | ap_none | 32       |
+| y         | ap_vld  | 32       |
++-----------+---------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+----------+
+| Argument | Direction | Datatype |
++----------+-----------+----------+
+| x        | in        | int*     |
+| y        | out       | int*     |
+| mhu      | in        | int      |
+| ref_in   | in        | int      |
+| nbTrain  | in        | int      |
++----------+-----------+----------+
+
+* SW-to-HW Mapping
++----------+--------------+---------+
+| Argument | HW Interface | HW Type |
++----------+--------------+---------+
+| x        | x            | port    |
+| y        | y            | port    |
+| y        | y_ap_vld     | port    |
+| mhu      | mhu          | port    |
+| ref_in   | ref_in       | port    |
+| nbTrain  | nbTrain      | port    |
++----------+--------------+---------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++--------------------------------------+-----+--------+------------+-----+--------+---------+
+| Name                                 | DSP | Pragma | Variable   | Op  | Impl   | Latency |
++--------------------------------------+-----+--------+------------+-----+--------+---------+
+| + fir_LMS                            | 24  |        |            |     |        |         |
+|   mul_32s_32s_32_1_1_U15             | 3   |        | mul_ln26   | mul | auto   | 0       |
+|   acc_fu_170_p2                      | -   |        | acc        | add | fabric | 0       |
+|   mul_i2_fu_203_p0                   | -   |        | e          | sub | fabric | 0       |
+|   mul_32s_32s_32_1_1_U16             | 3   |        | mul_i2     | mul | auto   | 0       |
+|   mul_32s_32s_32_1_1_U17             | 3   |        | mul_ln44   | mul | auto   | 0       |
+|   add_ln44_fu_229_p2                 | -   |        | add_ln44   | add | fabric | 0       |
+|   mul_32s_32s_32_1_1_U18             | 3   |        | mul_ln44_1 | mul | auto   | 0       |
+|   add_ln44_1_fu_255_p2               | -   |        | add_ln44_1 | add | fabric | 0       |
+|   mul_32s_32s_32_1_1_U19             | 3   |        | mul_ln44_2 | mul | auto   | 0       |
+|   add_ln44_2_fu_281_p2               | -   |        | add_ln44_2 | add | fabric | 0       |
+|   mul_32s_32s_32_1_1_U20             | 3   |        | mul_ln44_3 | mul | auto   | 0       |
+|   add_ln44_3_fu_307_p2               | -   |        | add_ln44_3 | add | fabric | 0       |
+|   mul_32s_32s_32_1_1_U21             | 3   |        | mul_ln44_4 | mul | auto   | 0       |
+|   add_ln44_4_fu_333_p2               | -   |        | add_ln44_4 | add | fabric | 0       |
+|   add_ln65_fu_209_p2                 | -   |        | add_ln65   | add | fabric | 0       |
+|  + fir_LMS_Pipeline_Shift_Accum_Loop | 3   |        |            |     |        |         |
+|    add_ln15_fu_186_p2                | -   |        | add_ln15   | add | fabric | 0       |
+|    mul_32s_32s_32_1_1_U2             | 3   |        | mul_ln20   | mul | auto   | 0       |
+|    acc_1_fu_244_p2                   | -   |        | acc_1      | add | fabric | 0       |
++--------------------------------------+-----+--------+------------+-----+--------+---------+
+
+
+================================================================
+== Bind Storage Report
+================================================================
++---------------+------+------+--------+-----------+---------+------+---------+
+| Name          | BRAM | URAM | Pragma | Variable  | Storage | Impl | Latency |
++---------------+------+------+--------+-----------+---------+------+---------+
+| + fir_LMS     | 0    | 0    |        |           |         |      |         |
+|   shift_reg_U | -    | -    |        | shift_reg | ram_s2p | auto | 1       |
++---------------+------+------+--------+-----------+---------+------+---------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+-----------------------------------+--------------------------------------------------------------------------------------------+
+| Type            | Options                           | Location                                                                                   |
++-----------------+-----------------------------------+--------------------------------------------------------------------------------------------+
+| pipeline        | II=1                              | P:/GEI1064_Project/labs_reproduction/hls/A3_src/s1_directives.tcl:7 in fir                 |
+| array_partition | complete dim=1 variable=input     | P:/GEI1064_Project/labs_reproduction/hls/A3_src/s1_directives.tcl:9 in fir_lms, input      |
+| array_partition | complete dim=1 variable=updated_c | P:/GEI1064_Project/labs_reproduction/hls/A3_src/s1_directives.tcl:10 in fir_lms, updated_c |
+| array_partition | complete dim=1 variable=c         | P:/GEI1064_Project/labs_reproduction/hls/A3_src/s1_directives.tcl:11 in lms, c             |
+| unroll          |                                   | P:/GEI1064_Project/labs_reproduction/hls/A3_src/s1_directives.tcl:8 in lms                 |
++-----------------+-----------------------------------+--------------------------------------------------------------------------------------------+
+
+

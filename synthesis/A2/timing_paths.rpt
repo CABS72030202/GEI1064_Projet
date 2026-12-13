@@ -1,0 +1,1110 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Dec 10 00:35:07 2026
+| Host         : SC_Studio running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 10 -nworst 1 -delay_type max -sort_by slack -file P:/GEI1064_Project/synthesis/A2/timing_paths.rpt
+| Design       : a2_rla
+| Device       : 7k160t-fbg676
+| Speed File   : -3  PRODUCTION 1.12 2017-02-17
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.496ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[14].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.422ns  (logic 5.458ns (57.927%)  route 3.964ns (42.073%))
+  Logic Levels:           24  (CARRY4=15 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.127 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.127    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     9.243 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[2]
+                         net (fo=1, unplaced)         0.377     9.620    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[14]
+                         LUT3 (Prop_lut3_I0_O)        0.126     9.746 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[14].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.930    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[14]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[14].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[14].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[14].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.930    
+  -------------------------------------------------------------------
+                         slack                                  0.496    
+
+Slack (MET) :             0.500ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[12].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.418ns  (logic 5.443ns (57.793%)  route 3.975ns (42.207%))
+  Logic Levels:           24  (CARRY4=15 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.127 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.127    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.108     9.235 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[0]
+                         net (fo=1, unplaced)         0.388     9.623    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[12]
+                         LUT3 (Prop_lut3_I0_O)        0.119     9.742 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[12].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.926    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[12]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[12].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[12].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[12].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.926    
+  -------------------------------------------------------------------
+                         slack                                  0.500    
+
+Slack (MET) :             0.527ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[13].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.391ns  (logic 5.502ns (58.587%)  route 3.889ns (41.413%))
+  Logic Levels:           24  (CARRY4=15 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.127 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.127    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     9.286 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[1]
+                         net (fo=1, unplaced)         0.302     9.588    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[13]
+                         LUT3 (Prop_lut3_I0_O)        0.127     9.715 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[13].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.899    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[13]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[13].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[13].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[13].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.899    
+  -------------------------------------------------------------------
+                         slack                                  0.527    
+
+Slack (MET) :             0.546ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[10].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.372ns  (logic 5.408ns (57.703%)  route 3.964ns (42.297%))
+  Logic Levels:           23  (CARRY4=14 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.116     9.193 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/O[2]
+                         net (fo=1, unplaced)         0.377     9.570    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[10]
+                         LUT3 (Prop_lut3_I0_O)        0.126     9.696 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[10].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.880    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[10]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[10].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[10].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[10].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.880    
+  -------------------------------------------------------------------
+                         slack                                  0.546    
+
+Slack (MET) :             0.550ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[8].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.368ns  (logic 5.393ns (57.567%)  route 3.975ns (42.433%))
+  Logic Levels:           23  (CARRY4=14 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.108     9.185 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/O[0]
+                         net (fo=1, unplaced)         0.388     9.573    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[8]
+                         LUT3 (Prop_lut3_I0_O)        0.119     9.692 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[8].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.876    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[8]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[8].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[8].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[8].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.876    
+  -------------------------------------------------------------------
+                         slack                                  0.550    
+
+Slack (MET) :             0.562ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[11].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.356ns  (logic 5.497ns (58.753%)  route 3.859ns (41.247%))
+  Logic Levels:           24  (CARRY4=15 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.127 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.127    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.281 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[3]
+                         net (fo=15, unplaced)        0.272     9.553    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[15]
+                         LUT3 (Prop_lut3_I1_O)        0.127     9.680 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[11].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.864    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[11]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[11].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[11].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[11].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.864    
+  -------------------------------------------------------------------
+                         slack                                  0.562    
+
+Slack (MET) :             0.562ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.356ns  (logic 5.497ns (58.753%)  route 3.859ns (41.247%))
+  Logic Levels:           24  (CARRY4=15 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.127 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.127    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.281 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[3]
+                         net (fo=15, unplaced)        0.272     9.553    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[15]
+                         LUT3 (Prop_lut3_I1_O)        0.127     9.680 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.864    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[1]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[1].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.864    
+  -------------------------------------------------------------------
+                         slack                                  0.562    
+
+Slack (MET) :             0.562ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[3].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.356ns  (logic 5.497ns (58.753%)  route 3.859ns (41.247%))
+  Logic Levels:           24  (CARRY4=15 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.127 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.127    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.281 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[3]
+                         net (fo=15, unplaced)        0.272     9.553    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[15]
+                         LUT3 (Prop_lut3_I1_O)        0.127     9.680 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[3].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.864    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[3]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[3].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[3].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[3].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.864    
+  -------------------------------------------------------------------
+                         slack                                  0.562    
+
+Slack (MET) :             0.562ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[5].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.356ns  (logic 5.497ns (58.753%)  route 3.859ns (41.247%))
+  Logic Levels:           24  (CARRY4=15 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.127 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.127    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.281 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[3]
+                         net (fo=15, unplaced)        0.272     9.553    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[15]
+                         LUT3 (Prop_lut3_I1_O)        0.127     9.680 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[5].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.864    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[5]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[5].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[5].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[5].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.864    
+  -------------------------------------------------------------------
+                         slack                                  0.562    
+
+Slack (MET) :             0.562ns  (required time - arrival time)
+  Source:                 a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[7].srlc32_used.u1/D
+                            (rising edge-triggered cell SRLC32E clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.356ns  (logic 5.497ns (58.753%)  route 3.859ns (41.247%))
+  Logic Levels:           24  (CARRY4=15 DSP48E1=1 LUT2=5 LUT3=1 LUT5=2)
+  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.483ns = ( 10.483 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.508ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=639, unset)          0.508     0.508    a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         FDRE                                         r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.254     0.762 r  a2_rla_struct/a2_rla_dut/d2_weight_storage/d2_w_0/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[15].fde_used.u2/Q
+                         net (fo=22, unplaced)        0.434     1.196    a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/A[15]
+                         DSP48E1 (Prop_dsp48e1_A[29]_P[1])
+                                                      2.470     3.666 r  a2_rla_struct/a2_rla_dut/fir/mult0/comp0.core_instance0/U0/i_mult/gDSP.gDSP_only.iDSP/multOp/P[1]
+                         net (fo=2, unplaced)         0.434     4.099    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[1]
+                         LUT2 (Prop_lut2_I1_O)        0.043     4.142 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     4.142    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     4.388 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     4.395    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.445 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.445    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.495 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.495    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     4.545 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     4.545    a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_15
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     4.699 r  a2_rla_struct/a2_rla_dut/fir/add1/comp0.core_instance0/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     5.166    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[19]
+                         LUT2 (Prop_lut2_I1_O)        0.120     5.286 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     5.286    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[19].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     5.459 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[16].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     5.459    a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_19
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     5.613 r  a2_rla_struct/a2_rla_dut/fir/add2/comp1.core_instance1/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.080    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[23]
+                         LUT2 (Prop_lut2_I1_O)        0.120     6.200 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     6.200    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[23].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     6.373 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[20].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     6.373    a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_23
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     6.527 r  a2_rla_struct/a2_rla_dut/fir/add3/comp2.core_instance2/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/O[3]
+                         net (fo=2, unplaced)         0.467     6.994    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/A[27]
+                         LUT2 (Prop_lut2_I1_O)        0.120     7.114 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     7.114    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[27].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.173     7.287 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[24].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     7.287    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_27
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.159     7.446 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[28].carrymux_CARRY4/O[1]
+                         net (fo=16, unplaced)        0.569     8.015    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/add4_s_net[29]
+                         LUT5 (Prop_lut5_I2_O)        0.121     8.136 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2/O
+                         net (fo=15, unplaced)        0.297     8.433    a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[14].fde_used.u2_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.043     8.476 r  a2_rla_struct/a2_rla_dut/fir/add4/comp3.core_instance3/reg_array[1].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.255     8.731    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/B[1]
+                         LUT2 (Prop_lut2_I0_O)        0.043     8.774 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1/O
+                         net (fo=1, unplaced)         0.000     8.774    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[1].carryxor_i_1_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.246     9.020 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.carrymux0_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.007     9.027    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_3
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.077 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[4].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.077    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_7
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.050     9.127 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[8].carrymux_CARRY4/CO[3]
+                         net (fo=1, unplaced)         0.000     9.127    a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/carry_simple_11
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.154     9.281 r  a2_rla_struct/a2_rla_dut/error/sub_e/comp6.core_instance6/U0/xst_addsub/i_baseblox.i_baseblox_addsub/no_pipelining.the_addsub/i_lut6.i_lut6_addsub/i_simple_model.i_gt_1.carrychaingen[12].carrymux_CARRY4/O[3]
+                         net (fo=15, unplaced)        0.272     9.553    a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/S[15]
+                         LUT3 (Prop_lut3_I1_O)        0.127     9.680 r  a2_rla_struct/a2_rla_dut/error/conv_e/std_conversion_generate.convert/reg_array[7].fde_used.u2_i_1/O
+                         net (fo=2, unplaced)         0.184     9.864    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/d[7]
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[7].srlc32_used.u1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=639, unset)          0.483    10.483    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/clk
+                         SRLC32E                                      r  a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[7].srlc32_used.u1/CLK
+                         clock pessimism              0.000    10.483    
+                         clock uncertainty           -0.035    10.447    
+                         SRLC32E (Setup_srlc32e_CLK_D)
+                                                     -0.021    10.426    a2_rla_struct/a2_rla_dut/d1_delay/d1_e/srl_delay.synth_reg_srl_inst/partial_one.last_srlc33e/reg_array[7].srlc32_used.u1
+  -------------------------------------------------------------------
+                         required time                         10.426    
+                         arrival time                          -9.864    
+  -------------------------------------------------------------------
+                         slack                                  0.562    
+
+
+
+

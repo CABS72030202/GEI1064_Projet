@@ -1,0 +1,50 @@
+# Vivado / Vitis HLS generated files
+.Xil/
+*.jou
+*.log
+*.str
+*.dcp
+*.backup.*
+prj_*/
+*.cache/
+*.runs/
+*.hw/
+*.ip_user_files/
+*.sim/
+webtalk*
+usage_statistics_webtalk.*
+vitis_hls.log
+
+# Simulink / Model Composer generated files
+slprj/
+*.slxc
+*.autosave
+*.slx.r20*
+netlist/
+*_sysgen_error.log
+
+# MATLAB
+*.asv
+*.mex*
+
+# Quarto / LaTeX build files
+.quarto/
+rapport/*.pdf
+rapport/*.tex
+rapport/*.aux
+rapport/*.toc
+rapport/*.lof
+rapport/*.lot
+rapport/*.out
+rapport/*_files/
+_minted*/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local transfer and OS files
+_transfer/
+desktop.ini
+Thumbs.db
+.DS_Store

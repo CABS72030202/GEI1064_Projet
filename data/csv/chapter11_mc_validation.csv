@@ -1,0 +1,5 @@
+configuration,latency,Emax_y,Emax_e,Ew_max
+P0,4,0,0,0
+P1_TRUNC,4,0,0,0
+P1_ROUND,4,0,0,0
+P2,4,0,0,0

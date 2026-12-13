@@ -1,0 +1,10 @@
+operator,architecture,block,delay_ns
+T_M,A0,mult0,2.792
+T_M,A1,fir/mult0,2.904
+T_M,A1,lms_update/upd_mult_0,2.826
+T_A,A1,fir/add1,1.027
+T_A,A1,fir/add2,0.914
+T_A,A1,fir/add3,0.914
+T_A,A1,fir/add4,0.919
+T_M_mean,,,2.841
+T_A_mean,,,0.943

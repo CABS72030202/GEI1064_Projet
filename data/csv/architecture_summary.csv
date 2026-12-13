@@ -1,0 +1,5 @@
+architecture,critical_path_ns,wns_ns,fmax_mhz,latency_cycles,lut,ff,dsp,bram,max_output_error,mse_output,max_error_difference,mse_error,max_weight_difference
+A0,7.828,2.152,127.42,2,154,96,5,0,0,0,N/A,N/A,N/A
+A1,13.771,-3.791,72.51,2,386,288,10,0,0,0,0,0,0
+A2,9.422,0.496,105.22,2,695,544,10,0,0,0,0,0,0
+A3,4.802,5.116,204.75,4,711,1068,10,0,0,0,0,0,0
